@@ -3,6 +3,8 @@
 Rode com:  uvicorn app.main:app --reload
 Docs:      http://localhost:8000/docs  (OpenAPI gerado automaticamente)
 """
+import hashlib
+import json
 import logging
 import os
 import secrets
@@ -384,8 +386,11 @@ def confirmar_consulta(con, consulta_id, agora, ator) -> bool:
 
 def criar_tarefa(con, agora, *, consulta_id, paciente_id, tipo, motivo) -> int:
     """Abre tarefa para a recepção, sem duplicar uma igual que ainda esteja aberta."""
-    existente = con.execute("SELECT id FROM tarefas WHERE status = 'ABERTA' AND tipo = ? AND consulta_id IS ? AND paciente_id IS ?",
-                            (tipo, consulta_id, paciente_id)).fetchone()
+    # AU-03: sem consulta, só é "igual" se o motivo (que traz telefone e texto) for o mesmo;
+    # antes, remetentes desconhecidos diferentes caíam na mesma tarefa.
+    existente = con.execute("SELECT id FROM tarefas WHERE status = 'ABERTA' AND tipo = ? AND consulta_id IS ? "
+                            "AND paciente_id IS ? AND (consulta_id IS NOT NULL OR motivo = ?)",
+                            (tipo, consulta_id, paciente_id, motivo)).fetchone()
     if existente:
         return existente["id"]
     cur = con.execute("INSERT INTO tarefas (consulta_id, paciente_id, tipo, motivo, criada_em) VALUES (?,?,?,?,?)",
@@ -791,8 +796,26 @@ def listar_lembretes(consulta_id: int, con=BANCO, _u=Depends(SO_EQUIPE)):
 
 @app.post(f"{API}/mensagens/recebidas", tags=["IA e tarefas"],
           summary="Interpretar resposta do paciente ou abrir tarefa para a recepção")
-def mensagem_recebida(dados: MensagemRecebidaIn, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_CANAL)):
+def mensagem_recebida(dados: MensagemRecebidaIn, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_CANAL),
+                      idempotency_key: str | None = Header(None, max_length=200,
+                                                           description="Identificador da mensagem no provedor")):
     """Recebe respostas no ambiente de teste; não há conexão com provedor de mensagens."""
+    if not idempotency_key:
+        return processar_mensagem(con, dados, agora, ator)
+    conteudo = hashlib.sha256(dados.model_dump_json().encode()).hexdigest()
+    anterior = con.execute("SELECT conteudo, resposta FROM idempotencia_mensagens WHERE chave = ?",
+                           (idempotency_key,)).fetchone()
+    if anterior:
+        if anterior["conteudo"] != conteudo:
+            raise ErroNegocio(409, "chave-reutilizada", "Chave reutilizada", "Use uma nova chave para outra mensagem.")
+        return json.loads(anterior["resposta"])
+    resultado = processar_mensagem(con, dados, agora, ator)
+    con.execute("INSERT INTO idempotencia_mensagens VALUES (?,?,?,?)",
+                (idempotency_key, conteudo, json.dumps(resultado, ensure_ascii=False), iso(agora)))
+    return resultado
+
+
+def processar_mensagem(con, dados: MensagemRecebidaIn, agora: datetime, ator: str) -> dict:
     alvos = con.execute(
         """SELECT c.id, c.paciente_id, c.status, v.inicio, p.nome FROM consultas c
              JOIN vagas v ON v.id = c.vaga_id JOIN pacientes p ON p.id = c.paciente_id

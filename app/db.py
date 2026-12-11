@@ -87,6 +87,14 @@ CREATE TABLE IF NOT EXISTS mensagens (
     criada_em    TEXT NOT NULL
 );
 
+-- AU-03: reenvio do provedor com a mesma Idempotency-Key devolve a mesma resposta, sem repetir o efeito
+CREATE TABLE IF NOT EXISTS idempotencia_mensagens (
+    chave      TEXT PRIMARY KEY,
+    conteudo   TEXT NOT NULL,          -- hash do pedido
+    resposta   TEXT NOT NULL,
+    criada_em  TEXT NOT NULL
+);
+
 -- Fila de trabalho da recepção (o humano no circuito)
 CREATE TABLE IF NOT EXISTS tarefas (
     id             INTEGER PRIMARY KEY,
