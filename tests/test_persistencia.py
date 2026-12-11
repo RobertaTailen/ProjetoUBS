@@ -195,13 +195,20 @@ CENARIOS = {
                      lambda i: {"tipo_profissional": "dentista"}),
     "portal-oferta": ("/portal/ofertas/{oid}/{acao}", "paciente", 200,
                       lambda i: f"/portal/ofertas/{i['oferta_propria']}/recusa", lambda i: None),
+    "assistente-ferramentas": ("/assistente", "paciente", 200, lambda i: "/assistente",
+                              lambda i: {"texto": "Quais consultas tenho?"}),
 }
 
 
 @pytest.fixture
-def cenario(request, modelos, banco):
+def cenario(request, modelos, banco, monkeypatch):
     """Deve ser pedido antes de `cli`, porque pode trocar o banco por um vazio."""
     nome = request.param
+    if nome == "assistente-ferramentas":
+        # Leitura de domínio com auditoria técnica: também deve falhar se o COMMIT não persistir.
+        monkeypatch.setenv("AGENDAUBS_AI_ENABLED", "1")
+        monkeypatch.setenv("AGENDAUBS_AI_PROVIDER", "simulado")
+        monkeypatch.setenv("AGENDAUBS_AI_TOOLS_ENABLED", "1")
     rota, perfil, status, caminho, corpo = CENARIOS[nome]
     if nome == "carga-teste":
         shutil.copy(modelos["vazio"], banco)
