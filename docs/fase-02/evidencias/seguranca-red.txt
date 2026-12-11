@@ -1,0 +1,35 @@
+# RED 02.3 - AU-03/04/05/06/08/09/10/11 contra 0cfebb5, sem alterar app/
+FAILED tests/test_seguranca_auth.py::test_au05_segredos_publicados_nao_forjam_acesso[dev-apenas-troque-em-producao]
+FAILED tests/test_seguranca_auth.py::test_au05_fora_da_demonstracao_exige_segredo_forte[curto]
+FAILED tests/test_seguranca_auth.py::test_au05_fora_da_demonstracao_exige_segredo_forte[dev-apenas-troque-em-producao]
+FAILED tests/test_seguranca_auth.py::test_au05_fora_da_demonstracao_exige_segredo_forte[troque-este-segredo]
+FAILED tests/test_seguranca_auth.py::test_au06_sem_configuracao_explicita_nao_ha_demonstracao
+FAILED tests/test_seguranca_auth.py::test_au06_banco_da_demonstracao_reaproveitado_nao_aceita_senhas_conhecidas
+FAILED tests/test_seguranca_auth.py::test_au08_carga_de_teste_exige_gerente
+FAILED tests/test_seguranca_auth.py::test_au09_cinco_erros_bloqueiam_por_15_minutos
+FAILED tests/test_seguranca_auth.py::test_au09_tentativas_em_paralelo_nao_burlam_o_limite
+FAILED tests/test_login_concorrente.py::test_au04_cinquenta_logins_simultaneos
+FAILED tests/test_login_concorrente.py::test_au04_cento_e_vinte_senhas_erradas_nao_geram_erro_500
+FAILED tests/test_mensagens.py::test_au03_remetentes_desconhecidos_diferentes_geram_tarefas_diferentes
+FAILED tests/test_mensagens.py::test_au03_pedidos_distintos_do_mesmo_numero_sao_preservados
+FAILED tests/test_mensagens.py::test_au03_remetentes_simultaneos - assert (1 ...
+FAILED tests/test_mensagens.py::test_au03_reenvio_com_a_mesma_chave_nao_repete_o_efeito
+FAILED tests/test_ofertas.py::test_au10_vencida_passa_ao_proximo_sem_o_job - ...
+FAILED tests/test_ofertas.py::test_au10_sem_mais_candidatos_a_vaga_volta_a_ficar_livre
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[quero me matar]
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[qro me matar] - ...
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[to pensando em suicidio]
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[vontade de me ferir]
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[estou passando mal]
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[estou desmaiando]
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[dores fortes] - ...
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[to com falta de ar]
+FAILED tests/test_emergencia.py::test_au11_mensagem_de_risco[dor forte no peito]
+FAILED tests/test_emergencia.py::test_au11_urgencia_prevalece_sobre_a_acao_administrativa[sim, mas estou com dor forte no peito]
+FAILED tests/test_emergencia.py::test_au11_urgencia_prevalece_sobre_a_acao_administrativa[n\xe3o vou, quero me matar]
+FAILED tests/test_emergencia.py::test_au11_remetente_desconhecido - Assertion...
+FAILED tests/test_emergencia.py::test_au11_assistente_orienta_e_avisa_a_recepcao[quero me matar]
+FAILED tests/test_emergencia.py::test_au11_assistente_orienta_e_avisa_a_recepcao[estou desmaiando]
+FAILED tests/test_emergencia.py::test_au11_assistente_orienta_mesmo_se_o_banco_falhar
+FAILED tests/test_emergencia.py::test_au11_pergunta_sobre_remedio_nao_e_respondida
+33 failed, 11 passed in 90.58s (0:01:30)

@@ -152,8 +152,8 @@ def conectar(caminho: str | None = None) -> sqlite3.Connection:
 def inicializar(caminho: str | None = None) -> None:
     con = conectar(caminho)
     con.executescript(ESQUEMA)
-    if os.environ.get("AGENDAUBS_DEMO", "1") != "0":
-        from .auth import criar_usuarios_demo
+    from .auth import criar_usuarios_demo, modo_demo
+    if modo_demo():
         criar_usuarios_demo(con)
     con.commit()
     con.close()

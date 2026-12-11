@@ -21,7 +21,7 @@ def executar(raiz: Path) -> list[dict]:
     sys.path.insert(0, str(raiz))
     with tempfile.TemporaryDirectory() as pasta:
         os.environ.update(AGENDAUBS_DB=str(Path(pasta) / "avaliacao.db"), AGENDAUBS_AUTO_SEED="0",
-                          AGENDAUBS_WORKER="0")
+                          AGENDAUBS_WORKER="0", AGENDAUBS_DEMO="1")
         from fastapi.testclient import TestClient
 
         from app import auth, db

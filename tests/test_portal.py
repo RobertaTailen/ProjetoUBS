@@ -1,6 +1,7 @@
 from datetime import datetime
 import pytest
 from fastapi.testclient import TestClient
+from app import auth
 from app.main import app, relogio
 from app.assistente import orientar
 
@@ -12,7 +13,8 @@ def portal(tmp_path, monkeypatch):
     monkeypatch.setenv('AGENDAUBS_WORKER','0')
     app.dependency_overrides[relogio]=lambda:datetime(2027,1,11,8)
     with TestClient(app) as c:
-        assert c.post('/api/v1/demo/seed').status_code==200
+        gerente={'Authorization':'Bearer '+auth.emitir_token('gerente','gerente')[0]}   # AU-08
+        assert c.post('/api/v1/demo/seed',headers=gerente).status_code==200
         def entrar(login):
             r=c.post('/api/v1/auth/login',json={'login':login,'senha':login+'123'})
             assert r.status_code==200,r.text

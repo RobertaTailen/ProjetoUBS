@@ -7,6 +7,7 @@ import logging
 import os
 import secrets
 import sqlite3
+import threading
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
@@ -19,7 +20,8 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import db, guarda, ia, regras as R
-from .auth import Usuario, confere_senha, emitir_token, exige, usuario_atual
+from .auth import (Usuario, confere_senha, credencial_publica_recusada, emitir_token, exige, hash_senha,
+                   modo_demo, usuario_atual)
 from .schemas import (AgendaIn, ConclusaoTarefaIn, ConsultaIn, ListaEsperaIn, LoginIn, MensagemRecebidaIn,
                       PacienteIn, PresencaIn, ProfissionalIn, RespostaLembreteIn)
 
@@ -55,6 +57,22 @@ def get_db(request: Request):
 BANCO = Depends(get_db, scope="function")
 
 
+def get_db_sem_trava():
+    """Como get_db, mas sem reservar a escrita na entrada: a rota decide quando abrir a transação."""
+    con = db.conectar()
+    try:
+        yield con
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+    finally:
+        con.close()
+
+
+BANCO_SEM_TRAVA = Depends(get_db_sem_trava, scope="function")
+
+
 def ator_de(*perfis: str):
     """Dependência que exige um dos perfis e devolve o ator para a auditoria (RF-060)."""
     dep = exige(*perfis)
@@ -74,8 +92,9 @@ SO_EQUIPE, SO_GERENTE, GERENTE_OU_ACS = exige(*EQUIPE), exige("gerente"), exige(
 class ErroNegocio(Exception):
     """Vira uma resposta application/problem+json (RFC 9457) — RNF-INT-01."""
 
-    def __init__(self, status: int, tipo: str, titulo: str, detalhe: str):
+    def __init__(self, status: int, tipo: str, titulo: str, detalhe: str, cabecalhos: dict | None = None):
         self.status, self.tipo, self.titulo, self.detalhe = status, tipo, titulo, detalhe
+        self.cabecalhos = cabecalhos or {}
 
 
 def problema(status: int, tipo: str, titulo: str, detalhe, instancia: str) -> JSONResponse:
@@ -93,7 +112,7 @@ async def ciclo_de_vida(app: FastAPI):
     from .auth import _segredo
     _segredo()
     db.inicializar()
-    if os.getenv("AGENDAUBS_AUTO_SEED", "1") != "0" and os.getenv("AGENDAUBS_DEMO", "1") != "0":
+    if os.getenv("AGENDAUBS_AUTO_SEED", "1") != "0" and modo_demo():
         from contextlib import closing
         with closing(db.conectar()) as con, con:
             con.execute("BEGIN IMMEDIATE")
@@ -143,7 +162,9 @@ app = FastAPI(
 
 @app.exception_handler(ErroNegocio)
 async def _erro_negocio(request: Request, exc: ErroNegocio):
-    return problema(exc.status, exc.tipo, exc.titulo, exc.detalhe, request.url.path)
+    resposta = problema(exc.status, exc.tipo, exc.titulo, exc.detalhe, request.url.path)
+    resposta.headers.update(exc.cabecalhos)
+    return resposta
 
 
 @app.exception_handler(RequestValidationError)
@@ -415,15 +436,44 @@ API = "/api/v1"
 
 # ---------------------------------------------------------------- rotas: autenticação
 
+MAX_FALHAS_LOGIN, JANELA_LOGIN_MIN = 5, 15       # AU-09 / RNF-SEC-04
+_SENHA_INEXISTENTE = hash_senha("conta-inexistente")
+# A trava de escrita do SQLite não é uma fila justa: com muitos logins juntos, alguns esperavam além do limite.
+# Dentro do processo, as gravações de login (curtas) passam uma de cada vez.
+_FILA_DE_LOGIN = threading.Lock()
+
+
+def _exigir_tentativas_disponiveis(con, ator: str, agora: datetime):
+    falhas = con.execute("SELECT COUNT(*) FROM auditoria WHERE acao = 'LOGIN_FALHOU' AND ator = ? AND quando > ?",
+                         (ator, iso(agora - timedelta(minutes=JANELA_LOGIN_MIN)))).fetchall()[0][0]
+    if falhas >= MAX_FALHAS_LOGIN:
+        log.warning("Login bloqueado temporariamente por excesso de tentativas")
+        raise ErroNegocio(429, "muitas-tentativas", "Muitas tentativas",
+                          f"Aguarde {JANELA_LOGIN_MIN} minutos para tentar de novo.",
+                          {"Retry-After": str(JANELA_LOGIN_MIN * 60)})
+
+
 @app.post(f"{API}/auth/login", tags=["Autenticação"], summary="Autenticar usuário")
-def login(dados: LoginIn, con=BANCO, agora=Depends(relogio)):
-    u = con.execute("SELECT * FROM usuarios WHERE login = ?", (dados.login,)).fetchone()
-    if u is None or not confere_senha(dados.senha, u["senha_hash"], u["sal"]):
-        auditar(con, agora, f"anonimo:{dados.login[:30]}", "LOGIN_FALHOU", "usuario", None)
-        con.commit()  # a tentativa falha fica na auditoria mesmo com o erro abaixo
-        raise ErroNegocio(401, "credenciais-invalidas", "Login ou senha inválidos", "Confira os dados e tente de novo.")
-    token, exp = emitir_token(u["login"], u["perfil"])
-    auditar(con, agora, f"{u['perfil']}:{u['login']}", "LOGIN", "usuario", u["id"])
+def login(dados: LoginIn, con=BANCO_SEM_TRAVA, agora=Depends(relogio)):
+    # AU-04: o hash da senha (lento de propósito) é calculado SEM trava de escrita no banco.
+    falha = f"anonimo:{dados.login[:30]}"
+    _exigir_tentativas_disponiveis(con, falha, agora)
+    linhas = con.execute("SELECT * FROM usuarios WHERE login = ?", (dados.login,)).fetchall()
+    u = linhas[0] if linhas else None
+    # usuário inexistente também paga o custo do hash, para o tempo de resposta não revelar contas
+    confere = confere_senha(dados.senha, u["senha_hash"], u["sal"]) if u else \
+        confere_senha(dados.senha, *_SENHA_INEXISTENTE) and False
+    with _FILA_DE_LOGIN:
+        con.execute("BEGIN IMMEDIATE")
+        _exigir_tentativas_disponiveis(con, falha, agora)       # reconfere: tentativas em paralelo
+        if not confere or credencial_publica_recusada(dados.login, dados.senha):
+            auditar(con, agora, falha, "LOGIN_FALHOU", "usuario", None)
+            con.commit()  # a tentativa falha fica na auditoria mesmo com o erro abaixo
+            raise ErroNegocio(401, "credenciais-invalidas", "Login ou senha inválidos",
+                              "Confira os dados e tente de novo.")
+        token, exp = emitir_token(u["login"], u["perfil"])
+        auditar(con, agora, f"{u['perfil']}:{u['login']}", "LOGIN", "usuario", u["id"])
+        con.commit()
     return {"token": token, "tipo": "Bearer", "expira_em": exp, "login": u["login"], "nome": u["nome"], "perfil": u["perfil"]}
 
 
@@ -928,9 +978,10 @@ def ver_auditoria(entidade: str | None = None, entidade_id: int | None = None,
 # ---------------------------------------------------------------- base de teste e front-end
 
 @app.post(f"{API}/demo/seed", tags=["Base de teste"], summary="Carregar dados fictícios de teste")
-def demo_seed(con=BANCO, agora=Depends(relogio)):
-    if os.environ.get("AGENDAUBS_DEMO", "1") == "0":
-        raise ErroNegocio(403, "base-teste-desligada", "Base de teste desativada", "AGENDAUBS_DEMO=0")
+def demo_seed(con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_GERENTE)):   # AU-08
+    if not modo_demo():
+        raise ErroNegocio(403, "base-teste-desligada", "Base de teste desativada",
+                          "Disponível apenas com AGENDAUBS_DEMO=1.")
     from .seed import popular
     if con.execute("SELECT COUNT(*) FROM profissionais").fetchone()[0]:
         raise ErroNegocio(409, "ja-populado", "Banco já populado",

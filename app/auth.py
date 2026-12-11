@@ -31,13 +31,31 @@ USUARIOS_DEMO = [
 ]
 
 
+SEGREDOS_PUBLICADOS = {"dev-apenas-troque-em-producao", "troque-este-segredo"}   # já estiveram no código
+TAMANHO_MINIMO_SEGREDO = 32
+_SEGREDO_DA_DEMONSTRACAO = secrets.token_bytes(32)   # AU-05: aleatório a cada execução
+# AU-06: contas cujas senhas são públicas (login + "123"); só valem na demonstração.
+LOGINS_DE_DEMONSTRACAO = {"recepcao", "gerente", "acs", "integracao", "paciente", "paciente2", "profissional"}
+
+
+def modo_demo() -> bool:
+    """Demonstração, desenvolvimento e testes: só com AGENDAUBS_DEMO=1, nunca por omissão."""
+    return os.environ.get("AGENDAUBS_DEMO", "0") == "1"
+
+
+def credencial_publica_recusada(login: str, senha: str) -> bool:
+    return not modo_demo() and login in LOGINS_DE_DEMONSTRACAO and senha == f"{login}123"
+
+
 def _segredo() -> bytes:
     valor = os.environ.get("AGENDAUBS_SECRET")
-    if not valor:
-        if os.environ.get("AGENDAUBS_DEMO", "1") == "0":
-            raise RuntimeError("Defina AGENDAUBS_SECRET fora da demonstração")
-        # Só para desenvolvimento: em produção a variável é obrigatória (ver README)
-        valor = "dev-apenas-troque-em-producao"
+    if valor in SEGREDOS_PUBLICADOS:
+        valor = None
+    if modo_demo():
+        return valor.encode() if valor else _SEGREDO_DA_DEMONSTRACAO
+    if not valor or len(valor) < TAMANHO_MINIMO_SEGREDO:
+        raise RuntimeError(f"Defina AGENDAUBS_SECRET com pelo menos {TAMANHO_MINIMO_SEGREDO} caracteres "
+                           "(ou AGENDAUBS_DEMO=1 para a demonstração local)")
     return valor.encode()
 
 

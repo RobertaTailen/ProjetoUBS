@@ -181,7 +181,7 @@ CENARIOS = {
                  lambda i: {"telefone": "11999900001", "texto": "Confirmo!"}),
     "tarefa": ("/tarefas/{tarefa_id}/conclusao", "recepcao", 200, lambda i: f"/tarefas/{i['tarefa']}/conclusao",
                lambda i: {"resultado": "nao_atendeu"}),
-    "carga-teste": ("/demo/seed", None, 200, lambda i: "/demo/seed", lambda i: None),
+    "carga-teste": ("/demo/seed", "gerente", 200, lambda i: "/demo/seed", lambda i: None),
     "portal-agendar": ("/portal/consultas", "paciente", 201, lambda i: "/portal/consultas",
                        lambda i: {"vaga_id": i["vaga_dentista"]}),
     "portal-acao": ("/portal/consultas/{cid}/acao", "paciente", 200,

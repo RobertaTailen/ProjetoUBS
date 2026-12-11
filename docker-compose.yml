@@ -2,11 +2,11 @@ services:
   api:
     build: .
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"   # AU-06: só nesta máquina; exponha atrás de um proxy com TLS
     environment:
-      # Troque em produção. Gere com: python -c "import secrets; print(secrets.token_hex(32))"
-      AGENDAUBS_SECRET: ${AGENDAUBS_SECRET:-troque-este-segredo}
-      AGENDAUBS_DEMO: ${AGENDAUBS_DEMO:-1}
+      # Obrigatório fora da demonstração. Gere com: python -c "import secrets; print(secrets.token_hex(32))"
+      AGENDAUBS_SECRET: ${AGENDAUBS_SECRET:-}
+      AGENDAUBS_DEMO: ${AGENDAUBS_DEMO:-0}
       AGENDAUBS_URL: ${AGENDAUBS_URL:-http://localhost:8000}
     volumes:
       - dados:/dados
