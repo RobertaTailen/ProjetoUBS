@@ -1,0 +1,19 @@
+{
+  "arquivo": "agendaubs_v2.db",
+  "fonte": "resposta explícita do usuário à pergunta sobre uso paralelo durante a execução",
+  "resposta_usuario": "Sim, usei o aplicativo ou alterei o banco",
+  "momento_registro": "após a entrega técnica da Fase 04 complementar",
+  "uso_paralelo_confirmado": true,
+  "pendencia_esclarecida": true,
+  "sha256_inicial": "922C250F83DB8D5DE4A5F40EF539358C0435E28541608B8C0D077F19599741D4",
+  "sha256_observado_na_investigacao": "041C76122FCDABD9E9A6892A1AE98C0252AA9F390F289260CBB15823880285E7",
+  "igualdade_com_baseline": false,
+  "acao": "preservar o banco atual; nenhuma restauração, sobrescrita ou exclusão",
+  "limite": "a confirmação esclarece o uso paralelo, sem atribuir cada alteração individual; não foi realizada nova inspeção do banco",
+  "evidencias_originais_inalteradas": [
+    "preservacao-final.json",
+    "investigacao-banco.json"
+  ],
+  "alteracao_apenas_documental": true,
+  "resultados_tecnicos_e_gates_inalterados": true
+}

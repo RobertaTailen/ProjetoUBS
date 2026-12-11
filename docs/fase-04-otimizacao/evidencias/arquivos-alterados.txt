@@ -37,6 +37,7 @@ A	docs/fase-04-otimizacao/evidencias/cobertura-final.json
 A	docs/fase-04-otimizacao/evidencias/cobertura-focada.json
 A	docs/fase-04-otimizacao/evidencias/cobertura-resumo.json
 A	docs/fase-04-otimizacao/evidencias/codigo-testado.json
+A	docs/fase-04-otimizacao/evidencias/confirmacao-uso-paralelo.json
 A	docs/fase-04-otimizacao/evidencias/comparacao-consolidada.json
 A	docs/fase-04-otimizacao/evidencias/contrato-comparacao.json
 A	docs/fase-04-otimizacao/evidencias/dependencias-final.txt
