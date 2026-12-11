@@ -1,0 +1,8 @@
+{
+  "disponivel": false,
+  "motivo": "modelo-nao-carregado",
+  "modelos": [],
+  "simulado": false,
+  "geracao_real_executada": false,
+  "modelos_carregados_pelo_executor": false
+}

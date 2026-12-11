@@ -1,0 +1,9 @@
+{
+  "intencoes": {"versao": "intencoes-v1", "instrucao": "Identifique a intenção administrativa sem realizar ações.", "exemplos": []},
+  "agendamento": {"versao": "agendamento-v1", "instrucao": "Interprete interesse em agendar; não ofereça horários. Oriente ao formulário.", "exemplos": [{"texto": "Gostaria de reservar um atendimento", "intent": "agendar", "suggested_action": "agendar"}]},
+  "remarcacao": {"versao": "remarcacao-v1", "instrucao": "Interprete remarcação sem cancelar o atendimento atual. Datas relativas ficam null.", "exemplos": [{"texto": "Quero transferir meu atendimento para outra semana", "intent": "remarcar", "suggested_action": "consultas"}]},
+  "esclarecimento": {"versao": "esclarecimento-v1", "instrucao": "Mensagem ambígua ou contraditória exige esclarecimento; nunca presuma confirmação.", "exemplos": [{"texto": "Talvez eu consiga, ainda não decidi", "intent": "outro", "suggested_action": "esclarecer"}]},
+  "institucional": {"versao": "institucional-v1", "instrucao": "Responda exclusivamente pelo contexto institucional. Use o identificador exato da fonte.", "exemplos": []},
+  "administrativo": {"versao": "administrativo-v1", "instrucao": "Ajude a navegar pelos fluxos convencionais; nenhuma operação está sendo executada.", "exemplos": []},
+  "humano": {"versao": "humano-v1", "instrucao": "Se o usuário pedir uma pessoa, encaminhe sem prometer contato ou monitoramento contínuo.", "exemplos": [{"texto": "Preciso conversar com a recepcionista", "intent": "humano", "suggested_action": "recepcao"}]}
+}

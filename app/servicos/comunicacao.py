@@ -10,7 +10,8 @@ from datetime import datetime, timedelta
 
 from .. import ia, regras as R
 from ..comum import ErroNegocio, auditar, dt, iso, log, mascarar_telefone, obter
-from ..ia import assistente, emergencia, guarda
+from ..ia import assistente, emergencia, guarda, guardrails, service as ai_core
+from ..privacidade import texto_para_registro
 from ..schemas import MensagemRecebidaIn
 from .agendamento import (cancelar_consulta, confirmar_consulta, contar_no_historico, ler_consulta,
                           proxima_consulta, remarcar_consulta)
@@ -94,10 +95,12 @@ def processar_mensagem(con, dados: MensagemRecebidaIn, agora: datetime, ator: st
     alvo = alvos[0] if len(alvos) == 1 else None
     if dados.consulta_id is None and con.execute("SELECT COUNT(*) FROM pacientes WHERE telefone=?", (dados.telefone,)).fetchone()[0] > 1:
         alvo = None
-    leitura = ia.interpretar(dados.texto)
+    risco = emergencia.detectar(dados.texto)
+    leitura = ({"intencao": "outro", "intencao_provavel": "outro", "confianca": 0.0,
+                "automatico": False, "probabilidades": {}, "modelo": "emergencia-deterministica"}
+               if risco else ia.interpretar(dados.texto))
     tarefa_id, oferta = None, None
     motivo_guarda, esclarecer = "consulta-nao-identificada", False
-    risco = emergencia.detectar(dados.texto)
     if risco:   # AU-11: prevalece sobre qualquer ação administrativa; nada na consulta muda
         pacientes_tel = con.execute("SELECT id,nome FROM pacientes WHERE telefone=?", (dados.telefone,)).fetchall()
         consulta_id = alvo["id"] if alvo else None
@@ -111,7 +114,7 @@ def processar_mensagem(con, dados: MensagemRecebidaIn, agora: datetime, ator: st
         pac = pacientes_tel[0] if len(pacientes_tel) == 1 else None
         acao, consulta_id, paciente_id = ("AMBIGUA" if alvos else "SEM_CONSULTA"), None, pac["id"] if pac else None
         tarefa_id = criar_tarefa(con, agora, consulta_id=None, paciente_id=paciente_id, tipo="RESPONDER",
-                                 motivo=f"Mensagem de {dados.telefone} sem consulta futura: \"{dados.texto[:200]}\"")
+                                 motivo=f"Mensagem de {dados.telefone} sem consulta futura: \"{texto_para_registro(dados.texto[:200])}\"")
         nome, inicio = (pac["nome"] if pac else ""), None
     else:
         consulta_id, paciente_id, nome, inicio = alvo["id"], alvo["paciente_id"], alvo["nome"], dt(alvo["inicio"])
@@ -126,13 +129,13 @@ def processar_mensagem(con, dados: MensagemRecebidaIn, agora: datetime, ator: st
         elif decisao.acao == guarda.REMARCAR:
             acao = "TAREFA_REMARCAR"
             tarefa_id = criar_tarefa(con, agora, consulta_id=consulta_id, paciente_id=paciente_id, tipo="REMARCAR",
-                                     motivo=f"Pediu para remarcar: \"{dados.texto[:200]}\"")
+                                     motivo=f"Pediu para remarcar: \"{texto_para_registro(dados.texto[:200])}\"")
         else:  # dúvida, contradição, pergunta ou baixa confiança: a consulta não muda (ADR-07)
             acao = "TAREFA_RESPONDER"
             provavel = leitura["intencao_provavel"]
             tarefa_id = criar_tarefa(con, agora, consulta_id=consulta_id, paciente_id=paciente_id, tipo="RESPONDER",
                                      motivo=f"IA não teve certeza (talvez \"{provavel}\", {leitura['confianca']:.0%}): "
-                                            f"\"{dados.texto[:200]}\"")
+                                            f"\"{texto_para_registro(dados.texto[:200])}\"")
     if acao == "URGENTE":
         resposta = emergencia.orientacao(risco)
     elif acao == "PEDIR_CANCELAMENTO":
@@ -147,12 +150,12 @@ def processar_mensagem(con, dados: MensagemRecebidaIn, agora: datetime, ator: st
     bloqueio = (leitura["intencao"], acao) not in (("confirmar", "CONFIRMOU"), ("cancelar", "PEDIR_CANCELAMENTO")) \
         and leitura["intencao"] in ("confirmar", "cancelar")
     con.execute("INSERT INTO mensagens (paciente_id, consulta_id, direcao, texto, intencao, confianca, acao, criada_em) "
-                "VALUES (?,?,?,?,?,?,?,?)", (paciente_id, consulta_id, "ENTRADA", dados.texto, leitura["intencao_provavel"],
+                "VALUES (?,?,?,?,?,?,?,?)", (paciente_id, consulta_id, "ENTRADA", texto_para_registro(dados.texto), leitura["intencao_provavel"],
                                             leitura["confianca"], acao, iso(agora)))
     con.execute("INSERT INTO mensagens (paciente_id, consulta_id, direcao, texto, acao, criada_em) VALUES (?,?,?,?,?,?)",
                 (paciente_id, consulta_id, "SAIDA", resposta, acao, iso(agora)))
     auditar(con, agora, ator, "MENSAGEM_RECEBIDA", "consulta", consulta_id,
-            f"modelo={ia.VERSAO} intencao={leitura['intencao_provavel']} conf={leitura['confianca']} acao={acao} "
+            f"modelo={leitura['modelo']} intencao={leitura['intencao_provavel']} conf={leitura['confianca']} acao={acao} "
             f"guarda={guarda.VERSAO} motivo={motivo_guarda} bloqueio={'sim' if bloqueio else 'nao'} "
             f"encaminhado={'sim' if tarefa_id else 'nao'}")
     return {"consulta_id": consulta_id, "interpretacao": leitura, "acao": acao, "resposta_automatica": resposta,
@@ -211,6 +214,7 @@ def orientar_urgencia(con, paciente_do_login, ator, agora, risco) -> dict:
         log.exception("Não foi possível registrar a tarefa urgente")
         con.rollback()
         avisada = False
+    ai_core.registrar_bloqueio("emergencia")
     return {"resposta": emergencia.orientacao(risco, avisada), "acao": None,
             "fontes": ["SAMU 192", "CVV 188"], "modo": "emergencia"}
 
@@ -220,10 +224,35 @@ def perguntar_ao_assistente(con, texto: str, paciente_do_login, ator, agora) -> 
     risco = emergencia.detectar(texto)
     if risco:
         return orientar_urgencia(con, paciente_do_login, ator, agora, risco)
+    bloqueio = guardrails.verificar_entrada(texto)
+    if bloqueio:
+        evento = ai_core.registrar_bloqueio(bloqueio)
+        _auditar_ai(con, agora, ator, evento)
+        resposta = ("Não faço avaliação clínica. Procure um profissional de saúde. Em emergência, ligue 192."
+                    if bloqueio == "clinica" else
+                    "Só posso ajudar com orientações administrativas e com seu próprio histórico. "
+                    "Use as opções do portal ou procure a recepção.")
+        return {"resposta": resposta, "acao": None, "fontes": [], "modo": "seguranca"}
     orientacao = assistente.orientar(texto)
     if orientacao["modo"] == "seguranca":
         return orientacao
     pid = paciente_do_login()
     resposta = assistente.responder_historico(
         texto, lambda: proxima_consulta(con, pid, agora), lambda status: contar_no_historico(con, pid, status, agora))
-    return resposta if resposta is not None else orientacao
+    if resposta is not None:
+        return resposta
+    leitura = ia.interpretar(texto)
+    resultado = ai_core.interpretar(texto, orientacao, leitura)
+    if resultado.evento:
+        _auditar_ai(con, agora, ator, resultado.evento)
+    return resultado.resposta
+
+
+def _auditar_ai(con, agora, ator, evento):
+    """Sem pergunta, saída livre, prompt ou identificador de paciente."""
+    auditar(con, agora, ator, "AI_CORE", "ia", None, json.dumps({
+        "provedor": evento.provedor, "modelo": evento.modelo, "prompt": evento.prompt,
+        "duracao_ms": evento.duracao_ms, "intencao": evento.intencao, "resultado": evento.resultado,
+        "fallback": evento.fallback, "bloqueio": evento.bloqueio, "humano": evento.humano,
+        "simulado": evento.simulado, "tokens_entrada": evento.tokens_entrada,
+        "tokens_saida": evento.tokens_saida}, ensure_ascii=False))

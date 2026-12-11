@@ -10,7 +10,6 @@ from typing import Callable
 from sklearn.feature_extraction.text import TfidfVectorizer
 from .. import regras as R
 from .classificador import normalizar, interpretar
-from .provedor import sugerir_reescrita
 
 @lru_cache(maxsize=1)
 def base():
@@ -75,10 +74,6 @@ def orientar(texto):
     i=int(scores.argmax())
     if scores[i]>=0.23:
         d=dados[i]; resposta=d['resposta']; modo='recuperacao'
-        sugestao=sugerir_reescrita(resposta)
-        if sugestao is not None:
-            # Texto oficial continua visível; geração é apenas uma sugestão de leitura.
-            return {'resposta':resposta,'sugestao_ia':sugestao,'acao':d.get('acao'),'fontes':[d['fonte']],'modo':'rag_local'}
         return {'resposta':resposta,'acao':d.get('acao'),'fontes':[d['fonte']],'modo':modo}
     if re.search(r'\b(agendar|marcar|marcacao|horario|vaga)\b',t):
         return {'resposta':'Escolha o atendimento e o dia. O sistema mostra somente vagas disponíveis.','acao':'agendar','fontes':['Manual do EloSaúde'],'modo':'orientacao'}

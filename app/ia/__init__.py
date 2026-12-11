@@ -5,6 +5,8 @@
 - emergencia: reconhece risco à vida antes de qualquer ação administrativa;
 - assistente: orientação administrativa do portal;
 - provedor: ponto único de chamada a um modelo generativo local (desligado por padrão).
+- service: estratégia híbrida, validação e fallback, sem executar operações;
+- providers, prompts, contratos, guardrails e telemetria: infraestrutura do AI Core.
 
 Quem executa ações é app.servicos, depois de consultar este pacote.
 """
