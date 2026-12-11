@@ -2,6 +2,16 @@
 
 Ambiente local de testes. **Use somente dados fictícios.**
 
+## Roteamento administrativo opcional
+
+Para experimentar a alternativa determinística, use um banco sintético separado, `AGENDAUBS_DEMO=1` e `AGENDAUBS_AI_ROUTER_ENABLED=1`. Inicie Uvicorn somente com `--host 127.0.0.1`. O padrão é desligado; não é preciso habilitar IA generativa ou ferramentas simuladas. O prazo `AGENDAUBS_AI_ROUTER_TIMEOUT_SECONDS` aceita 0,1 a 5 segundos, padrão 5. O aplicativo não inicia geração para esse recurso.
+
+Pergunte “Minhas consultas”, “Vagas com dentista amanhã à tarde”, “Minha lista de espera”, “Minhas ofertas”, “Quais documentos levar?”, “Indicadores deste mês” (gerente) ou “Minha agenda profissional amanhã” (profissional). Informações vêm dos serviços autorizados; consultas não reservam nem alteram registros. Pedidos ambíguos, negações ou filtros sem suporte pedem esclarecimento. Próxima consulta e contagens históricas anteriores continuam no fluxo legado.
+
+O painel do gerente mostra regras, ML, recuperação, LLM, humano, segurança, média/P95, ferramentas, origens, fallback e gerações de apresentação dispensadas. Contadores pertencem ao processo e excluem atendimentos resolvidos antes de chegar ao router. “Sem chamada ao modelo” não é uma estimativa de chamadas que teriam acontecido.
+
+Avaliação experimental, separada do aplicativo: `python -m ml.avaliar_roteamento --saida resultado.json`; acrescente `--modelo-real` somente com Llama já carregado e recursos disponíveis. Usa 128 tokens, temperatura zero e uma geração; não carrega modelo. Não execute em paralelo com pytest ou navegador. [Configuração manual e limites](fase-04-otimizacao/03-configuracao-llm.md), [resultados](fase-04-otimizacao/09-avaliacao-comparativa.md).
+
 ## Instalação (Windows)
 
 Requisitos: Python 3.12 ou superior (verificado com 3.13.14).

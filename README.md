@@ -1,5 +1,7 @@
 # EloSaúde
 
+A otimização complementar acrescenta [roteamento administrativo local](docs/fase-04-otimizacao/14-relatorio-final.md), com regras, ML, FAQ e respostas derivadas das sete leituras controladas. `AGENDAUBS_AI_ROUTER_ENABLED=1` exige demonstração com dados sintéticos; padrão desligado. Essa alternativa não chama o LLM no aplicativo. O seletor compacto do Llama fica no harness experimental; gates pendentes não liberam geração ou escrita autônoma.
+
 Agendamento com lembretes automáticos, **IA que entende a resposta do paciente**, fila de tarefas da recepção e lista de espera, para reduzir faltas numa UBS.
 
 **Status:** ambiente local de testes; não homologado nem implantado em produção. Não usar em atendimentos reais ou com dados reais de pacientes. Cadastros, profissionais, agendas e mensagens são fictícios. As regiões foram informadas pelo usuário e não foram confirmadas como área oficial da UBS Fátima. Consulte [contexto local e limites de validação](docs/PESQUISA_VICOSA.md).

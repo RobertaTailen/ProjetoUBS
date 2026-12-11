@@ -106,6 +106,14 @@ Critérios: nenhum acesso a titular/profissional arbitrário; indicadores só pa
 
 Escritas são apenas contratos de projeto com proposta, confirmação humana específica, idempotência e transação. Não existem ferramentas autônomas de escrita, agentes ou MCP implementados. Avaliação real do modelo e avaliação independente permanecem pendentes. [Gates e relatório](fase-04/16-relatorio-final.md).
 
+## Incremento complementar da Fase 04: otimização híbrida
+
+O mesmo assistente recebe uma alternativa determinística opcional, somente em demonstração local. Regras e classificador distinguem consultas conhecidas, recuperação TF-IDF retorna fontes aprovadas e o executor anterior valida as sete leituras. Datas relativas usam referência e fuso explícitos. Texto e cartões derivam dos resultados tipados, dispensando geração de apresentação. A alternativa não simula um LLM.
+
+No harness experimental, um seletor JSON de opção enumerada pode interpretar linguagem menos direta, com candidatos autorizados do domínio. Python conserva parâmetros, autorização e execução. Não é Tool Calling nativo; não há geração ou escrita autônoma liberada no aplicativo. O padrão permanece desligado. Critérios, ADRs e C4 estão na [arquitetura complementar](fase-04-otimizacao/04-arquitetura-hibrida.md) e na [rastreabilidade](fase-04-otimizacao/11-testes-regressao.md).
+
+Regras RN-21 a RN-24: preservar estado em ambiguidade; rejeitar filtros não representáveis; nunca usar confiança do modelo como autorização; separar métricas de regras, ML, recuperação e LLM e suas origens. A avaliação interna não substitui revisão independente nem libera a Fase 05.
+
 ## Limitações do MVP
 
 - Ambiente local com dados fictícios; não homologado, não pronto para produção.
