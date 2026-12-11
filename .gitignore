@@ -13,6 +13,7 @@ htmlcov/
 
 # Material de curso de terceiros (slides): referência local, fora do versionamento
 formacao/
+projeto-original/
 
 # Bancos de dados operacionais e seus arquivos auxiliares
 *.db

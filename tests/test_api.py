@@ -538,7 +538,11 @@ def test_ct102_resposta_sim_confirma_sozinha(cli):  # RF-090, RF-091, RNF-PRIV-0
     c = agendar(cli, vagas[0]["id"], paciente(cli)).json()
     r = responder(cli, "sim vou")
     assert r["acao"] == "CONFIRMOU" and r["consulta_id"] == c["id"]
-    assert r["resposta_automatica"] == "Obrigado, Paciente! Sua consulta de 14/01 às 08:00 está confirmada."
+    # Fase 03, decisão 6.3: a confirmação agora explica como corrigir engano, remarcar ou cancelar.
+    assert r["resposta_automatica"] == (
+        "Obrigado, Paciente! Sua consulta de 14/01 às 08:00 está confirmada. "
+        "Se confirmou por engano, abra Minhas consultas no portal para remarcar ou cancelar, "
+        "ou procure a recepção. O cancelamento exige sua confirmação.")
     assert cli.get(f"/api/v1/consultas/{c['id']}").json()["status"] == "CONFIRMADA"
 
 

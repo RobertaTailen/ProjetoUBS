@@ -111,7 +111,9 @@ def resposta_automatica(acao: str, nome: str, inicio: datetime | None) -> str:
     n = primeiro_nome(nome)
     quando = f" de {inicio:%d/%m} às {inicio:%H:%M}" if inicio else ""
     return {
-        "CONFIRMOU": f"Obrigado, {n}! Sua consulta{quando} está confirmada.",
+        "CONFIRMOU": f"Obrigado, {n}! Sua consulta{quando} está confirmada. "
+                     "Se confirmou por engano, abra Minhas consultas no portal para remarcar ou cancelar, "
+                     "ou procure a recepção. O cancelamento exige sua confirmação.",
         "CANCELOU": f"Tudo bem, {n}. Sua consulta{quando} foi cancelada e a vaga vai para quem está esperando. "
                     f"Se foi engano, ligue para a {NOME_UNIDADE}.",
         "TAREFA_REMARCAR": f"Recebemos seu pedido, {n}. A recepção vai entrar em contato para remarcar.",

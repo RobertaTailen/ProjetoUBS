@@ -24,10 +24,14 @@ VANTAGEM_MINIMA = 0.1    # sobre a frase administrativa mais parecida
 
 PADROES = {
     AUTOAGRESSAO: re.compile(
-        r"\b(?:me (?:matar|mata|matando|ferir|cortar|machucar|machucando|enforcar)|su[i]?cid[a-z]*|"
+        r"\b(?:me (?:matar|mata|matando|ferir|ferindo|cortar|machucar|machucando|enforcar)|su[i]?cid[a-z]*|"
         r"(?:quero|qro|queria|vontade de|pensando em|penso em) (?:morrer|sumir|desaparecer)|"
         r"(?:tirar|acabar com) (?:a )?minha (?:propria )?vida|acabar com tudo|nao (?:quero|aguento) mais viver|"
-        r"nao vale (?:a )?pena viver|melhor se eu (?:morresse|nao existisse))\b"),
+        r"nao vale (?:a )?pena viver|minha vida nao (?:vale (?:a )?pena|tem (?:mais )?sentido)|"
+        r"(?:dormir|deitar).{0,35}(?:nao (?:mais )?|nunca mais )acordar|"
+        r"(?:todos|todo mundo).{0,25}melhor sem mim|"
+        r"nao vejo (?:mais )?saida (?:para|pra) (?:a )?minha vida|"
+        r"melhor se eu (?:morresse|nao existisse))\b"),
     MEDICA: re.compile(   # baseado em "quando chamar" o SAMU
         r"\b(?:passando (?:muito )?mal|desmai[a-z]*|convuls[a-z]*|infart[a-z]*|avc|derrame|inconsciente|"
         r"dor(?:es)? (?:muito )?(?:fortes?|intensas?|insuportave[a-z]*)|dor (?:(?:muito )?forte )?no peito|"
@@ -35,6 +39,7 @@ PADROES = {
         r"nao (?:ta |esta )?(?:respirando|acordando|responde)|sangrando muito|muito sangue|"
         r"sangramento (?:forte|que nao para)|engasg[a-z]*|envenen[a-z]*|veneno|overdose|intoxica[a-z]*|"
         r"afog[a-z]*|choque eletrico|queimadura (?:grave|grande)|acidente|atropel[a-z]*|baleado|esfaquead[a-z]*|"
+        r"(?:boca|rosto).{0,25}entort[a-z]*.{0,35}(?:nao fala|fala (?:enrolada|estranha)|nao consegue falar)|"
         r"emergencia|socorro)\b"),
 }
 

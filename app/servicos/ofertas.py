@@ -24,10 +24,10 @@ def ofertar_vaga(con, vaga_id, agora, ator):
               AND NOT EXISTS (SELECT 1 FROM consultas c JOIN vagas v ON v.id = c.vaga_id
                                JOIN profissionais pr ON pr.id = v.profissional_id
                               WHERE c.paciente_id = le.paciente_id AND c.status IN ('AGENDADA','CONFIRMADA')
-                                AND pr.tipo = le.tipo_profissional AND substr(v.inicio,1,10) = ?)
+                                AND pr.tipo = le.tipo_profissional AND v.inicio > ? AND v.inicio <= ?)
             ORDER BY le.prioridade, le.entrou_em, le.id
             LIMIT 1""",
-        (vaga["tipo"], vaga_id, vaga["inicio"][:10]),
+        (vaga["tipo"], vaga_id, iso(agora), vaga["inicio"]),
     ).fetchone()
     if candidato is None:
         return None

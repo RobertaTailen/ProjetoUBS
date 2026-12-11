@@ -1,6 +1,6 @@
 """Lista de espera: entrada, consulta, aceite e recusa (RN-05, RN-06)."""
 from ..comum import ErroNegocio, auditar, dt, iso, obter
-from .agendamento import consulta_json, criar_consulta, ler_consulta
+from .agendamento import cancelar_consulta, consulta_json, criar_consulta, ler_consulta
 from .ofertas import expirar_ofertas, oferta_json, ofertar_vaga
 
 
@@ -52,11 +52,40 @@ def _oferta_pendente(con, oferta_id, agora):
 def aceitar_oferta(con, oferta_id, agora, ator):
     o = _oferta_pendente(con, oferta_id, agora)
     le = obter(con, "lista_espera", o["lista_espera_id"], "registro")
-    consulta_id, _ = criar_consulta(con, vaga_id=o["vaga_id"], paciente_id=le["paciente_id"],
-                                    canal_origem="remoto", agora=agora, ator=ator, oferta_id=oferta_id)
-    con.execute("UPDATE ofertas SET status = 'ACEITA' WHERE id = ?", (oferta_id,))
-    con.execute("UPDATE lista_espera SET status = 'ATENDIDO' WHERE id = ?", (le["id"],))
-    auditar(con, agora, ator, "ACEITAR_OFERTA", "oferta", oferta_id, f"consulta={consulta_id}")
+    vaga = obter(con, "vagas", o["vaga_id"], "vaga")
+    profissional = obter(con, "profissionais", vaga["profissional_id"], "profissional")
+    if le["status"] != "OFERTADO" or profissional["tipo"] != le["tipo_profissional"]:
+        raise ErroNegocio(409, "oferta-incompativel", "Oferta incompatível", "Procure a recepção.")
+    anteriores = con.execute(
+        "SELECT c.id, v.inicio FROM consultas c JOIN vagas v ON v.id=c.vaga_id "
+        "JOIN profissionais p ON p.id=v.profissional_id "
+        "WHERE c.paciente_id=? AND c.status IN ('AGENDADA','CONFIRMADA') AND p.tipo=? AND v.inicio>?",
+        (le["paciente_id"], le["tipo_profissional"], iso(agora))).fetchall()
+    if len(anteriores) > 1:
+        raise ErroNegocio(409, "antecipacao-ambigua", "Mais de uma consulta equivalente",
+                          "A recepção precisa identificar a consulta a substituir.")
+    anterior = anteriores[0] if anteriores else None
+    if anterior and dt(vaga["inicio"]) >= dt(anterior["inicio"]):
+        raise ErroNegocio(409, "vaga-nao-antecipa", "Vaga não antecipa a consulta",
+                          "A consulta atual foi preservada. Escolha uma oferta anterior.")
+    # O savepoint também protege chamadas de serviço cujo chamador trate a exceção.
+    con.execute("SAVEPOINT aceite_antecipacao")
+    try:
+        con.execute("UPDATE ofertas SET status = 'ACEITA' WHERE id = ?", (oferta_id,))
+        con.execute("UPDATE lista_espera SET status = 'ATENDIDO' WHERE id = ?", (le["id"],))
+        if anterior:
+            cancelar_consulta(con, anterior["id"], agora, ator, "remarcou")
+        consulta_id, _ = criar_consulta(con, vaga_id=o["vaga_id"], paciente_id=le["paciente_id"],
+                                        canal_origem="remoto", agora=agora, ator=ator, oferta_id=oferta_id)
+        if anterior:
+            auditar(con, agora, ator, "ANTECIPAR", "consulta", consulta_id,
+                    f"consulta_anterior={anterior['id']} oferta={oferta_id}")
+        auditar(con, agora, ator, "ACEITAR_OFERTA", "oferta", oferta_id, f"consulta={consulta_id}")
+    except Exception:
+        con.execute("ROLLBACK TO aceite_antecipacao")
+        con.execute("RELEASE aceite_antecipacao")
+        raise
+    con.execute("RELEASE aceite_antecipacao")
     return consulta_json(ler_consulta(con, consulta_id), agora)
 
 
