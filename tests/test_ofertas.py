@@ -42,3 +42,14 @@ def test_au10_vaga_ocupada_nunca_e_ofertada(cli, rel):
     rel.agora += timedelta(hours=5)
     ids_livres(cli)
     assert not [x for x in cli.get("/api/v1/lista-espera").json() if x["status"] == "OFERTADO"]
+
+
+def test_indicadores_separam_oferta_feita_aceita_e_aproveitada(cli, rel):
+    periodo = "/api/v1/indicadores?inicio=2027-01-01&fim=2027-01-31"
+    oferta = preparar(cli)
+    k = cli.get(periodo).json()
+    assert (k["ofertas_feitas"], k["ofertas_aceitas"], k["vagas_reaproveitadas_com_presenca"]) == (1, 0, 0)
+    rel.agora += timedelta(hours=1)
+    assert cli.post(f"/api/v1/ofertas/{oferta['id']}/aceite").status_code == 201
+    k = cli.get(periodo).json()
+    assert (k["ofertas_feitas"], k["ofertas_aceitas"], k["vagas_reaproveitadas_com_presenca"]) == (1, 1, 0)

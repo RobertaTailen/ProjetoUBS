@@ -1,0 +1,20 @@
+Comando: pytest -q -p no:cacheprovider -W ignore -o log_level=CRITICAL --tb=short --cov=app --cov-report=term-missing
+Ambiente: Windows 11, Python 3.13.14 (.venv existente), 2026-12-10
+
+301 passed in 505.22s (0:08:25)
+
+Name                Stmts   Miss  Cover   Missing
+app\__init__.py         0      0   100%
+app\assistente.py      66     10    85%   49-50, 76, 92-97, 100, 103
+app\auth.py            86      2    98%   97-98
+app\db.py              18      0   100%
+app\emergencia.py      38      1    97%   71
+app\fhir.py            90      5    94%   164-166, 168, 181, 186
+app\guarda.py          70      2    97%   127, 142
+app\ia.py              32      0   100%
+app\main.py           634     43    93%   139-149, 155-159, 285, 299, 344-345, 366, 396, 415, 522, 580-581, 583, 684, 688, 703, 747, 805-806, 869, 956, 960, 962-964, 966-969
+app\portal.py         123      9    93%   32, 53, 57, 83, 86-87, 117, 119, 122
+app\regras.py          53      0   100%
+app\schemas.py         59      0   100%
+app\seed.py            89      0   100%
+TOTAL                1358     72    95%

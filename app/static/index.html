@@ -127,7 +127,7 @@
   .CONFIRMADA { background: var(--verde-claro); color: var(--verde-escuro); }
   .COMPARECEU { background: #eaf1ff; color: #2454a6; }
   .FALTOU { background: #fff0ee; color: var(--erro); }
-  .CANCELADA { background: #f3f4f6; color: #858d89; text-decoration: line-through; }
+  .CANCELADA { background: #f3f4f6; color: #5b625e; text-decoration: line-through; }
   tr.pendente td { background: #fff9eb; }
   .aviso { color: var(--alerta); font-size: 12px; font-weight: 650; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
@@ -153,6 +153,8 @@
     font-size: 14px;
   }
   #toast.erro { background: var(--erro); }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #carregando { position: fixed; z-index: 11; top: 8px; right: 8px; padding: 6px 12px; border-radius: 8px; background: #20352b; color: #fff; font-size: 13px; }
   .vazio { padding: 5px 0; color: var(--cinza); font-size: 14px; line-height: 1.55; }
   .paciente-tela { max-width: 460px; margin: clamp(30px, 7vh, 68px) auto 40px; text-align: center; }
   .paciente-tela .card { padding: clamp(24px, 5vw, 40px); }
@@ -174,8 +176,12 @@
     .card { padding: 17px; border-radius: 12px; }
     .linha > label { flex-basis: 100%; }
     .linha > button { flex: 1 1 auto; }
-    table { min-width: 600px; }
-    th, td { padding: 9px 7px; }
+    /* AU-24: cada linha vira um bloco, para as ações não saírem da tela */
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { padding: 8px 0; border-bottom: 1px solid var(--borda); }
+    td { padding: 4px 0; border: 0; }
+    td[data-rotulo]::before { content: attr(data-rotulo) ": "; color: var(--cinza); font-weight: 700; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -194,6 +200,7 @@
   <button data-aba="tarefas">Tarefas <span id="contTarefas" class="badge" style="display:none"></span></button>
   <button data-aba="lembretes">Lembretes e IA</button>
   <button data-aba="espera">Lista de espera</button>
+  <button data-aba="pacientes">Pacientes</button>
   <button data-aba="painel">Painel</button>
   <button data-aba="cadastros">Cadastros</button>
   <button data-aba="busca">Busca ativa</button>
@@ -210,7 +217,7 @@
                onkeydown="if(event.key==='Enter')entrar()"></label>
         <button class="btn" onclick="entrar()">Entrar</button>
       </div>
-      <p class="vazio" style="margin-top:16px">Credenciais de teste: gerente/gerente123, recepcao/recepcao123, acs/acs123, paciente/paciente123, profissional/profissional123</p>
+      <p class="vazio" style="margin-top:16px">Somente na demonstração local (AGENDAUBS_DEMO=1): gerente/gerente123, recepcao/recepcao123, acs/acs123, paciente/paciente123, profissional/profissional123</p>
     </div></div>
   </section>
 
@@ -299,18 +306,33 @@
   </section>
 
   <!-- ===== Cadastros ===== -->
-  <section id="cadastros">
+  <!-- ===== Pacientes (recepção e gerência) ===== -->
+  <section id="pacientes">
+    <div class="card">
+      <h2>Buscar paciente</h2>
+      <form class="linha" onsubmit="event.preventDefault();buscarPacientes()">
+        <label>Nome, CPF ou CNS <input id="qPaciente" autocomplete="off"></label>
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+      <div id="resultadoPacientes" style="margin-top:12px" aria-live="polite"></div>
+    </div>
     <div class="card">
       <h2>Novo paciente</h2>
-      <div class="linha">
-        <label>Nome <input id="nNome"></label>
-        <label>CNS (15 dígitos) <input id="nCns" inputmode="numeric"></label>
-        <label>Telefone (DDD+número) <input id="nTel" inputmode="numeric"></label>
+      <form class="linha" onsubmit="event.preventDefault();novoPaciente(this)">
+        <label>Nome completo <input id="nNome" required minlength="3" maxlength="120"></label>
+        <label>CNS (15 dígitos) <input id="nCns" inputmode="numeric" pattern="[0-9]{15}"></label>
+        <label>CPF (11 dígitos) <input id="nCpf" inputmode="numeric" pattern="[0-9]{11}"></label>
+        <label>Telefone (DDD+número) <input id="nTel" inputmode="numeric" required pattern="[0-9]{10,11}"></label>
         <label>Canal <select id="nCanal"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option></select></label>
-        <label>Região / bairro <input id="nMicro" style="min-width:140px"></label>
-        <button class="btn" onclick="novoPaciente()">Cadastrar</button>
-      </div>
+        <label>Região / bairro <input id="nMicro" maxlength="80"></label>
+        <button class="btn" type="submit">Cadastrar</button>
+      </form>
+      <p class="vazio">Informe CNS ou CPF. Use somente dados fictícios neste ambiente.</p>
     </div>
+  </section>
+
+  <!-- ===== Cadastros ===== -->
+  <section id="cadastros">
     <div class="card">
       <h2>Abrir agenda</h2>
       <div class="linha">
@@ -338,6 +360,7 @@
       <p class="rodape">Ambiente local de testes · não homologado para atendimento real · dados fictícios</p></div>
   </section>
 </main>
+<div id="carregando" role="status" hidden>Carregando…</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -358,7 +381,7 @@ function toast(texto, erro = false) {
 
 let sessao = null;
 try { sessao = JSON.parse(sessionStorage.getItem("agendaubs") || "null"); } catch { sessao = null; }
-const ABAS = { recepcao: ["recepcao", "tarefas", "espera"], gerente: ["recepcao", "tarefas", "lembretes", "espera", "painel", "cadastros"],
+const ABAS = { recepcao: ["recepcao", "tarefas", "espera", "pacientes"], gerente: ["recepcao", "tarefas", "lembretes", "espera", "pacientes", "painel", "cadastros"],
                acs: ["busca"], integracao: ["lembretes"] };
 
 async function entrar() {
@@ -373,13 +396,34 @@ async function entrar() {
 }
 function sair() { sessao = null; try { sessionStorage.removeItem("agendaubs"); } catch {} iniciar(); }
 
+let emAndamento = 0;
+function ocupado(delta) {
+  emAndamento += delta;
+  $("carregando").hidden = emAndamento === 0;
+  document.querySelector("main").setAttribute("aria-busy", String(emAndamento > 0));
+}
+// erro de API já mostrado ao usuário não precisa estourar de novo; os demais continuam visíveis
+addEventListener("unhandledrejection", e => { if (e.reason?.avisado) e.preventDefault(); });
+// AU-28: randomUUID só existe em contexto seguro (https ou localhost)
+const novaChave = () => crypto.randomUUID ? crypto.randomUUID()
+  : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+
 async function api(metodo, caminho, corpo, extras = {}) {
+  const botao = metodo !== "GET" && document.activeElement?.tagName === "BUTTON" ? document.activeElement : null;
+  if (botao) botao.disabled = true;
+  ocupado(1);
+  try { return await chamar(metodo, caminho, corpo, extras); }
+  catch (e) { if (e instanceof TypeError) { toast("Sem conexão com o servidor. Nada foi confirmado.", true); e.avisado = true; } throw e; }
+  finally { ocupado(-1); if (botao) botao.disabled = false; }
+}
+
+async function chamar(metodo, caminho, corpo, extras) {
   const headers = { ...(sessao ? { Authorization: "Bearer " + sessao.token } : {}), ...extras };
   if (corpo) headers["Content-Type"] = "application/json";
   const r = await fetch(API + caminho, { method: metodo, headers, body: corpo ? JSON.stringify(corpo) : undefined });
   const dados = await r.json().catch(() => ({}));
-  if (r.status === 401 && sessao) { sair(); toast("Sessão expirada. Entre de novo.", true); throw dados; }
-  if (!r.ok) { toast(`${dados.title || "Erro"}: ${dados.detail || r.status}`, true); throw dados; }
+  if (r.status === 401 && sessao) { sair(); toast("Sessão expirada. Entre de novo.", true); dados.avisado = true; throw dados; }
+  if (!r.ok) { toast(`${dados.title || "Erro"}: ${String(dados.detail || r.status).replaceAll("Value error, ", "")}`, true); dados.avisado = true; throw dados; }
   return dados;
 }
 
@@ -387,7 +431,8 @@ async function api(metodo, caminho, corpo, extras = {}) {
 document.querySelectorAll("#abas button").forEach(b => b.onclick = () => mostrar(b.dataset.aba));
 function mostrar(aba) {
   document.querySelectorAll("section").forEach(s => s.classList.toggle("ativo", s.id === aba));
-  document.querySelectorAll("#abas button").forEach(b => b.classList.toggle("ativo", b.dataset.aba === aba));
+  document.querySelectorAll("#abas button").forEach(b => { b.classList.toggle("ativo", b.dataset.aba === aba);
+    b.dataset.aba === aba ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
   document.body.classList.toggle("modo-paciente", aba === "confirmar" || aba === "login");
   ({ recepcao: carregarConsultas, espera: carregarLista, painel: carregarPainel, tarefas: carregarTarefas,
      busca: carregarBusca }[aba] || (() => {}))();
@@ -408,7 +453,7 @@ async function carregarProfissionais() {
 async function buscarVagas() {
   const tipo = $("vTipo").value;
   const vagas = await api("GET", `/vagas?data=${$("vData").value}${tipo ? "&tipo=" + tipo : ""}`);
-  $("vagas").innerHTML = vagas.length ? `<table><tr><th>Hora</th><th>Profissional</th><th></th></tr>${vagas.map(v =>
+  $("vagas").innerHTML = vagas.length ? `<table><tr><th scope="col">Hora</th><th scope="col">Profissional</th><th scope="col"><span class="so-leitor">Ação</span></th></tr>${vagas.map(v =>
     `<tr><td>${fmtHora(v.inicio)}</td><td>${esc(v.profissional)} · ${nomeTipo[v.tipo]}</td>
      <td><button class="btn pequeno" onclick="agendar(${v.id})">Agendar</button></td></tr>`).join("")}</table>`
     : `<p class="vazio">Nenhuma vaga livre nesta data.</p>`;
@@ -416,14 +461,14 @@ async function buscarVagas() {
 async function agendar(vagaId) {
   const c = await api("POST", "/consultas",
     { vaga_id: vagaId, paciente_id: Number($("vPaciente").value), canal_origem: $("vCanal").value },
-    { "Idempotency-Key": crypto.randomUUID() });
+    { "Idempotency-Key": novaChave() });
   toast(`Consulta agendada para ${fmtDataHora(c.inicio)}. Lembretes programados.`);
   $("cData").value = c.inicio.slice(0, 10);
   buscarVagas(); carregarConsultas();
 }
 async function carregarConsultas() {
   const cs = await api("GET", `/consultas?data=${$("cData").value}`);
-  $("consultas").innerHTML = cs.length ? `<table><tr><th>Hora</th><th>Paciente</th><th>Profissional</th><th>Status</th><th>Ações</th></tr>${cs.map(c => `
+  $("consultas").innerHTML = cs.length ? `<table><tr><th scope="col">Hora</th><th scope="col">Paciente</th><th scope="col">Profissional</th><th scope="col">Status</th><th scope="col">Ações</th></tr>${cs.map(c => `
     <tr class="${c.pendente_confirmacao ? "pendente" : ""}">
       <td>${fmtHora(c.inicio)}</td>
       <td>${esc(c.paciente)}${c.origem_lista_espera ? ' <span class="badge">lista de espera</span>' : ""}
@@ -487,7 +532,7 @@ const nomeTarefa = { URGENTE: "URGENTE: ligar agora", LIGAR: "Ligar: sem respost
 async function carregarTarefas() {
   const ts = await api("GET", "/tarefas");
   const c = $("contTarefas"); c.textContent = ts.length; c.style.display = ts.length ? "inline-block" : "none";
-  $("listaTarefas").innerHTML = ts.length ? `<table><tr><th>Tarefa</th><th>Paciente</th><th>Consulta</th><th>Motivo</th><th>Resultado do contato</th></tr>${ts.map(t => `
+  $("listaTarefas").innerHTML = ts.length ? `<table><tr><th scope="col">Tarefa</th><th scope="col">Paciente</th><th scope="col">Consulta</th><th scope="col">Motivo</th><th scope="col">Resultado do contato</th></tr>${ts.map(t => `
     <tr><td><span class="badge ${t.tipo === "LIGAR" || t.tipo === "URGENTE" ? "FALTOU" : "AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
       <td>${esc(t.paciente || "—")}<br><span class="vazio">${esc(t.telefone || "")}</span></td>
       <td>${t.inicio ? fmtDataHora(t.inicio) : "—"}</td>
@@ -508,7 +553,7 @@ async function concluirTarefa(id, resultado) {
 async function carregarBusca() {
   const f = await api("GET", `/faltosos?inicio=${$("bIni").value}&fim=${$("bFim").value}`);
   $("buscaFaltosos").innerHTML = f.length ? f.map(g => `<p><b>Região/bairro: ${esc(g.microarea)}</b> · ${g.faltosos.length} falta(s)</p>
-    <table>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
+    <table><tr><th scope="col">Paciente</th><th scope="col">Telefone</th><th scope="col">Data</th><th scope="col">Atendimento</th></tr>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
     : `<p class="vazio">Nenhuma falta no período.</p>`;
 }
 
@@ -522,7 +567,7 @@ async function carregarLista() {
   const ls = await api("GET", "/lista-espera");
   const ofertas = await Promise.all(ls.filter(l => l.oferta_id).map(l => api("GET", `/ofertas/${l.oferta_id}`)));
   const porId = Object.fromEntries(ofertas.map(o => [o.id, o]));
-  $("lista").innerHTML = ls.length ? `<table><tr><th>Profissional</th><th>Prioridade</th><th>Paciente</th><th>Na fila desde</th><th>Situação</th></tr>${ls.map(l => {
+  $("lista").innerHTML = ls.length ? `<table><tr><th scope="col">Profissional</th><th scope="col">Prioridade</th><th scope="col">Paciente</th><th scope="col">Na fila desde</th><th scope="col">Situação</th></tr>${ls.map(l => {
     const o = porId[l.oferta_id];
     return `<tr><td>${nomeTipo[l.tipo_profissional]}</td><td>${l.prioridade}</td><td>${esc(l.paciente)}</td>
       <td>${fmtDataHora(l.entrou_em)}</td>
@@ -547,24 +592,33 @@ async function carregarPainel() {
     [pct(k.absenteismo_pct), "Absenteísmo (meta: 18%)"],
     [pct(k.confirmacao_pct), "Consultas confirmadas"],
     [pct(k.reaproveitamento_pct), `Vagas reaproveitadas (${k.vagas_reaproveitadas} de ${k.canceladas_com_24h})`],
+    [k.ofertas_feitas, `Vagas oferecidas à lista de espera · ${k.ofertas_aceitas} aceitas · ${k.vagas_reaproveitadas_com_presenca} com presença`],
     [pct(k.agendamento_remoto_pct), "Agendamento remoto (meta: 40%)"],
     [k.consultas, `Consultas · ${k.presencas} presenças, ${k.faltas} faltas`],
     [pct(k.resolvidas_pela_ia_pct), `Respostas resolvidas pela IA (${k.mensagens_recebidas} recebidas)`],
     [k.tarefas_abertas, "Tarefas abertas na recepção"],
   ].map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${esc(t)}</span></div>`).join("");
-  $("porProf").innerHTML = k.por_profissional.length ? `<table><tr><th>Profissional</th><th>Presenças</th><th>Faltas</th><th>Absenteísmo</th></tr>${
+  $("porProf").innerHTML = k.por_profissional.length ? `<table><tr><th scope="col">Profissional</th><th scope="col">Presenças</th><th scope="col">Faltas</th><th scope="col">Absenteísmo</th></tr>${
     k.por_profissional.map(p => `<tr><td>${esc(p.profissional)}</td><td>${p.presencas}</td><td>${p.faltas}</td><td>${pct(p.absenteismo_pct)}</td></tr>`).join("")}</table>`
     : `<p class="vazio">Sem dados no período.</p>`;
   $("faltosos").innerHTML = f.length ? f.map(g => `<p><b>Região/bairro: ${esc(g.microarea)}</b> · ${g.faltosos.length} falta(s)</p>
-    <table>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
+    <table><tr><th scope="col">Paciente</th><th scope="col">Telefone</th><th scope="col">Data</th><th scope="col">Atendimento</th></tr>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
     : `<p class="vazio">Nenhuma falta no período.</p>`;
 }
 
 // ---- cadastros
-async function novoPaciente() {
-  await api("POST", "/pacientes", { nome: $("nNome").value, cns: $("nCns").value || null, telefone: $("nTel").value,
-                                    canal: $("nCanal").value, microarea: $("nMicro").value || null });
-  toast("Paciente cadastrado."); carregarPacientes();
+const mascarar = v => v ? "•".repeat(v.length - 4) + v.slice(-4) : "";
+async function buscarPacientes() {
+  const ps = await api("GET", `/pacientes?limit=50&busca=${encodeURIComponent($("qPaciente").value.trim())}`);
+  $("resultadoPacientes").innerHTML = ps.length ? `<table><tr><th scope="col">Nome</th><th scope="col">CNS</th><th scope="col">CPF</th><th scope="col">Telefone</th><th scope="col">Região</th></tr>${
+    ps.map(p => `<tr><td>${esc(p.nome)}</td><td>${esc(mascarar(p.cns))}</td><td>${esc(mascarar(p.cpf))}</td><td>${esc(p.telefone)}</td><td>${esc(p.microarea || "—")}</td></tr>`).join("")}</table>`
+    : `<p class="vazio">Nenhum paciente encontrado.</p>`;
+}
+async function novoPaciente(form) {
+  if (!$("nCns").value && !$("nCpf").value) return toast("Informe CNS ou CPF.", true);
+  await api("POST", "/pacientes", { nome: $("nNome").value, cns: $("nCns").value || null, cpf: $("nCpf").value || null,
+                                    telefone: $("nTel").value, canal: $("nCanal").value, microarea: $("nMicro").value || null });
+  toast("Paciente cadastrado."); form.reset(); carregarPacientes();
 }
 async function novoProfissional() {
   await api("POST", "/profissionais", { nome: $("fNome").value, tipo: $("fTipo").value });
@@ -580,7 +634,12 @@ async function abrirAgenda() {
 async function telaPaciente(token) {
   const el = $("telaPaciente");
   try {
-    const c = await (await fetch(`${API}/confirmacoes/${token}`)).json();
+    const r = await fetch(`${API}/confirmacoes/${token}`);
+    if (r.status !== 404 && !r.ok) {
+      el.innerHTML = `<h2>Não foi possível abrir agora</h2><p>Tente novamente em instantes.</p><button class="btn" onclick="telaPaciente('${esc(token)}')">Tentar de novo</button>`;
+      return;
+    }
+    const c = await r.json();
     if (!c.inicio) throw c;
     const ativa = ["AGENDADA", "CONFIRMADA"].includes(c.status);
     el.innerHTML = `<h2>Olá, ${esc(c.paciente)}!</h2>
@@ -590,13 +649,20 @@ async function telaPaciente(token) {
         ${c.status === "AGENDADA" ? `<button class="btn" onclick="responder('${token}','confirmar')">Vou comparecer</button>` : ""}
         <button class="btn perigo" onclick="responder('${token}','cancelar')">Não poderei ir</button></div>
         <p class="vazio" style="margin-top:14px">Se não puder ir, cancele: a vaga vai para outra pessoa que está esperando.</p>` : ""}`;
-  } catch { el.innerHTML = `<h2>Link inválido</h2><p>Procure a recepção da UBS.</p>`; }
+  } catch (e) {
+    el.innerHTML = e instanceof TypeError
+      ? `<h2>Sem conexão</h2><p>Não foi possível abrir agora. Tente novamente em instantes.</p><button class="btn" onclick="telaPaciente('${esc(token)}')">Tentar de novo</button>`
+      : `<h2>Link inválido</h2><p>Procure a recepção da UBS.</p>`;
+  }
 }
 async function responder(token, acao) {
   if (acao === "cancelar" && !confirm("Confirmar o cancelamento?")) return;
-  const r = await fetch(`${API}/confirmacoes/${token}`, { method: "POST", headers: { "Content-Type": "application/json" },
-                                                          body: JSON.stringify({ acao }) });
-  const d = await r.json();
+  let r, d;
+  try {
+    r = await fetch(`${API}/confirmacoes/${token}`, { method: "POST", headers: { "Content-Type": "application/json" },
+                                                      body: JSON.stringify({ acao }) });
+    d = await r.json();
+  } catch { return toast("Não foi possível falar com o servidor. Sua resposta não foi confirmada.", true); }
   if (!r.ok) return toast(d.detail || "Erro", true);
   toast(acao === "confirmar" ? "Obrigado! Presença confirmada." : "Consulta cancelada. Obrigado por avisar!");
   telaPaciente(token);
@@ -623,6 +689,13 @@ async function iniciar() {
   const atual = document.querySelector("#abas button.ativo")?.dataset.aba;
   mostrar(minhas.includes(atual) ? atual : minhas[0]);
 }
+// rótulo de cada célula, usado quando a tabela vira blocos em telas estreitas
+new MutationObserver(() => document.querySelectorAll("table").forEach(tb => {
+  const nomes = [...tb.querySelectorAll("th")].map(th => th.textContent.trim());
+  tb.querySelectorAll("tr").forEach(tr => tr.querySelectorAll("td").forEach((td, i) => {
+    if (nomes[i] && nomes[i] !== "Ação") td.dataset.rotulo = nomes[i];
+  }));
+})).observe(document.querySelector("main"), { childList: true, subtree: true });
 window.addEventListener("hashchange", iniciar);
 iniciar();
 </script>

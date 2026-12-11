@@ -1018,9 +1018,18 @@ def indicadores(inicio: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
         "reaproveitamento_pct": R.taxa(reaproveitadas, canc_24h),
         "vagas_reaproveitadas_com_presenca": reaproveitadas_compareceram,
         "agendamento_remoto_pct": R.taxa(remotas, len(rows)),
+        **_indicadores_ofertas(con, a, b),
         **_indicadores_ia(con, a, b),
         "por_profissional": sorted(por_prof.values(), key=lambda d: d["profissional"]),
     }
+
+
+def _indicadores_ofertas(con, a, b) -> dict:
+    """Ofertas à lista de espera para vagas do período. Aceita não é o mesmo que aproveitada com presença."""
+    total, aceitas = con.execute(
+        "SELECT COUNT(*), COALESCE(SUM(o.status = 'ACEITA'), 0) FROM ofertas o JOIN vagas v ON v.id = o.vaga_id "
+        "WHERE v.inicio BETWEEN ? AND ?", (a, b)).fetchone()
+    return {"ofertas_feitas": total, "ofertas_aceitas": aceitas}
 
 
 def _indicadores_ia(con, a, b) -> dict:
