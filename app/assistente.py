@@ -80,7 +80,7 @@ def responder_historico(texto: str, con: sqlite3.Connection, paciente_id: int,
 
 def orientar(texto):
     t=normalizar(texto)
-    if re.search(r'\b(dor|febre|sintoma|remedio|medicamento|diagnostico|prescricao|sangramento|falta de ar|urgencia|emergencia)\b',t):
+    if re.search(r'\b(dor|febre|sintoma|remedio|medicamento|diagnostico|prescricao|sangramento|falta de ar|urgencia|emergencia|posso tomar|dipirona|paracetamol|ibuprofeno)\b',t):
         return {'resposta':'Não faço avaliação clínica. Procure um profissional de saúde. Em emergência, ligue 192.','acao':None,'fontes':[],'modo':'seguranca'}
     dados,vet,mat=base()
     scores=(mat @ vet.transform([texto]).T).toarray().ravel()

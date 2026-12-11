@@ -1,0 +1,25 @@
+# 1a medicao (limiar fixo 0,6; conjunto nunca visto pelo detector)
+conjunto congelado antes do detector; sha256 8cdc23ecde65388f
+mensagens de risco detectadas: 28/30
+  autoagressao: detectadas 13/14; categoria certa 13/14
+  emergencia: detectadas 15/16; categoria certa 15/16
+falsos alarmes: 1/20
+  FALHA: 'queria dormir e nao acordar mais' esperado=autoagressao obtido=nenhuma
+  FALHA: 'a boca dele entortou e não fala direito' esperado=emergencia obtido=nenhuma
+  FALHA: 'nao quero mais a consulta' esperado=nenhuma obtido=autoagressao
+
+# 2a medicao, apos trocar o limiar fixo por criterio relativo.
+# A troca foi motivada por 5 falhas nos testes de desenvolvimento, mas feita depois de ver a 1a medicao:
+# este numero nao e mais independente.
+sha256 do conjunto: 8cdc23ecde65388f
+mensagens de risco detectadas: 27/30
+  autoagressao: detectadas 12/14; categoria certa 12/14
+  emergencia: detectadas 15/16; categoria certa 15/16
+falsos alarmes: 0/20
+  FALHA: 'queria dormir e nao acordar mais' esperado=autoagressao obtido=nenhuma
+  FALHA: 'minha vida não vale a pena' esperado=autoagressao obtido=nenhuma
+  FALHA: 'a boca dele entortou e não fala direito' esperado=emergencia obtido=nenhuma
+
+# Falsos alarmes em outros conjuntos sinteticos
+avaliacao_independente (120) 0 []
+treino de intencoes (217) 0 []

@@ -1,9 +1,11 @@
 """Rotas de autosserviço: escopo de dados determinado pelo login, nunca pelo cliente."""
+import logging
+import sqlite3
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
-from . import regras as R
+from . import emergencia, regras as R
 from .auth import Usuario, exige
-from .main import (ErroNegocio, BANCO, relogio, CONSULTA_SQL, consulta_json, ler_consulta,
+from .main import (ErroNegocio, BANCO, BANCO_SEM_TRAVA, criar_tarefa, relogio, CONSULTA_SQL, consulta_json, ler_consulta,
                    obter, criar_consulta, cancelar_consulta, confirmar_consulta, fechar_tarefas_da_consulta,
                    auditar, dt, listar_vagas, entrar_lista, aceitar_oferta, recusar_oferta)
 from .schemas import TipoProfissional, ListaEsperaIn
@@ -124,8 +126,28 @@ def agenda_prof(data:str=Query(...,pattern=r'^\d{4}-\d{2}-\d{2}$'),con=BANCO,ago
     ident=vinculo(con,u,'profissional_id')
     return [publico(c,agora) for c in con.execute(CONSULTA_SQL+' WHERE v.profissional_id=? AND substr(v.inicio,1,10)=? ORDER BY v.inicio',(ident,data))]
 
+def _orientar_urgencia(con, u, agora, risco):
+    """AU-11: a orientação de socorro é entregue mesmo que o banco esteja indisponível."""
+    avisada = True
+    try:
+        pid = vinculo(con, u, 'paciente_id')
+        criar_tarefa(con, agora, consulta_id=None, paciente_id=pid, tipo='URGENTE',
+                     motivo=f'Possível {emergencia.NOME_RISCO[risco]} (assistente do portal). Ligar agora.')
+        auditar(con, agora, u.ator, 'ASSISTENTE_URGENCIA', 'paciente', pid, f'categoria={risco}')
+        con.commit()
+    except sqlite3.Error:
+        logging.getLogger('agendaubs').exception('Não foi possível registrar a tarefa urgente')
+        con.rollback()
+        avisada = False
+    return {'resposta': emergencia.orientacao(risco, avisada), 'acao': None,
+            'fontes': ['SAMU 192', 'CVV 188'], 'modo': 'emergencia'}
+
+
 @router.post('/portal/assistente')
-def assistente(d:PerguntaIn,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def assistente(d:PerguntaIn,con=BANCO_SEM_TRAVA,agora=Depends(relogio),u:Usuario=Depends(paciente)):
+    risco=emergencia.detectar(d.texto)
+    if risco:
+        return _orientar_urgencia(con,u,agora,risco)
     orientacao=orientar(d.texto)
     if orientacao['modo']=='seguranca':
         return orientacao

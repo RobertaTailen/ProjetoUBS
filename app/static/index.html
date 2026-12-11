@@ -469,7 +469,7 @@ async function processarLembretes() {
 
 const nomeAcao = { CONFIRMOU: "confirmou a consulta sozinha", CANCELOU: "cancelou e liberou a vaga sozinha",
   TAREFA_REMARCAR: "abriu tarefa de remarcação para a recepção", TAREFA_RESPONDER: "não teve certeza e passou para a recepção",
-  PEDIR_CANCELAMENTO: "solicitou confirmação de cancelamento", AMBIGUA: "encaminhou à recepção por ambiguidade", SEM_CONSULTA: "não achou consulta e passou para a recepção" };
+  PEDIR_CANCELAMENTO: "solicitou confirmação de cancelamento", URGENTE: "marcou como urgente para a recepção", AMBIGUA: "encaminhou à recepção por ambiguidade", SEM_CONSULTA: "não achou consulta e passou para a recepção" };
 async function simularResposta(id, telefone, consulta_id) {
   const texto = $("resp-" + id).value.trim();
   if (!texto) return toast("Escreva a resposta do paciente.", true);
@@ -483,12 +483,12 @@ async function simularResposta(id, telefone, consulta_id) {
 }
 
 // ---- tarefas da recepção
-const nomeTarefa = { LIGAR: "Ligar: sem resposta", REMARCAR: "Remarcar", RESPONDER: "Responder mensagem" };
+const nomeTarefa = { URGENTE: "URGENTE: ligar agora", LIGAR: "Ligar: sem resposta", REMARCAR: "Remarcar", RESPONDER: "Responder mensagem" };
 async function carregarTarefas() {
   const ts = await api("GET", "/tarefas");
   const c = $("contTarefas"); c.textContent = ts.length; c.style.display = ts.length ? "inline-block" : "none";
   $("listaTarefas").innerHTML = ts.length ? `<table><tr><th>Tarefa</th><th>Paciente</th><th>Consulta</th><th>Motivo</th><th>Resultado do contato</th></tr>${ts.map(t => `
-    <tr><td><span class="badge ${t.tipo === "LIGAR" ? "FALTOU" : "AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
+    <tr><td><span class="badge ${t.tipo === "LIGAR" || t.tipo === "URGENTE" ? "FALTOU" : "AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
       <td>${esc(t.paciente || "—")}<br><span class="vazio">${esc(t.telefone || "")}</span></td>
       <td>${t.inicio ? fmtDataHora(t.inicio) : "—"}</td>
       <td style="max-width:320px">${esc(t.motivo)}</td>

@@ -21,7 +21,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import db, guarda, ia, regras as R
+from . import db, emergencia, guarda, ia, regras as R
 from .auth import (Usuario, confere_senha, credencial_publica_recusada, emitir_token, exige, hash_senha,
                    modo_demo, usuario_atual)
 from .schemas import (AgendaIn, ConclusaoTarefaIn, ConsultaIn, ListaEsperaIn, LoginIn, MensagemRecebidaIn,
@@ -836,7 +836,16 @@ def processar_mensagem(con, dados: MensagemRecebidaIn, agora: datetime, ator: st
     leitura = ia.interpretar(dados.texto)
     tarefa_id, oferta = None, None
     motivo_guarda, esclarecer = "consulta-nao-identificada", False
-    if alvo is None:
+    risco = emergencia.detectar(dados.texto)
+    if risco:   # AU-11: prevalece sobre qualquer ação administrativa; nada na consulta muda
+        pacientes_tel = con.execute("SELECT id,nome FROM pacientes WHERE telefone=?", (dados.telefone,)).fetchall()
+        consulta_id = alvo["id"] if alvo else None
+        paciente_id = alvo["paciente_id"] if alvo else (pacientes_tel[0]["id"] if len(pacientes_tel) == 1 else None)
+        acao, motivo_guarda = "URGENTE", f"emergencia-{risco}"
+        tarefa_id = criar_tarefa(con, agora, consulta_id=consulta_id, paciente_id=paciente_id, tipo="URGENTE",
+                                 motivo=f"Possível {emergencia.NOME_RISCO[risco]} (mensagem de {dados.telefone}). "
+                                        "Ligar agora.")
+    elif alvo is None:
         pacientes_tel = con.execute("SELECT id,nome FROM pacientes WHERE telefone=?", (dados.telefone,)).fetchall()
         pac = pacientes_tel[0] if len(pacientes_tel) == 1 else None
         acao, consulta_id, paciente_id = ("AMBIGUA" if alvos else "SEM_CONSULTA"), None, pac["id"] if pac else None
@@ -863,7 +872,9 @@ def processar_mensagem(con, dados: MensagemRecebidaIn, agora: datetime, ator: st
             tarefa_id = criar_tarefa(con, agora, consulta_id=consulta_id, paciente_id=paciente_id, tipo="RESPONDER",
                                      motivo=f"IA não teve certeza (talvez \"{provavel}\", {leitura['confianca']:.0%}): "
                                             f"\"{dados.texto[:200]}\"")
-    if acao == "PEDIR_CANCELAMENTO":
+    if acao == "URGENTE":
+        resposta = emergencia.orientacao(risco)
+    elif acao == "PEDIR_CANCELAMENTO":
         token = ler_consulta(con, consulta_id)["token"]
         base = os.getenv("AGENDAUBS_URL", "http://localhost:8000")
         resposta = f"Para confirmar o cancelamento, abra {base}/#confirmar/{token}. Sua consulta continua marcada até você confirmar."
@@ -897,7 +908,7 @@ def listar_tarefas(status: str = Query("ABERTA", pattern="^(ABERTA|CONCLUIDA)$")
              FROM tarefas t LEFT JOIN pacientes p ON p.id = t.paciente_id
              LEFT JOIN consultas c ON c.id = t.consulta_id LEFT JOIN vagas v ON v.id = c.vaga_id
             WHERE t.status = ?
-            ORDER BY CASE t.tipo WHEN 'LIGAR' THEN 0 WHEN 'REMARCAR' THEN 1 ELSE 2 END,
+            ORDER BY CASE t.tipo WHEN 'URGENTE' THEN -1 WHEN 'LIGAR' THEN 0 WHEN 'REMARCAR' THEN 1 ELSE 2 END,
                      COALESCE(v.inicio, t.criada_em), t.id""", (status,)).fetchall()
     return [dict(r) for r in rows]
 
