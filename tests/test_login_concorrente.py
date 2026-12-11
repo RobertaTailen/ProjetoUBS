@@ -3,14 +3,20 @@ import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 
+import httpx
+
 from tests.test_persistencia import API, banco, cli, modelos  # noqa: F401
 
 
 def disparar(cli, n, senha=lambda i: "recepcao123", login=lambda i: "recepcao"):
+    # Um cliente por usuário: evita compartilhar sockets do pool HTTP entre 120 threads.
+    # Windows apresentou WinError 10038 no cliente compartilhado, sem 5xx no servidor.
+    # Concorrência, timeout e asserções são preservados; não há repetição de pedidos.
+    def tentar(i):
+        with httpx.Client(base_url=str(cli.base_url), timeout=30, trust_env=False) as usuario:
+            return usuario.post(f"{API}/auth/login", json={"login": login(i), "senha": senha(i)}).status_code
     with ThreadPoolExecutor(n) as pool:
-        return list(pool.map(
-            lambda i: cli.post(f"{API}/auth/login", json={"login": login(i), "senha": senha(i)}).status_code,
-            range(n)))
+        return list(pool.map(tentar, range(n)))
 
 
 def contar(banco, acao):
