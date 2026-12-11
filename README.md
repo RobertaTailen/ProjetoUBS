@@ -4,26 +4,31 @@ Agendamento com lembretes automáticos, **IA que entende a resposta do paciente*
 
 **Status:** ambiente local de testes; não homologado nem implantado em produção. Não usar em atendimentos reais ou com dados reais de pacientes. Cadastros, profissionais, agendas e mensagens são fictícios. As regiões foram informadas pelo usuário e não foram confirmadas como área oficial da UBS Fátima. Consulte [contexto local e limites de validação](docs/PESQUISA_VICOSA.md).
 
-## Como rodar
+## Como rodar (demonstração local)
 
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt -r requirements-dev.txt
-uvicorn app.main:app --reload
+No Windows, `iniciar_windows.bat` prepara o ambiente e sobe a demonstração. Manualmente:
+
+```powershell
+py -m venv .venv                                   # só se a pasta .venv ainda não existir
+.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+$env:AGENDAUBS_DEMO = "1"
+.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-- Tela: http://localhost:8000. Em um banco vazio, a base de teste é carregada automaticamente na inicialização; entre com uma credencial de teste.
-  A carga inclui 30 pacientes fictícios, 20 dias úteis de histórico para as três especialidades,
-  consultas em todos os estados, tarefas abertas dos três tipos e ofertas/listas de espera.
+No Linux ou macOS: `AGENDAUBS_DEMO=1 uvicorn app.main:app` com o ambiente virtual ativado.
+
+A demonstração **precisa ser pedida** com `AGENDAUBS_DEMO=1`. Sem isso não há contas nem dados de teste, e a aplicação só inicia com `AGENDAUBS_SECRET` de 32 caracteres ou mais (veja `.env.example`; use `--env-file .env`). Ainda não existe cadastro de usuários para uso fora da demonstração.
+
+- Tela: http://localhost:8000. Em um banco vazio, a base de teste (30 pacientes fictícios, 20 dias úteis de histórico, tarefas e lista de espera) é carregada na inicialização.
 - API documentada (OpenAPI 3.1): http://localhost:8000/docs
-- Testes: `pytest -q --cov=app --cov=ml` (os números originais não representam a v2)
-- Métricas da IA: `python -m ml.avaliar`
+- Testes: `pytest -q --cov=app --cov=ml`
+- Avaliações da IA: `python -m ml.avaliar`, `python -m ml.avaliar_acoes`, `python -m ml.avaliar_seguranca`
+- Teste de carga: instruções em `tests/carga/locustfile.py`
 - Business case: `python -m negocio.business_case`
 
-Com Docker: `docker compose up --build`. A configuração fornecida é apenas para execução local; não exponha o serviço publicamente.
+Com Docker (não validado nesta entrega): `AGENDAUBS_DEMO=1 docker compose up --build`. A porta é publicada apenas em `127.0.0.1`.
 
-O carregamento automático ocorre apenas quando o banco está vazio; reiniciar o sistema não apaga nem duplica dados existentes. Configure `AGENDAUBS_AUTO_SEED=0` para desativá-lo. Para recriar uma base limpa, pare o servidor e remova somente o banco de teste configurado em `AGENDAUBS_DB` (no `iniciar_windows.bat`, `agendaubs_v2.db`).
+O carregamento automático só ocorre com o banco vazio; reiniciar não apaga nem duplica dados. `AGENDAUBS_AUTO_SEED=0` desativa. Para uma base limpa, aponte `AGENDAUBS_DB` para um arquivo novo.
 
 ### Credenciais de teste
 
@@ -37,7 +42,7 @@ O carregamento automático ocorre apenas quando o banco está vazio; reiniciar o
 | profissional | profissional123 | profissional | própria agenda |
 | integracao | integracao123 | integração | webhook de mensagens, worker, FHIR |
 
-Essas credenciais são exclusivas para testes locais. Não as utilize em um ambiente real. Para desativar as contas de teste, configure `AGENDAUBS_DEMO=0`.
+Essas credenciais só funcionam com `AGENDAUBS_DEMO=1`. Fora da demonstração elas são recusadas, mesmo que o banco as contenha.
 
 ## Verificação manual dos fluxos
 
@@ -46,7 +51,8 @@ Essas credenciais são exclusivas para testes locais. Não as utilize em um ambi
 3. **Lembretes e IA → Gerar prévias**: visualize a prévia do lembrete de 48h da Maria. Nenhuma mensagem é enviada.
 4. Na caixa de resposta, escreva como paciente:
    - `vou sim, obrigada!` → a IA confirma sozinha e responde à paciente;
-   - gere outra prévia e teste também `dá pra mudar pra quinta?` → vira tarefa de **remarcar** para a recepção.
+   - gere outra prévia e teste também `dá pra mudar pra quinta?` → vira tarefa de **remarcar** para a recepção;
+   - `não vou poder ir` → a consulta continua marcada e o paciente recebe o link para confirmar o cancelamento.
 5. **Tarefas**: aparece "Ligar: sem resposta" para quem tem consulta em menos de 12h e não respondeu. Clique em **Confirmou**.
 6. **Recepção**: cancele a consulta das 09:00 do 2º dia útil e veja, em **Lista de espera**, a vaga oferecida a quem tem prioridade 1.
 7. Saia e entre como `acs`: o perfil tem acesso à busca ativa.
@@ -56,25 +62,21 @@ Essas credenciais são exclusivas para testes locais. Não as utilize em um ambi
 
 ```
 app/
-  regras.py     regras de negócio puras
-  ia.py         classificador de intenção (TF-IDF + regressão logística)
-  main.py       API REST: rotas, serviços, erros RFC 9457, webhook de mensagens, tarefas
-  fhir.py       fachada FHIR R4 (Patient, Practitioner, Schedule, Slot, Appointment)
-  auth.py       login, token assinado e perfis
-  schemas.py    contratos de entrada (viram o OpenAPI)
-  db.py         SQLite + índice único + auditoria somente de inclusão
-  seed.py       dados fictícios de teste
-  static/index.html  front-end (HTML + JS puro)
-ml/
-  intencoes.csv  187 exemplos rotulados (escritos pela equipe)
-  avaliar.py     validação cruzada 5x10 -> métricas do model card
-  MODEL_CARD.md  o que o modelo faz, como foi avaliado e seus limites
-negocio/business_case.py  consultas e custo por mês, com premissas explícitas
-tests/test_api.py         testes automatizados da API
-tests/carga/locustfile.py teste de carga
-resultados/               resultados do teste de carga e do business case
-Dockerfile, docker-compose.yml, .github/workflows/ci.yml
+  main.py        monta a aplicação: erros RFC 9457, cabeçalhos, OpenAPI, ciclo de vida
+  comum.py       transação, relógio e auditoria
+  rotas/         HTTP e autorização (sem SQL)
+  servicos/      casos de uso: acesso, cadastro, agendamento, lista de espera, comunicação, gestão
+  regras.py      regras de negócio puras
+  ia/            classificador, guarda, emergência, assistente (sem acesso ao banco)
+  integracoes/   tradução para FHIR (somente leitura)
+  auth.py  db.py  schemas.py  seed.py  erros.py
+  static/        telas em HTML e JavaScript puro
+ml/              dados, avaliações e model card
+tests/           testes automatizados (inclui test_arquitetura.py) e carga
+docs/            produto, manual e relatórios das fases
 ```
+
+Documentos: [produto e requisitos](docs/PRODUTO.md) · [manual](docs/MANUAL.md) · [arquitetura](docs/fase-02/07-arquitetura.md) · [relatório da Fase 02](docs/fase-02/16-relatorio-final.md)
 
 ## Limites antes de uso real
 
@@ -83,7 +85,7 @@ Dockerfile, docker-compose.yml, .github/workflows/ci.yml
 | SQLite | PostgreSQL gerenciado, hospedado no Brasil |
 | Mensagens não são enviadas; processamento é manual ou worker local | Integração validada com provedor de mensagens e monitoramento operacional |
 | Token local assinado com HMAC | Provedor de identidade institucional e gestão segura de credenciais |
-| Classificador de intenção com dados sintéticos | Avaliação independente, governança clínica e validação antes de automatizar ações |
+| Classificador de intenção e detector de emergência com dados sintéticos | Avaliação independente, governança clínica e validação antes de automatizar ações |
 | Integração FHIR de leitura em testes | Validação de conformidade e integração com os sistemas institucionais |
 
 Não houve implantação pública, homologação institucional, auditoria independente de segurança ou validação de fluxo com a UBS. O serviço não deve ser usado para atendimento real.
@@ -100,4 +102,4 @@ Não houve implantação pública, homologação institucional, auditoria indepe
 
 ## Verificação automatizada
 
-Consulte `resultados/testes_v2.txt` para o resultado efetivamente executado. As duas verificações com modelos FHIR foram ignoradas por ausência de `fhir.resources` no ambiente; instale as dependências de desenvolvimento para executá-las. A sintaxe dos dois scripts de interface foi verificada com Node.js; não foi feito teste visual interativo de navegador.
+O resultado da última execução está em [docs/fase-02/11-testes-regressao.md](docs/fase-02/11-testes-regressao.md). Docker, CI e a validação oficial HL7 FHIR não foram executados.

@@ -1,0 +1,68 @@
+........................................................................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+....................................                                     [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+app\__init__.py                    0      0   100%
+app\assistente.py                  2      0   100%
+app\auth.py                       87      2    98%   102-103
+app\comum.py                      48      0   100%
+app\db.py                         18      0   100%
+app\erros.py                       4      0   100%
+app\ia\__init__.py                 2      0   100%
+app\ia\assistente.py              64      6    91%   45-46, 64, 81, 84, 87
+app\ia\classificador.py           32      0   100%
+app\ia\emergencia.py              38      1    97%   71
+app\ia\guarda.py                  71      2    97%   132, 147
+app\ia\provedor.py                16      7    56%   19-27
+app\integracoes\__init__.py        0      0   100%
+app\integracoes\fhir.py           52      0   100%
+app\main.py                      127     14    89%   41-43, 47-52, 71-75
+app\regras.py                     53      0   100%
+app\rotas\__init__.py              0      0   100%
+app\rotas\agendamento.py          38      0   100%
+app\rotas\autenticacao.py         12      1    92%   19
+app\rotas\cadastro.py             23      0   100%
+app\rotas\comunicacao.py          21      0   100%
+app\rotas\dependencias.py         12      0   100%
+app\rotas\fhir.py                 55      3    95%   65, 76, 79
+app\rotas\gestao.py               17      0   100%
+app\rotas\lista_espera.py         21      0   100%
+app\rotas\portal.py               62      0   100%
+app\schemas.py                    59      0   100%
+app\seed.py                       91      0   100%
+app\servicos\__init__.py           0      0   100%
+app\servicos\acesso.py            34      1    97%   52
+app\servicos\agendamento.py      172     16    91%   36, 48, 93-94, 108, 127, 137, 141, 154-155, 157, 224, 228, 263, 266-268
+app\servicos\cadastro.py          24      0   100%
+app\servicos\comunicacao.py      139     11    92%   39-40, 96, 178, 182, 184-186, 188-190
+app\servicos\gestao.py            57      0   100%
+app\servicos\lista_espera.py      54      6    89%   40, 84, 86-88, 92
+app\servicos\ofertas.py           28      1    96%   19
+app\servicos\tarefas.py           15      0   100%
+ml\__init__.py                     0      0   100%
+ml\avaliar.py                     27      3    89%   56-58
+ml\avaliar_acoes.py               66     66     0%   7-118
+ml\avaliar_seguranca.py           72     72     0%   8-145
+------------------------------------------------------------
+TOTAL                           1713    212    88%
+Required test coverage of 80% reached. Total coverage: 87.62%
+============================ slowest 12 durations =============================
+7.20s call     tests/test_login_concorrente.py::test_au04_cento_e_vinte_senhas_erradas_nao_geram_erro_500
+4.80s setup    tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[login]
+3.49s setup    tests/test_login_concorrente.py::test_au04_cinquenta_logins_simultaneos
+3.37s call     tests/test_api.py::test_base_teste_carregada_automaticamente_em_banco_vazio
+3.16s call     tests/test_login_concorrente.py::test_au04_cinquenta_logins_simultaneos
+3.04s call     tests/test_seguranca_auth.py::test_au06_banco_da_demonstracao_reaproveitado_nao_aceita_senhas_conhecidas
+2.40s setup    tests/test_portal.py::test_portal_isolamento
+2.17s setup    tests/test_portal.py::test_portal_agenda_e_lista
+2.16s setup    tests/test_portal.py::test_assistente_conta_apenas_consultas_comparecidas_do_paciente
+2.15s call     tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[carga-teste]
+2.12s setup    tests/test_portal.py::test_assistente_responde_proxima_consulta_do_paciente
+2.10s setup    tests/test_portal.py::test_assistente_conta_faltas_apenas_do_paciente
+324 passed in 580.24s (0:09:40)
