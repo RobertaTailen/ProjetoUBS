@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from ..auth import Usuario, exige
 from ..comum import API, BANCO, BANCO_SEM_TRAVA, relogio
 from ..schemas import ListaEsperaIn, TipoProfissional
+from ..schemas_ia import RespostaAssistente
 from ..servicos import acesso, agendamento, comunicacao, lista_espera
 
 router = APIRouter(prefix=API, tags=["Autosserviço"])
@@ -97,6 +98,6 @@ def agenda_prof(data: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANC
     return agendamento.agenda_do_profissional(con, ident, data, agora)
 
 
-@router.post("/portal/assistente")
+@router.post("/portal/assistente", response_model=RespostaAssistente, response_model_exclude_unset=True)
 def assistente(d: PerguntaIn, con=BANCO_SEM_TRAVA, agora=Depends(relogio), u: Usuario = Depends(paciente)):
     return comunicacao.perguntar_ao_assistente(con, d.texto, lambda: _paciente(con, u), u.ator, agora)

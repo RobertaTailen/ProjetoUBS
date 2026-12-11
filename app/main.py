@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from . import db
 from .auth import _segredo, modo_demo
 from .comum import ErroNegocio, log, relogio  # noqa: F401  (relogio: os testes substituem por aqui)
-from .rotas import agendamento, autenticacao, cadastro, comunicacao, fhir, gestao, lista_espera, portal
+from .rotas import agendamento, autenticacao, cadastro, comunicacao, fhir, gestao, ia, lista_espera, portal
 from .seed import popular
 from .servicos.comunicacao import processar_lembretes
 from .servicos.gestao import banco_sem_dados
@@ -148,7 +148,7 @@ async def request_id(request: Request, call_next):
     return resposta
 
 
-for modulo in (autenticacao, cadastro, agendamento, lista_espera, comunicacao, gestao, portal, fhir):
+for modulo in (autenticacao, cadastro, agendamento, lista_espera, comunicacao, gestao, portal, fhir, ia):
     app.include_router(modulo.router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 

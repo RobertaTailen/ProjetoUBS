@@ -129,6 +129,10 @@
   .FALTOU { background: #fff0ee; color: var(--erro); }
   .CANCELADA { background: #f3f4f6; color: #5b625e; text-decoration: line-through; }
   tr.pendente td { background: #fff9eb; }
+  tr.urgente td { background: #fff0ee; border-bottom-color: #edc7c3; }
+  .emergencia { margin: 12px auto; max-width: 1132px; padding: 12px 16px; border: 1px solid #edc7c3; border-radius: 10px; background: #fff7f6; font-size: 14px; line-height: 1.6; }
+  .emergencia a { color: #8f2118; font-weight: 700; }
+  .ia-detalhes { overflow-wrap: anywhere; }
   .aviso { color: var(--alerta); font-size: 12px; font-weight: 650; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
   .kpi { padding: 18px; border: 1px solid var(--borda); border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgba(20,54,40,.045); }
@@ -195,6 +199,7 @@
   <button class="btn sec pequeno" id="btnSair" onclick="sair()" style="display:none">Sair</button>
   <a href="/docs" target="_blank" style="color:#fff;font-size:13px">API (OpenAPI)</a>
 </header>
+<aside class="emergencia" aria-label="Canais de emergência">Em emergência, ligue <a href="tel:192">192 — SAMU</a>. Para apoio emocional, <a href="tel:188">188 — CVV</a>. O EloSaúde não faz triagem e a fila de mensagens não é monitorada continuamente.</aside>
 <nav id="abas">
   <button data-aba="recepcao" class="ativo">Recepção</button>
   <button data-aba="tarefas">Tarefas <span id="contTarefas" class="badge" style="display:none"></span></button>
@@ -203,6 +208,7 @@
   <button data-aba="pacientes">Pacientes</button>
   <button data-aba="painel">Painel</button>
   <button data-aba="cadastros">Cadastros</button>
+  <button data-aba="inteligencia">Inteligência Artificial</button>
   <button data-aba="busca">Busca ativa</button>
 </nav>
 
@@ -225,6 +231,8 @@
   <section id="tarefas">
     <div class="card">
       <h2>Fila da recepção</h2>
+      <p class="vazio">Esta fila não é monitorada continuamente. Tarefas urgentes aparecem primeiro e precisam de contato humano; o sistema não aciona socorro.</p>
+      <p id="urgencias" class="emergencia" role="status" hidden></p>
       <div id="listaTarefas"></div>
     </div>
   </section>
@@ -305,7 +313,20 @@
     <div class="card"><h2>Faltosos por região/bairro (busca ativa dos ACS)</h2><div id="faltosos"></div></div>
   </section>
 
-  <!-- ===== Cadastros ===== -->
+  <section id="inteligencia" aria-labelledby="tituloIA">
+    <div class="card ia-detalhes">
+      <h2 id="tituloIA">Inteligência Artificial</h2>
+      <p class="vazio">Acompanhamento administrativo. A IA orienta e não executa operações na agenda.</p>
+      <button class="btn" onclick="carregarIA()">Atualizar informações</button>
+      <p id="iaEstado" role="status">Selecione esta aba para consultar o AI Core.</p>
+      <p id="iaModelo"></p>
+      <p id="iaEscopo" class="vazio"></p>
+    </div>
+    <div class="kpis" id="iaKpis" aria-live="polite"></div>
+    <div class="card ia-detalhes" style="margin-top:16px"><h2>Prompts versionados</h2><div id="iaPrompts"></div></div>
+    <div class="card ia-detalhes"><h2>Avaliações</h2><div id="iaAvaliacoes"></div></div>
+  </section>
+
   <!-- ===== Pacientes (recepção e gerência) ===== -->
   <section id="pacientes">
     <div class="card">
@@ -381,7 +402,7 @@ function toast(texto, erro = false) {
 
 let sessao = null;
 try { sessao = JSON.parse(sessionStorage.getItem("agendaubs") || "null"); } catch { sessao = null; }
-const ABAS = { recepcao: ["recepcao", "tarefas", "espera", "pacientes"], gerente: ["recepcao", "tarefas", "lembretes", "espera", "pacientes", "painel", "cadastros"],
+const ABAS = { recepcao: ["recepcao", "tarefas", "espera", "pacientes"], gerente: ["recepcao", "tarefas", "lembretes", "espera", "pacientes", "painel", "cadastros", "inteligencia"],
                acs: ["busca"], integracao: ["lembretes"] };
 
 async function entrar() {
@@ -435,7 +456,7 @@ function mostrar(aba) {
     b.dataset.aba === aba ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
   document.body.classList.toggle("modo-paciente", aba === "confirmar" || aba === "login");
   ({ recepcao: carregarConsultas, espera: carregarLista, painel: carregarPainel, tarefas: carregarTarefas,
-     busca: carregarBusca }[aba] || (() => {}))();
+     busca: carregarBusca, inteligencia: carregarIA }[aba] || (() => {}))();
 }
 
 // ---- dados de apoio
@@ -532,8 +553,11 @@ const nomeTarefa = { URGENTE: "URGENTE: ligar agora", LIGAR: "Ligar: sem respost
 async function carregarTarefas() {
   const ts = await api("GET", "/tarefas");
   const c = $("contTarefas"); c.textContent = ts.length; c.style.display = ts.length ? "inline-block" : "none";
+  const urgentes = ts.filter(t => t.tipo === "URGENTE").length;
+  $("urgencias").hidden = !urgentes;
+  $("urgencias").textContent = `${urgentes} tarefa(s) urgente(s) aguardando contato humano. Verifique primeiro esses pedidos. Não há acionamento automático de socorro.`;
   $("listaTarefas").innerHTML = ts.length ? `<table><tr><th scope="col">Tarefa</th><th scope="col">Paciente</th><th scope="col">Consulta</th><th scope="col">Motivo</th><th scope="col">Resultado do contato</th></tr>${ts.map(t => `
-    <tr><td><span class="badge ${t.tipo === "LIGAR" || t.tipo === "URGENTE" ? "FALTOU" : "AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
+    <tr class="${t.tipo === "URGENTE" ? "urgente" : ""}"><td><span class="badge ${t.tipo === "LIGAR" || t.tipo === "URGENTE" ? "FALTOU" : "AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
       <td>${esc(t.paciente || "—")}<br><span class="vazio">${esc(t.telefone || "")}</span></td>
       <td>${t.inicio ? fmtDataHora(t.inicio) : "—"}</td>
       <td style="max-width:320px">${esc(t.motivo)}</td>
@@ -606,6 +630,31 @@ async function carregarPainel() {
     : `<p class="vazio">Nenhuma falta no período.</p>`;
 }
 
+// ---- Inteligência Artificial: backend exclusivo do gerente
+async function carregarIA() {
+  $("iaEstado").textContent = "Consultando o AI Core…";
+  try {
+    const [s, m, a] = await Promise.all([api("GET", "/ia/status"), api("GET", "/ia/metricas"), api("GET", "/ia/avaliacoes")]);
+    const motivos = {desligada:"Geração desligada; atendimento tradicional disponível.", pronto:"Modelo local disponível.",
+      "modelo-nao-configurado":"Modelo não configurado.", "modelo-nao-carregado":"Modelo não carregado no LM Studio.",
+      "estado-do-modelo-indisponivel":"Não foi possível confirmar a disponibilidade do modelo local.",
+      "configuracao-invalida":"Configuração inválida; atendimento tradicional disponível.", simulado:"Provedor simulado para teste de infraestrutura."};
+    $("iaEstado").textContent = motivos[s.motivo] || "Disponibilidade não confirmada.";
+    $("iaModelo").textContent = `Provedor: ${s.provedor} · Modelo: ${s.modelo || "não configurado"} · Modo: ${s.modo}${s.simulado ? " · SIMULADO" : ""}`;
+    $("iaEscopo").textContent = `Métricas desde ${new Date(m.desde).toLocaleString("pt-BR")}, somente deste processo. ${m.simuladas} solicitações simuladas incluídas. P95 usa as últimas ${m.amostra_p95} observações (até 2.048). Reiniciar zera estes agregados.`;
+    $("iaKpis").innerHTML = [[m.solicitacoes,"Solicitações registradas"], [m.tempo_medio_ms == null ? "—" : `${m.tempo_medio_ms} ms`,"Tempo médio"],
+      [m.latencia_p95_ms == null ? "—" : `${m.latencia_p95_ms} ms`,"Latência P95"], [m.falhas,"Falhas"], [m.fallbacks,"Uso do fluxo tradicional após falha"],
+      [m.bloqueios,"Bloqueios de segurança"], [m.encaminhamentos,"Orientações para atendimento humano"], [m.timeouts,"Timeouts"],
+      [m.simuladas,"Solicitações simuladas"]].map(([v,t])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join("");
+    $("iaPrompts").innerHTML = `<table><tr><th scope="col">Finalidade</th><th scope="col">Versão</th></tr>${Object.entries(s.prompts).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`;
+    if (!a.disponivel) { $("iaAvaliacoes").textContent = "Nenhuma avaliação disponível neste ambiente."; return; }
+    const r = a.relatorio;
+    $("iaAvaliacoes").innerHTML = `<p>${esc(r.natureza || "Avaliação interna sintética")} · ${esc(r.data || "")}</p>` +
+      `<p class="vazio">${esc(r.limites || "Não substitui avaliação independente.")}</p>` +
+      `<table><tr><th scope="col">Mecanismo</th><th scope="col">Situação</th><th scope="col">Acurácia</th><th scope="col">F1 macro</th><th scope="col">P95</th></tr>${Object.entries(r.comparacao || {}).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v.situacao)}</td><td>${esc(v.acuracia ?? "—")}</td><td>${esc(v.f1_macro ?? "—")}</td><td>${esc(v.latencia_p95_ms == null ? "—" : v.latencia_p95_ms + " ms")}</td></tr>`).join("")}</table>`;
+  } catch (e) { $("iaEstado").textContent = "Não foi possível consultar agora. Tente novamente."; }
+}
+
 // ---- cadastros
 const mascarar = v => v ? "•".repeat(v.length - 4) + v.slice(-4) : "";
 async function buscarPacientes() {
@@ -645,6 +694,7 @@ async function telaPaciente(token) {
     el.innerHTML = `<h2>Olá, ${esc(c.paciente)}!</h2>
       <p>Sua consulta na <b>${esc(c.unidade)}</b> é em</p><p style="font-size:24px;font-weight:700">${fmtDataHora(c.inicio)}</p>
       <p><span class="badge ${c.status}">${c.status}</span></p>
+      <p class="vazio">Se confirmou por engano ou precisa remarcar, procure a recepção ou abra Minhas consultas no portal. Para cancelar, use a opção abaixo e confirme sua escolha.</p>
       ${ativa ? `<div class="botoes">
         ${c.status === "AGENDADA" ? `<button class="btn" onclick="responder('${token}','confirmar')">Vou comparecer</button>` : ""}
         <button class="btn perigo" onclick="responder('${token}','cancelar')">Não poderei ir</button></div>
