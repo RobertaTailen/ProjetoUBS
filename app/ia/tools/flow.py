@@ -22,7 +22,7 @@ CODIGOS = frozenset({"timeout", "indisponivel", "erro-http", "modelo-nao-carrega
     "estado-do-modelo-indisponivel", "resposta-invalida", "resposta-excessiva", "protocolo-invalido", "escrita-bloqueada",
     "ferramenta-inexistente", "sem-permissao", "limite-chamadas", "parametros-invalidos", "parametros-inseguros",
     "resultado-invalido", "resultado-excessivo", "resultado-inseguro", "backend-indisponivel", "entrada-bloqueada",
-    "resposta-nao-fundamentada", "falha-provedor"})
+    "resposta-nao-fundamentada", "falha-provedor", "limite-concorrencia"})
 
 
 def mensagens(texto, contexto):

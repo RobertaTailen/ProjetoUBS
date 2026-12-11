@@ -1,6 +1,7 @@
 """HTTP local sem SDK, proxy, redirecionamento, repetição ou carregamento de modelo."""
 import json
 import socket
+import threading
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -10,6 +11,7 @@ from ..excecoes import FalhaProvedor
 from .base import Disponibilidade, Geracao
 
 MAX_RESPOSTA = 65536
+_GERACOES = threading.BoundedSemaphore(1)
 
 
 class _SemRedirecionamento(HTTPRedirectHandler):
@@ -26,6 +28,17 @@ class LMStudio:
         self._http = build_opener(ProxyHandler({}), _SemRedirecionamento())
 
     def _json(self, url: str, corpo=None, timeout=None, prazo=None):
+        # Compartilhado entre interpretação e ferramentas: uma geração local por processo.
+        if corpo is None:
+            return self._json_direto(url, corpo, timeout, prazo)
+        if not _GERACOES.acquire(blocking=False):
+            raise FalhaProvedor("limite-concorrencia")
+        try:
+            return self._json_direto(url, corpo, timeout, prazo)
+        finally:
+            _GERACOES.release()
+
+    def _json_direto(self, url, corpo=None, timeout=None, prazo=None):
         dados = json.dumps(corpo, ensure_ascii=False).encode() if corpo is not None else None
         pedido = Request(url, data=dados, headers={"Content-Type": "application/json"})
         limite = timeout or self.config.timeout_s

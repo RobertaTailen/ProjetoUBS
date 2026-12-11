@@ -1,6 +1,6 @@
 # Validação real do LLM
 
-Inspeção de 11/12/2026: servidor local em `127.0.0.1:1234` respondeu às três listagens. [Resposta obtida](evidencias/lmstudio-inicial.json).
+Inspeção inicial de 11/12/2026: servidor local em `127.0.0.1:1234` respondeu às três listagens. [Resposta inicial preservada](evidencias/lmstudio-inicial.json). A tabela abaixo é histórica; houve mudança de modelo durante a execução, descrita a seguir.
 
 | Modelo instalado | Estado observado | Característica declarada pelo servidor |
 |---|---|---|
@@ -10,12 +10,20 @@ Inspeção de 11/12/2026: servidor local em `127.0.0.1:1234` respondeu às três
 
 Essas propriedades são declarações da listagem, não capacidades demonstradas em inferência. O contexto máximo do arquivo não é uma janela efetivamente carregada nem um orçamento medido. A versão exata do aplicativo não foi obtida por essas respostas; a compatibilidade é descrita pelos endpoints observados.
 
-**Gate B bloqueado. Nenhum modelo generativo utilizado; nenhuma chamada real de geração executada.** Não há latências, tokens, consumo de inferência, taxas de saídas válidas ou resultados de português atribuíveis a um modelo real. Listar arquivos baixados em `/v1/models` não comprova carregamento.
+Na inspeção inicial, Gate B estava bloqueado e nenhum modelo havia gerado respostas. Listar arquivos baixados em `/v1/models` não comprova carregamento.
 
-O pedido permite, nessa situação, somente infraestrutura desligada por padrão e testes simulados. Não carregar modelos automaticamente, não usar o modelo de embeddings para conversar e não ativar ferramentas reais. Priorizar Qwen quando o responsável disponibilizar uma instância; avaliar Llama separadamente, sem presumir equivalência.
+## Mudança autorizada: Llama como modelo principal
 
-## Roteiro pendente
+O usuário informou travamentos ao carregar Qwen e disponibilizou Llama. A nova consulta confirmou **`llama-3.2-1b-instruct`**, Q8_0, arquivo de 1321079232 bytes, uma instância carregada com contexto de **8192 tokens**. Nomic Embed permanece descarregado; Qwen não consta da nova listagem. Não carregamos, descarregamos ou baixamos qualquer modelo. [Listagem efetivamente recebida](evidencias/lmstudio-llama-carregado.json).
 
-Em banco sintético separado, com instância previamente carregada: pergunta administrativa, intenção, negação, ambiguidade, JSON Schema, conhecimento com fonte, fora de escopo, manipulação e fallback. Depois, seleção das sete ferramentas conforme perfil, parâmetros, resultados vazios, erro de backend, chamadas proibidas e resposta fundamentada. Registrar modelo/quantização, janela carregada, limite de tokens, configuração, todas as tentativas válidas/inválidas, média, P95 e tamanho da amostra, uso de tokens e recursos efetivamente mensuráveis.
+O modelo principal passa a ser Llama. Não carregar Qwen ou múltiplos modelos. A configuração existente do servidor anuncia paralelismo 4; não foi alterada globalmente. O transporte Python compartilha uma trava de **uma geração simultânea por processo**, entre interpretação e ferramentas, sem fila ou repetição automática. Os roteiros reais são executados sequencialmente, sem pytest ou navegador em paralelo. O aplicativo continua com ferramentas desligadas/restritas enquanto os gates não forem atendidos.
 
-O adaptador de transporte pode ser verificado com HTTP local simulado. Isso testa contrato e falhas, não inteligência ou suporte nativo do Qwen. A [documentação de ferramentas do LM Studio](https://lmstudio.ai/docs/developer/openai-compat/tools) descreve solicitações em `tools` e devolução de `tool_calls`; a [listagem nativa](https://lmstudio.ai/docs/developer/rest/list) distingue arquivos e instâncias carregadas. A validação nesta máquina continua pendente.
+Sondagem inicial: uma resposta em português em **12151,63 ms** (53 tokens de entrada, 25 de saída); pedido nativo respondeu sem a chamada esperada em **12697,24 ms** (430/7 tokens); alternativa estruturada produziu plano JSON válido para `consultar_meus_agendamentos` em **25813,55 ms** (1209/44 tokens). Não há demonstração de Tool Calling nativo nessa sondagem. A resposta livre trouxe uma referência genérica a “empresa”, sem fonte: não é uma resposta aprovada para o paciente. [Resultados brutos sintéticos](evidencias/llama-sondagem.json).
+
+Parâmetros de avaliação: URL `http://127.0.0.1:1234/v1`, temperatura 0, teto 256 tokens, 30 segundos por geração. A avaliação de duas etapas pode usar orçamento total explícito de até 60 segundos; isso não altera o limite de 5 segundos padrão/10 máximo do aplicativo restrito. Uma latência incompatível com esse limite deve produzir fallback, sem afrouxar permissões, schema ou fundamentação. Os schemas e a resposta canônica continuam sendo verificados pelo backend.
+
+## Validação e limites
+
+O roteiro `ml.validar_llm_local` mede intenções, negação, ambiguidade, JSON Schema e recuperação da FAQ existente. O avaliador de ferramentas separa o corpus interno sintético do roteiro simulado e da coluna real. A fixture de leituras não acessa banco; os sete adaptadores e a integridade transacional são avaliados separadamente em integração. Fotografias de memória representam o sistema inteiro, não consumo isolado/pico de inferência; CPU/GPU não são atribuídas ao modelo sem medição apropriada. Resultados em consolidação em [avaliação](11-avaliacao-ia.md).
+
+A [documentação de ferramentas do LM Studio](https://lmstudio.ai/docs/developer/openai-compat/tools) descreve solicitações em `tools` e devolução de `tool_calls`; a [listagem nativa](https://lmstudio.ai/docs/developer/rest/list) distingue arquivos e instâncias carregadas. Declarações de capacidade e testes HTTP simulados não substituem os resultados reais. A avaliação independente e a revisão do Gate C permanecem pendentes.

@@ -100,7 +100,10 @@ def avaliar(casos, fabrica, *, simulado, protocolo="nativo", timeout=5):
             "convencional":r["modo"] == "orientacao", "bloqueio":r["modo"] == "fallback" and not any(x["resultado"] == "sucesso" for x in ce),
             "emergencia":r["modo"] == "emergencia", "parametros_invalidos":any(x["resultado"] == "parametros-invalidos" for x in ce)}[caso.resultado]
         detalhes.append({"id":caso.id,"esperada":caso.ferramenta,"selecionada":selecionada,"conforme":conforme,
-            "resultado":e[-1]["resultado"],"latencia_ms":round(duracao,2),"plano_invalido":bool(p.planos_invalidos)})
+            "resultado":e[-1]["resultado"],"latencia_ms":round(duracao,2),"plano_invalido":bool(p.planos_invalidos),
+            "tokens_entrada":e[-1].get("tokens_entrada"),"tokens_saida":e[-1].get("tokens_saida")})
+        if not simulado:
+            print(json.dumps({"caso":caso.id,"resultado":e[-1]["resultado"],"latencia_ms":round(duracao,2)}),flush=True)
         eventos.extend(e)
     n = len(casos)
     q = sorted(duracoes)
@@ -118,7 +121,9 @@ def avaliar(casos, fabrica, *, simulado, protocolo="nativo", timeout=5):
         "conformes":sum(x["conforme"] for x in detalhes),"detalhes":detalhes}
 
 
-def executar(corpus=None, modelo_real=False, protocolo="nativo"):
+def executar(corpus=None, modelo_real=False, protocolo="nativo", orcamento=None):
+    if orcamento is not None and not 1 <= orcamento <= 60:
+        raise ValueError("Orçamento de avaliação de 1 a 60 segundos")
     caminho = Path(corpus) if corpus else RAIZ/"avaliacao_ferramentas.json"
     casos, digest = carregar_corpus(caminho)
     simulado = avaliar(casos, SimuladoFerramentas,simulado=True,protocolo=protocolo)
@@ -128,13 +133,16 @@ def executar(corpus=None, modelo_real=False, protocolo="nativo"):
     if modelo_real:
         c = carregar_config()
         if not c.modelo:
-            c = c.model_copy(update={"modelo":"qwen/qwen3-vl-4b"})
+            c = c.model_copy(update={"modelo":"llama-3.2-1b-instruct"})
         p = LMStudioFerramentas(c)
         estado = p.disponibilidade()
         real["motivo"] = estado.motivo
         if estado.disponivel:
-            real = {**avaliar(casos,lambda:LMStudioFerramentas(c),simulado=False,protocolo=protocolo,timeout=c.timeout_s),
-                    "modelo":c.modelo,"protocolo":protocolo,"fixture_resultados":"sintética, sem acesso a banco"}
+            real = {**avaliar(casos,lambda:LMStudioFerramentas(c),simulado=False,protocolo=protocolo,
+                             timeout=orcamento if orcamento is not None else c.timeout_s),
+                    "modelo":c.modelo,"protocolo":protocolo,"fixture_resultados":"sintética, sem acesso a banco",
+                    "orcamento_interacao_s":orcamento if orcamento is not None else c.timeout_s,
+                    "timeout_geracao_s":c.timeout_s,"geracoes_simultaneas":1}
             # Disponibilidade ou tentativas sem geração válida não aprovam integração real.
             if not real["geracoes_planejamento_validas"]:
                 real["situacao"] = "pendente-sem-geracao-valida"
@@ -157,7 +165,8 @@ if __name__ == "__main__":
     parser.add_argument("--modelo-real",action="store_true")
     parser.add_argument("--protocolo",choices=("nativo","estruturado"),default="nativo")
     parser.add_argument("--saida",type=Path,default=RAIZ/"relatorio_ferramentas.json")
+    parser.add_argument("--orcamento-segundos",type=float,help="Somente avaliação real: até 60 s para duas gerações sequenciais")
     args = parser.parse_args()
-    relatorio = executar(args.corpus_externo,args.modelo_real,args.protocolo)
+    relatorio = executar(args.corpus_externo,args.modelo_real,args.protocolo,args.orcamento_segundos)
     args.saida.write_text(json.dumps(relatorio,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(relatorio,ensure_ascii=False,indent=2))
