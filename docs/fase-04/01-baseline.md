@@ -12,4 +12,4 @@ Ambiente virtual Python 3.13 existente, não recriado. Bancos originais não usa
 
 Leitura/reanálise dos relatórios das fases 01–03, SRS complementar em `docs/PRODUTO.md`, README, código, testes, contratos, arquitetura, histórico Git e materiais do Módulo 2 disponíveis em `formacao/`. Os materiais permanecem ignorados e não são redistribuídos. Pontos relevantes: decomposição, funções e estruturas Python, SDLC incremental, invariantes, serviços, autorização HTTP, contratos e auditoria. Os achados históricos de ausência de materiais ou Git descrevem fases anteriores.
 
-Referências históricas, distintas desta nova medição: 69/69 verificações de navegador, 52 operações OpenAPI, 30/30 riscos reconhecidos e nenhum modelo generativo utilizado. A validação de navegador e contrato será repetida após o incremento.
+Referências históricas, distintas desta nova medição: 69/69 verificações de navegador, 52 operações OpenAPI, 30/30 riscos reconhecidos e nenhum modelo generativo utilizado. A comparação posterior de contrato e as novas verificações de navegador estão registradas em [testes e regressão](12-testes-regressao.md).

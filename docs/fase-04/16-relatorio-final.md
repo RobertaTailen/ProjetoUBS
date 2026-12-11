@@ -4,7 +4,7 @@
 
 ## 1. Status geral
 
-Em consolidação da regressão final. Gate B foi parcialmente demonstrado com Llama, mas não está aprovado: seleção, negação, fundamentação e latência são inadequadas nos cenários medidos. Gate C continua pendente de avaliação independente e revisões. A infraestrutura na aplicação fica desligada por padrão e restrita a avaliação simulada; o harness real é separado. Não é liberação para produção ou homologação SUS.
+**APROVADO COM RESSALVAS no escopo de infraestrutura e avaliação local. Gate A aprovado.** Gate B foi parcialmente demonstrado com Llama, mas não está aprovado: seleção, negação, fundamentação e latência são inadequadas nos cenários medidos. Gate C continua pendente de avaliação independente e revisões. A integração real não foi liberada: ferramentas na aplicação ficam desligadas por padrão e restritas à avaliação simulada; o harness real é separado. O sistema não está pronto para produção nem homologado pelo SUS.
 
 ## 2 a 4. Branch, baseline e validação real
 
@@ -40,13 +40,15 @@ Erros do cálculo inicial de seleção foram corrigidos por recontagem rastreáv
 
 ## 15 a 17. Testes, cobertura e navegador
 
-188 testes adicionais, incluindo três verificações de persistência da nova rota, concorrência única e honestidade das métricas. Revisão incremental inicial: 183 aprovados; revisão de Llama/metodologia/arquitetura: 25 aprovados. A matriz de persistência foi ampliada após a primeira suíte indicar a ausência dessa cobertura, sem relaxar suas asserções. Suíte completa de 658 e cobertura em consolidação. Nenhum dos 470 testes anteriores foi removido. [Testes e evidências](12-testes-regressao.md).
+Suíte final: **658 aprovados**, 12 avisos, **1571,12 s**, sendo **470 anteriores e 188 novos**. Cobertura `app/`: **97,078% (2658/2738)**, acima da baseline de 96,713%; total `app/` + `ml/`: **86,803% (2802/3228)**. Testes convencionais funcionam sem modelo; a avaliação real foi separada, sem inferência/navegador concorrente com a regressão.
+
+A matriz de persistência foi ampliada após a primeira suíte indicar a falta de cobertura da nova rota, sem relaxar asserções. As rodadas com falha e a interrupção na mudança de modelo foram preservadas; 25 testes específicos de Llama/metodologia/arquitetura também passaram. Nenhum teste anterior foi removido. [Testes, cobertura e limitações](12-testes-regressao.md).
 
 Navegador: **74/74 desligado** e **89/89 simulado**, desktop e 375 px, sem exceções JavaScript. O mesmo assistente ganhou cartões, fontes, vazio, processamento, navegação por teclado e uso pelo profissional; gerente consulta dados agregados no painel, com resultados reais do harness separados da liberação. Nenhum JSON ou nome interno de chamada é exibido ao paciente.
 
 ## 18 a 20. Arquivos, dependências e commits
 
-Núcleo em `app/ia/tools/`, adaptador `providers/ferramentas.py`, prompt v1, ponte `servicos/ferramentas_ia.py`; rotas/contratos e interfaces existentes evoluídos; projeções limitadas nos serviços de agenda/fila. Novos testes, corpus/avaliador e documentos/evidências desta fase. Nenhuma dependência instalada e ambiente virtual Python 3.13 não recriado.
+Núcleo em `app/ia/tools/`, adaptador `providers/ferramentas.py`, prompt v1, ponte `servicos/ferramentas_ia.py`; rotas/contratos e interfaces existentes evoluídos; projeções limitadas nos serviços de agenda/fila. Novos testes, corpus/avaliador e documentos/evidências desta fase. [Lista de arquivos](evidencias/arquivos-alterados.txt), reproduzível por `git diff --name-status 930e19d HEAD`. Nenhuma dependência instalada; ambiente virtual Python 3.13.14 não recriado; `pip check` sem conflitos ([saída](evidencias/dependencias-final.txt)).
 
 OpenAPI **52 → 54 operações**, sem remoções: novo POST `/api/v1/assistente` e GET `/api/v1/ia/ferramentas`. Caminhos e respostas FHIR idênticos ao anterior; cartões opcionais preservam os campos antigos. [Comparação](evidencias/contrato-comparacao.json). Contratos legados incompletos continuam uma pendência.
 
@@ -60,12 +62,13 @@ OpenAPI **52 → 54 operações**, sem remoções: novo POST `/api/v1/assistente
 | `816010f` | navegador desktop/móvel e evidências de falha preservadas |
 | `942f405` | Llama principal, geração única e validação real sequencial |
 | `b4c80d1` | seleção exata, limites reais e avaliação no painel |
+| `f406771` | contratos, requisitos, riscos e resultados reais documentados |
 
-Commits finais de persistência/evidências/documentação serão registrados ao encerrar. Sem push, merge ou publicação. Os 12 hashes de bancos e materiais já foram conferidos e preservados; serão reconferidos ao encerrar.
+O commit final de evidências/encerramento é identificável por `git log -1`, sem necessidade de inserir seu próprio hash no arquivo. Sem push, merge ou publicação. Os **12 hashes de bancos e materiais foram preservados**; `main`, `fix/critical-stabilization` e `feature/ai-core-llm` mantêm seus hashes iniciais. [Originais](evidencias/preservacao-final.json), [branches](evidencias/preservacao-branches.json). As árvores de `app/`, `tests/` e `ml/` são as do código testado em `b4c80d1` ([conferência](evidencias/codigo-testado.json)).
 
 ## 21 a 23. Gates, riscos e recomendação
 
-Gate A aguarda a regressão completa. **Gate B não atendido integralmente**: modelo carregado e geração/alternativa estruturada demonstrados, mas resultados de seleção, negação, RAG e latência insuficientes nos cenários medidos. **Gate C pendente** de avaliação independente e revisões. Ferramentas reais não podem ser ativadas nesta entrega; somente avaliação simulada explícita no aplicativo, com padrão desligado. Não houve escrita autônoma.
+**Gate A aprovado**: registro, executor, schemas, sete leituras, testes simulados e regressão. **Gate B não atendido integralmente**: modelo carregado e geração/alternativa estruturada demonstrados, mas resultados de seleção, negação, RAG e latência insuficientes nos cenários medidos. **Gate C pendente** de avaliação independente e revisões. Ferramentas reais não podem ser ativadas nesta entrega; somente avaliação simulada explícita no aplicativo, com padrão desligado. Não houve escrita autônoma.
 
 Persistem riscos de emergência não reconhecida, fila humana sem monitoramento contínuo, avaliação interna, manipulação não detectada, contratos legados, identidade/privacidade/infraestrutura de produção e ambientes não verificados. [Riscos](14-riscos-remanescentes.md). A interrupção de execução por falha da revisão automática da plataforma foi retomada pelo mesmo fluxo autorizado; o comando bloqueado não havia sido executado e nenhum controle foi contornado.
 

@@ -1,0 +1,17 @@
+{
+  "antes": 52,
+  "depois": 54,
+  "adicionadas": [
+    [
+      "/api/v1/assistente",
+      "post"
+    ],
+    [
+      "/api/v1/ia/ferramentas",
+      "get"
+    ]
+  ],
+  "removidas": [],
+  "fhir_identico": true,
+  "resposta_assistente": "cartoes opcional; campos anteriores preservados"
+}

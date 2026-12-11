@@ -1,0 +1,6 @@
+{
+  "memoria_fisica_total_mib": 8048,
+  "memoria_fisica_disponivel_mib": 158,
+  "percentual_em_uso": 98,
+  "escopo": "sistema durante testes locais; nao e consumo de inferencia"
+}

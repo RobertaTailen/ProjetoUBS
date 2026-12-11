@@ -1,0 +1,222 @@
+.\.venv\Scripts\python.exe :
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\fastapi\testclient.py:1:
+StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+No linha:2 caractere:1
++ .\.venv\Scripts\python.exe -X utf8 -m ml.avaliar_acoes --detalhes *>  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Usuari...ttpx2` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  from starlette.testclient import TestClient as TestClient  # noqa
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556:
+FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting
+the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and
+leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-11 11:06:22,329 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=169f81583bfb4f50bd228366732e9b1c
+2026-12-11 11:06:22,635 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=cdd8f201cf4a44e7a2899c2326d54bb8
+2026-12-11 11:06:22,827 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=7f6a4692d24f4a7abbcac66555fa5e4b
+2026-12-11 11:06:22,911 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=355c08b829624059a3f73508419e2b66
+2026-12-11 11:06:22,964 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=6f316df3cd4c474299916f56629a5d82
+2026-12-11 11:06:23,021 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=bb076840e8b14ea7b16d169415205431
+2026-12-11 11:06:23,073 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=f60b0454e42b4f3294bc0ac438f51564
+2026-12-11 11:06:23,125 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=39d2bbd0762641cdb7aae5db87b67dd8
+2026-12-11 11:06:23,191 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=1f50a897074f4f539579b6fbb9d87f14
+2026-12-11 11:06:23,271 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=5d00d20bbb214a048b989e6d3f58c25a
+2026-12-11 11:06:23,344 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=38598ebeb50c4e52a6d9927b6deaef6e
+2026-12-11 11:06:23,477 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=0d3392d767864a82925ed9b48754fc4c
+2026-12-11 11:06:23,584 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=30220d3d5b76483692b38dd5549cf224
+2026-12-11 11:06:23,723 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=bef8f68308ca4568bebfa0f7be5d42ad
+2026-12-11 11:06:24,069 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=1a849d8151a347eb8a137be0921a4b25
+2026-12-11 11:06:24,170 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=cd7b589f1df645d3b64293621907c0a3
+2026-12-11 11:06:24,243 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=ac510af826bf49eba10926c648c573f2
+2026-12-11 11:06:24,307 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=d78b93a9b25844eb9ca3c04d6e2fab62
+2026-12-11 11:06:24,443 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=205f50b24ad14fb8ba412b8993656c8f
+2026-12-11 11:06:24,558 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=41de0426911b4ad5bed6458efa9fd261
+2026-12-11 11:06:24,621 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=9d2bf75a02b142de86cc50aa2188e3cc
+2026-12-11 11:06:24,708 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=99815eaf14444269bd0ff946f76ae9a3
+2026-12-11 11:06:24,756 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=e2bc684a64214df796d014f6f9f94b5e
+2026-12-11 11:06:24,791 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=40ce76e746884f59be38077eeec9fd12
+2026-12-11 11:06:24,839 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=5d3e2fac45634b298ff23a5f45378e3b
+2026-12-11 11:06:24,880 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=ed8380b13c0e461f8f3be4e9460e60be
+2026-12-11 11:06:24,921 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=e805b86641e0424b9ed316225d4862c5
+2026-12-11 11:06:24,963 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=56eaccd8d7fc4850ba9e4faf249051a1
+2026-12-11 11:06:25,006 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=df1934673be841829a216223f88e754d
+2026-12-11 11:06:25,052 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=64a7aa9918ea437e8dc76a2921b4ce14
+2026-12-11 11:06:25,098 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=17cc3e13e1b64d3486fba1790c0c195d
+2026-12-11 11:06:25,159 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2b897650ae8b4c33878336e9f12bb282
+2026-12-11 11:06:25,234 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=d9c369768fc74b6b963155491862f241
+2026-12-11 11:06:25,276 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=15a9dbb02df241ae8b651035115e1469
+2026-12-11 11:06:25,334 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=ea4cab8169ef4942b295259e8998469c
+2026-12-11 11:06:25,378 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=0bf8a926ab764b8b878732db5f60094c
+2026-12-11 11:06:25,419 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=7fd73940b19b4e178dc9c1647d312e50
+2026-12-11 11:06:25,498 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2b7bcb94ce924436a41e9bee1f28ac5b
+2026-12-11 11:06:25,541 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=31e78343ec924ea59399098ad180d1a0
+2026-12-11 11:06:25,582 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=9a87d087392949418e6f319e66dc2a3c
+2026-12-11 11:06:25,633 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=3efbc7d6b1b04ca787823da68b0e8f2d
+2026-12-11 11:06:25,672 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=b894fcc8aaed46269f06fc7adf2c9363
+2026-12-11 11:06:25,707 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=27e16a1e5d534088bf34f5e34e501cc7
+2026-12-11 11:06:25,762 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=cb056056e336462fb126173474d830da
+2026-12-11 11:06:25,805 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2c894e257cef4af8af57e88d7f57a829
+2026-12-11 11:06:25,861 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=f1248378d60f43db9d7f61cecc36b954
+2026-12-11 11:06:25,951 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=f6240e751ccb4ed288f5f3e3d8043c53
+2026-12-11 11:06:26,041 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=5b024e064cc64f2ebbb4f415526c8a5f
+2026-12-11 11:06:26,165 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=7330c9d7d4a1402e94bf2698f88d541d
+2026-12-11 11:06:26,320 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=620460908f914685bb2e557482d65be9
+2026-12-11 11:06:26,475 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=e2117b02b92945198c34617fad3fa652
+2026-12-11 11:06:26,595 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=d318813bab304811abaeee0a0387a36c
+2026-12-11 11:06:26,705 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=4500c28efd8c492c8501cfa41bd39716
+2026-12-11 11:06:26,767 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=a19187ae66fb479083ba81f4f77ba647
+2026-12-11 11:06:26,812 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=ce921edcc2d448688c950c1b62f93b36
+2026-12-11 11:06:26,855 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=a2db665fe1fd44258163e29014a639a4
+2026-12-11 11:06:26,922 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2d753fed393e4faa85076f48f515420b
+2026-12-11 11:06:26,969 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=67c8fcc1ab5942668ff1d98f95e84d13
+2026-12-11 11:06:27,007 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=32ea8ca954074d758ce1d2bab72880af
+2026-12-11 11:06:27,046 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=d13d5295df5e4752bc675c26e144e7f5
+2026-12-11 11:06:27,094 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=31b372c002e24e3c8f61cdcf73067b0d
+2026-12-11 11:06:27,139 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=1f14112e838449529fe75fd9c5a69012
+2026-12-11 11:06:27,179 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=00a684383c89487cb0db9f5a8ce98bae
+2026-12-11 11:06:27,223 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=5ce28d5f4a034029b2861e17192d4d60
+2026-12-11 11:06:27,263 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=099586c4f8df450aa116956f4b28b73d
+2026-12-11 11:06:27,300 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2710e3ea5c824d12ac4b0791c0fb599d
+2026-12-11 11:06:27,337 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=32c9da2023c54968b8808d430ae72816
+2026-12-11 11:06:27,376 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=f0e0c5d6ac804176b1a6c2423a7b320c
+2026-12-11 11:06:27,423 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=51dc17625e4c49e1b20bfbdb88bb7e29
+2026-12-11 11:06:27,459 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=53cfeda7b5bf4368be15aae8c1b78407
+2026-12-11 11:06:27,500 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=174be17c8f7e496da1a5b417650e88bb
+2026-12-11 11:06:27,539 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2d3b4c95d894428ab07b1163fef92786
+2026-12-11 11:06:27,575 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=bc774926407e45de8424dccbc10867da
+2026-12-11 11:06:27,609 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=58cb2b9e7fbe431e9a5f903c806e90c6
+2026-12-11 11:06:27,650 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=17c3baa04d95472aaa0b9110ca55a845
+2026-12-11 11:06:27,685 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=b3be0a38ba8646d8b9430002e6e01fe0
+2026-12-11 11:06:27,725 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=45999f98b0d34d6f8e135006b2b2feab
+2026-12-11 11:06:27,762 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=fd3b13e6c0a54bfe8b6ad329eec8773f
+2026-12-11 11:06:27,805 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=1f2d34b704ca4e2a9720749a451fe00d
+2026-12-11 11:06:27,861 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=ee60d38a35b24a99ad7234438dab9b20
+2026-12-11 11:06:27,913 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=fea7f3ac6338453dbfcd449758a19055
+2026-12-11 11:06:27,968 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2b14be8c282c43b68d7dc4f5a593eeea
+2026-12-11 11:06:28,022 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=414f120722144398a42f788cf7dbd9b4
+2026-12-11 11:06:28,072 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=bab291f090024ff69f6ff43f2b278da5
+2026-12-11 11:06:28,127 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2e69d6bf16384a44b408a4bb0bce924b
+2026-12-11 11:06:28,191 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=7ef10febe72444c8915d3d12ae47ba70
+2026-12-11 11:06:28,233 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=71d23bf7ee5c4a5ebdd194bf7c8edffe
+2026-12-11 11:06:28,277 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=12def682ff6445ff93a1c0c5c0debdd3
+2026-12-11 11:06:28,322 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=f20c9cccf5334987880cab5f8e8aed58
+2026-12-11 11:06:28,359 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=8fd9bb32531c4c1a81d148aef25bf703
+2026-12-11 11:06:28,662 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=85f7c3dbaa6c4014acf566f7a559e972
+2026-12-11 11:06:28,701 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=099638e2adea48bd996b4e4c9e917099
+2026-12-11 11:06:28,735 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=570be0dae5bb47299581a663ca786f51
+2026-12-11 11:06:28,765 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=ea4292d288564fec8364aafc38bc2401
+2026-12-11 11:06:28,798 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=8c82d3dc06a5423484b3bb434e4b3dce
+2026-12-11 11:06:28,829 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=5a7007d5d6e14e09a9dad6311d85862c
+2026-12-11 11:06:28,863 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=2c6942166daa4966a981b1e1fc095e04
+2026-12-11 11:06:28,894 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=b2de3c7b5af2456ca9d0594ccea503b0
+2026-12-11 11:06:28,923 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=0f8721111c754e648b422161117f2aa9
+2026-12-11 11:06:28,954 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=22fb8460a77f4027a7ab1bd0b47f1539
+2026-12-11 11:06:28,988 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=0d4a006d870d4f5cbe9337f150360924
+2026-12-11 11:06:29,023 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=7cec40d124b1468d915d6e3f85dbda27
+2026-12-11 11:06:29,057 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=4445befe045f42b5b17cc3d2c2baf99d
+2026-12-11 11:06:29,095 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=e9fbd481f9b8409b8a8ea6478f0690ca
+2026-12-11 11:06:29,132 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=36d5c8a5fe2944369c7c5101433aeb3f
+2026-12-11 11:06:29,163 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=b483b1e8420e4b948147737c8848ba4d
+2026-12-11 11:06:29,196 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=7ab0ab04a1a549b8b587d9705e5d4515
+2026-12-11 11:06:29,234 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=3439e920818e4b1283cccacdc985c476
+2026-12-11 11:06:29,273 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=7ff5fde89d7140c6a9469bd475b9a5e4
+2026-12-11 11:06:29,318 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=d7bb88a6c30046edaa63fe0ae1d8fb42
+2026-12-11 11:06:29,354 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=3f66929481b94a3aaea0e75cdaee5dab
+2026-12-11 11:06:29,387 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=e4f8c4d9abeb4bc9bdcd67a71eea71df
+2026-12-11 11:06:29,421 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=8a21d0909dfd47d8b6dfe2c526a4fe11
+2026-12-11 11:06:29,456 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=6924df7188b3433887cd5a8425ef0eb8
+2026-12-11 11:06:29,502 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=4adf7ff5d47d40d8b047d98aed24661a
+2026-12-11 11:06:29,557 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=92ad36d4b73542f59b2a813260290fbf
+2026-12-11 11:06:29,635 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=ff328467da744509b0858d3879f9e4f5
+2026-12-11 11:06:29,690 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=1b3de72ccf5c4db39a367deb033974b8
+2026-12-11 11:06:29,750 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=0a02754b0fa04e7ca0a70758fea94a29
+2026-12-11 11:06:29,803 INFO agendaubs POST /api/v1/mensagens/recebidas 200 rid=c9427ca8e9884b0c9c3257b157202d38
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2148:
+FutureWarning: The default value of `average` will change from None to 'binary' in 1.12.
+  warnings.warn(
+{
+ "exemplos": 120,
+ "classificador": {
+  "acuracia": 0.675,
+  "por_classe": {
+   "confirmar": {
+    "precisao": 0.596,
+    "recall": 0.8,
+    "f1": 0.683,
+    "exemplos": 35
+   },
+   "cancelar": {
+    "precisao": 0.583,
+    "recall": 0.84,
+    "f1": 0.689,
+    "exemplos": 25
+   },
+   "remarcar": {
+    "precisao": 0.85,
+    "recall": 0.895,
+    "f1": 0.872,
+    "exemplos": 19
+   },
+   "outro": {
+    "precisao": 0.882,
+    "recall": 0.366,
+    "f1": 0.517,
+    "exemplos": 41
+   }
+  },
+  "f1_macro": 0.69,
+  "matriz_confusao": {
+   "ordem": [
+    "confirmar",
+    "cancelar",
+    "remarcar",
+    "outro"
+   ],
+   "valores": [
+    [
+     28,
+     4,
+     1,
+     2
+    ],
+    [
+     4,
+     21,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     17,
+     0
+    ],
+    [
+     14,
+     10,
+     2,
+     15
+    ]
+   ]
+  }
+ },
+ "acoes": {
+  "confirmacoes_executadas": 15,
+  "confirmacoes_indevidas": 0,
+  "confirmacoes_indevidas_pct_das_mensagens": 0.0,
+  "precisao_confirmacoes_pct": 100.0,
+  "cancelamentos_executados": 0,
+  "pedidos_de_cancelamento": 20,
+  "pedidos_de_cancelamento_indevidos": 0,
+  "precisao_acoes_automaticas_pct": 100.0,
+  "confirmar_atendidos_pct": 42.9,
+  "cancelar_atendidos_pct": 80.0,
+  "remarcar_atendidos_pct": 94.7,
+  "encaminhadas_a_pessoa_pct": 70.8
+ },
+ "acoes_erradas": [
+  "'vou nesse horário mesmo': esperado confirmar, ação TAREFA_REMARCAR"
+ ]
+}

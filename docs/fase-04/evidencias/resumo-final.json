@@ -1,0 +1,25 @@
+{
+  "testes": 658,
+  "avisos": 12,
+  "duracao_segundos": 1571.12,
+  "app": {
+    "cobertas": 2658,
+    "instrucoes": 2738,
+    "cobertura_pct": 97.0781592403214
+  },
+  "total_app_ml": {
+    "covered_lines": 2802,
+    "num_statements": 3228,
+    "percent_covered": 86.80297397769517,
+    "percent_covered_display": "87",
+    "missing_lines": 426,
+    "excluded_lines": 14,
+    "percent_statements_covered": 86.80297397769517,
+    "percent_statements_covered_display": "87"
+  },
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "codigo_testado": "b4c80d1",
+  "gate_a": "aprovado",
+  "gate_b": "nao-atendido-integralmente",
+  "gate_c": "pendente"
+}

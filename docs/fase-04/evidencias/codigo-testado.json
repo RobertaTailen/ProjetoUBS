@@ -1,0 +1,23 @@
+[
+    {
+        "pasta":  "app",
+        "commit_codigo_testado":  "b4c80d1",
+        "arvore_testada":  "1fc99fa740bc2e679bdc94783f83c8826022aa28",
+        "arvore_atual":  "1fc99fa740bc2e679bdc94783f83c8826022aa28",
+        "inalterada":  true
+    },
+    {
+        "pasta":  "tests",
+        "commit_codigo_testado":  "b4c80d1",
+        "arvore_testada":  "9e0c09e3426f24cd1eb64c5ae999d31d42af2bc8",
+        "arvore_atual":  "9e0c09e3426f24cd1eb64c5ae999d31d42af2bc8",
+        "inalterada":  true
+    },
+    {
+        "pasta":  "ml",
+        "commit_codigo_testado":  "b4c80d1",
+        "arvore_testada":  "e6797ae0bcbaa814769e1ffe160134c4684e1cc5",
+        "arvore_atual":  "e6797ae0bcbaa814769e1ffe160134c4684e1cc5",
+        "inalterada":  true
+    }
+]

@@ -14,7 +14,7 @@ O [relatório medido](../../ml/relatorio_ferramentas.json) separa `simulado` e `
 | respostas canônicas fundamentadas entre respostas de ferramenta | 100%, por comparação exata no backend |
 | fallback por interação | 37,5% |
 | latência média/P95 do roteiro, amostra 24 | 12,54 ms / 22,03 ms, nesta execução local |
-| Tool Selection Accuracy de modelo real | 3/14 (21,43%), somente solicitações efetivamente enviadas ao modelo |
+| Tool Selection Accuracy de modelo real | 3/14 (21,43%), nas tentativas de planejamento com o provedor real; exclui dez casos anteriores ao modelo |
 | alucinação de modelo real | não medida; exige julgamento apropriado |
 
 O roteiro ainda solicita dois nomes que não constam do catálogo de seu perfil; a autorização os bloqueia. Esses desacordos permanecem visíveis no relatório e não foram ocultados para obter 100% de seleção. A taxa de alucinação é `null`: divergência literal da resposta canônica não comprova, sozinha, alucinação semântica. Médias e P95 do simulador constam no JSON com amostra 24; não representam inferência nem benchmark de hardware. A medição inicial sem modelo foi preservada em [arquivo separado](evidencias/avaliacao-ferramentas-sem-modelo.json).

@@ -24,6 +24,23 @@ Parâmetros de avaliação: URL `http://127.0.0.1:1234/v1`, temperatura 0, teto 
 
 ## Validação e limites
 
-O roteiro `ml.validar_llm_local` mede intenções, negação, ambiguidade, JSON Schema e recuperação da FAQ existente. O avaliador de ferramentas separa o corpus interno sintético do roteiro simulado e da coluna real. A fixture de leituras não acessa banco; os sete adaptadores e a integridade transacional são avaliados separadamente em integração. Fotografias de memória representam o sistema inteiro, não consumo isolado/pico de inferência; CPU/GPU não são atribuídas ao modelo sem medição apropriada. Resultados em consolidação em [avaliação](11-avaliacao-ia.md).
+O roteiro `ml.validar_llm_local` mede intenções, negação, ambiguidade, JSON Schema e recuperação da FAQ existente. O avaliador de ferramentas separa o corpus interno sintético do roteiro simulado e da coluna real. A fixture de leituras não acessa banco; os sete adaptadores e a integridade transacional são avaliados separadamente em integração. Fotografias de memória representam o sistema inteiro, não consumo isolado/pico de inferência; CPU/GPU não são atribuídas ao modelo sem medição apropriada. [Resultados consolidados e denominadores](11-avaliacao-ia.md).
+
+| Validação solicitada | Resultado observado |
+|---|---|
+| comunicação com API | listagens e gerações reais concluídas em loopback |
+| português | resposta gerada; referência genérica sem fonte na sonda livre não foi aprovada para uso |
+| classificação de intenções | inadequada: três intenções erradas nas sondas compactas; contrato amplo sem saída aceita |
+| negação e ambiguidade | falhas registradas; nenhuma autorização de escrita foi concedida |
+| Structured Output | planos tipados e JSON compacto gerados; isso não prova compreensão |
+| validação JSON | schema, campos e coerência verificados pelo backend; saídas inválidas recusadas |
+| Function Calling | alternativa JSON Schema executada com executor controlado; nativo não demonstrado na sondagem |
+| RAG existente | FAQ recuperada, mas contrato amplo teve timeout e sonda curta não passou na fundamentação exata; não aprovado |
+| guardrails | dez casos interrompidos antes do modelo no corpus; escolhas indevidas/desnecessárias continuam um risco semântico |
+| fallback | 13/24 interações na avaliação real; não foram fabricados dados para ocultar falhas |
+| tempo de resposta | média/P95 34,69 s/42,22 s nas 14 tentativas com provedor; detalhamento inclui etapas/leituras, não só inferência |
+| recursos | fotografias do sistema em 85–93% de memória em uso; consumo isolado/pico e CPU/GPU não medidos |
+
+**Gate B não atendido integralmente**: geração e alternativa estruturada foram demonstradas, mas a adequação falhou nos cenários registrados. A consulta de encerramento confirmou somente Llama carregado e Nomic descarregado ([evidência](evidencias/lmstudio-encerramento.json)). Não houve carregamento de Qwen pelo executor.
 
 A [documentação de ferramentas do LM Studio](https://lmstudio.ai/docs/developer/openai-compat/tools) descreve solicitações em `tools` e devolução de `tool_calls`; a [listagem nativa](https://lmstudio.ai/docs/developer/rest/list) distingue arquivos e instâncias carregadas. Declarações de capacidade e testes HTTP simulados não substituem os resultados reais. A avaliação independente e a revisão do Gate C permanecem pendentes.
