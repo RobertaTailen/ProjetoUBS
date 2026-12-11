@@ -130,7 +130,8 @@ def vaga(con, id_: int, agora_iso: str):
 
 
 def espera(con, id_: int):
-    return con.execute(SQL_ESPERA + "WHERE le.id = ?", (id_,)).fetchone()
+    """Só enquanto ainda aguarda: depois de atendida, deixa de ser um item de lista de espera."""
+    return con.execute(SQL_ESPERA + "WHERE le.id = ? AND le.status IN ('AGUARDANDO','OFERTADO')", (id_,)).fetchone()
 
 
 def espera_ativa(con):

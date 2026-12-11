@@ -34,3 +34,13 @@ def test_referencias_dos_agendamentos_podem_ser_lidas(cli):
 def test_fachada_e_somente_leitura():
     metodos = {m for p, ops in app.openapi()["paths"].items() if p.startswith("/fhir") for m in ops}
     assert metodos == {"get"}
+
+
+def test_espera_ja_atendida_nao_aparece_como_lista_de_espera(cli):
+    _, c, *_ = _cenario_lista(cli)
+    oferta = cli.post(f"/api/v1/consultas/{c['id']}/cancelamento").json()["oferta_lista_espera"]
+    recurso = f"/fhir/Appointment/espera-{oferta['lista_espera_id']}"
+    assert cli.get(recurso).json()["status"] == "waitlist"
+    assert cli.post(f"/api/v1/ofertas/{oferta['id']}/aceite").status_code == 201
+    r = cli.get(recurso)
+    assert r.status_code == 404 and r.json()["resourceType"] == "OperationOutcome"
