@@ -115,3 +115,20 @@ def test_provedor_observado_apenas_no_harness(monkeypatch):
     monkeypatch.setattr(LMStudioFerramentas, "_solicitar", lambda *a, **k: ({"message": {"content": "{}"}}, (4, 5)))
     p._solicitar([{"role": "user", "content": "sintético"}], 100, response_format={})
     assert len(p.geracoes) == 1 and p.geracoes[0]["tokens"] == (4, 5)
+
+
+@pytest.mark.parametrize("coluna,arquivo", [("A", "avaliacao-real-a-revisao.json"), ("C", "avaliacao-real.json")])
+def test_replay_bruto_real_preserva_resultados_apos_guarda_de_filtros(coluna, arquivo):
+    # Replay é regressão de transporte, não nova medição de inteligência ou desempenho.
+    pasta = Path(__file__).resolve().parents[1]/"docs/fase-04-otimizacao/evidencias"
+    bruto = json.loads((pasta/arquivo).read_text(encoding="utf-8"))
+    geracoes = iter(bruto["geracoes_reais"][:2] if coluna == "C" else bruto["geracoes_reais"])
+    class Replay(avaliacao.SeletorLocal):
+        def _solicitar(self, *args, **kwargs):
+            r = next(geracoes)
+            return r["escolha"], r["tokens"]
+    casos, _ = avaliacao.carregar(avaliacao.RAIZ/"avaliacao_roteamento.json")
+    atual = avaliacao.avaliar(casos, "llm" if coluna == "A" else "hibrida", Replay(ConfigIA()), verificar_recursos=False)
+    assert [(d["id"], d["codigo"], d["selecionada"], d["ferramentas"]) for d in atual["detalhes"]] == [
+        (d["id"], d["codigo"], d["selecionada"], d["ferramentas"]) for d in bruto[coluna]["detalhes"]]
+    assert list(geracoes) == []

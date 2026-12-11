@@ -60,6 +60,13 @@ def test_parametros_vagas_sem_confundir_amanha_com_turno(texto, tipo, turno):
     ("consultar_meus_agendamentos", "consultas amanhã"), ("consultar_lista_espera", "fila amanhã"),
     ("consultar_ofertas_disponiveis", "ofertas hoje"), ("consultar_indicadores", "indicadores"),
     ("consultar_indicadores", "2027-01-01 a 2027-03-01"),
+    ("consultar_meus_agendamentos", "minhas consultas com dentista"),
+    ("consultar_agenda_profissional", "agenda hoje de manhã"),
+    ("consultar_agenda_profissional", "agenda de confirmadas hoje"),
+    ("consultar_lista_espera", "minha fila de enfermagem"),
+    ("consultar_ofertas_disponiveis", "ofertas aceitas"),
+    ("consultar_ofertas_disponiveis", "ofertas de médico"),
+    ("consultar_indicadores", "indicadores hoje à tarde"),
 ])
 def test_parametros_nao_suportados_exigem_esclarecimento(nome, texto):
     with pytest.raises(parametros.Esclarecer):

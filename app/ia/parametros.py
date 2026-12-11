@@ -62,6 +62,13 @@ def periodo(texto, agora):
 
 def extrair(nome, texto, agora):
     t, args = normalizar(texto), {}
+    if nome not in ("consultar_vagas", "buscar_conhecimento") and re.search(
+            r"\b(?:medic\w*|clinica geral|enferm\w*|dentist\w*|odont\w*|manha|tarde|noite|noturno)\b", t):
+        raise Esclarecer("Essa consulta não admite filtro por atendimento ou turno. Use a tela correspondente ou esclareça seu pedido.")
+    if nome == "consultar_agenda_profissional" and re.search(r"\b(?:confirmad\w*|cancelad\w*|faltou|compareceu)\b", t):
+        raise Esclarecer("Consulte a agenda convencional para filtrar por situação.")
+    if nome == "consultar_ofertas_disponiveis" and re.search(r"\b(?:aceitas?|recusadas?|expiradas?|vencidas?)\b", t):
+        raise Esclarecer("Este fluxo mostra somente ofertas disponíveis no momento. Consulte o histórico na recepção.")
     if nome in ("consultar_vagas", "consultar_indicadores", "consultar_agenda_profissional"):
         inicio, fim = periodo(texto, agora)
         if nome == "consultar_agenda_profissional":
