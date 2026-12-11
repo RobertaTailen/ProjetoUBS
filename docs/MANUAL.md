@@ -27,10 +27,13 @@ Para repetir exatamente as versões verificadas: `.venv\Scripts\python.exe -m pi
 | `AGENDAUBS_AI_MODE` | sombra | assistido permite orientação validada, sem escrita |
 | `AGENDAUBS_AI_TIMEOUT_SECONDS` | 5 | prazo de geração incluindo disponibilidade, até 30 s |
 | `AGENDAUBS_AI_TEMPERATURE`, `AGENDAUBS_AI_MAX_TOKENS` | 0.1, 512 | geração estruturada |
+| `AGENDAUBS_AI_TOOLS_ENABLED` | 0 | ferramentas desligadas; avaliação somente com DEMO=1, AI_ENABLED=1 e AI_PROVIDER=simulado |
+| `AGENDAUBS_AI_TOOLS_TIMEOUT_SECONDS` | 5 | orçamento total das ferramentas, de 0,1 a 10 s |
+| `AGENDAUBS_AI_TOOLS_PROTOCOL` | nativo; exemplo: estruturado | avaliação real de Llama usa a alternativa JSON Schema; aplicação continua restrita ao simulado |
 | `AGENDAUBS_ARMAZENAR_TEXTO` | 1 | 0 substitui novos textos de entrada por marcador |
 | `AGENDAUBS_RETENCAO_TEXTO_DIAS_PROPOSTA` | vazio | proposta pendente do DPO, sem exclusões automáticas |
 
-Os nomes antigos `AGENDAUBS_LLM` e `AGENDAUBS_LLM_MODEL` continuam como aliases de ENABLED e MODEL. A antiga reescrita livre foi substituída por saída estruturada. [Passos de configuração local](fase-03/05-integracao-lmstudio.md). Não há geração real validada nesta entrega, pois os modelos estavam descarregados.
+Os nomes antigos `AGENDAUBS_LLM` e `AGENDAUBS_LLM_MODEL` continuam como aliases de ENABLED e MODEL. A antiga reescrita livre foi substituída por saída estruturada. O modelo principal da Fase 04 é `llama-3.2-1b-instruct`, Q8_0, carregado pelo usuário no servidor local. Avaliações usam temperatura 0, até 256 tokens, chamadas sequenciais e limite de uma geração simultânea por processo. Não carregar Qwen ou múltiplos modelos. A geração real teve falhas e timeouts; ferramentas reais continuam bloqueadas. [Resultados e configuração atual](fase-04/02-validacao-llm-real.md).
 
 ## Contas da demonstração
 
@@ -44,7 +47,7 @@ A senha é o nome de usuário seguido de `123`: `gerente`, `recepcao`, `acs`, `p
 
 **Paciente** — ver, confirmar, cancelar e remarcar as próprias consultas; entrar na lista de espera; perguntar ao assistente. O assistente não faz avaliação clínica.
 
-**Inteligência Artificial (gerente)** — estado do AI Core, disponibilidade do modelo, modo, contagens, tempos, falhas, fallback, bloqueios, orientações humanas, versões de prompts e avaliações internas. As métricas pertencem ao processo e reiniciam com a aplicação; a origem simulada fica identificada. Não há configuração de modelo pela tela.
+**Inteligência Artificial (gerente)** — estado do AI Core, disponibilidade do modelo, modo, contagens, tempos, falhas, fallback, bloqueios, orientações humanas, versões de prompts e avaliações internas. A seção de ferramentas mostra sete contratos, perfis, gates pendentes, chamadas, origem simulada/real, média/P95 e erros. A consulta administrativa usa o mesmo assistente para indicadores agregados, conhecimento e vagas autorizados. As métricas pertencem ao processo e reiniciam com a aplicação; a origem simulada fica identificada. Não há configuração de modelo ou liberação de ferramentas pela tela.
 
 **Antecipação** — uma consulta marcada pode coexistir com interesse na lista. Ao aceitar uma vaga anterior do mesmo tipo, o sistema substitui uma única consulta equivalente posterior. A tela pede confirmação; se falhar, a anterior permanece. Mais de uma consulta equivalente exige ajuda da recepção.
 
@@ -52,7 +55,11 @@ A senha é o nome de usuário seguido de `123`: `gerente`, `recepcao`, `acs`, `p
 
 Os canais 192 (SAMU) e 188 (CVV, apoio emocional) ficam visíveis nas telas. A fila não é monitorada continuamente e o aplicativo não aciona socorro. Em risco, procure o serviço apropriado diretamente.
 
-**Profissional** — consultar a própria agenda do dia.
+**Profissional** — consultar a própria agenda do dia e usar o mesmo assistente para orientações; na avaliação simulada, perguntar “Minha agenda profissional amanhã”. O assistente não consulta a agenda de outro profissional.
+
+**Ferramentas em avaliação** — com as quatro configurações explícitas indicadas acima, o paciente pode perguntar “Quais consultas tenho?”, “Tem vaga em AAAA-MM-DD de manhã?”, “Estou na lista de espera?” e “Existe oferta para mim?”. Resultados aparecem em cartões e não reservam vagas; números/documentos pessoais não são solicitados como parâmetros. Texto sem resposta na base ou falha no provedor/backend mostra orientação segura, sem inventar dados. Enter envia, Shift+Enter insere linha e o foco volta ao campo. Links levam aos formulários; cancelamento, remarcação e aceite continuam exigindo suas confirmações convencionais.
+
+Modelo real não pode ativar essas ferramentas nesta entrega; a configuração restrita fica desligada por padrão. [Situação da validação e gates](fase-04/02-validacao-llm-real.md).
 
 **ACS** — faltas das microáreas vinculadas ao seu login.
 

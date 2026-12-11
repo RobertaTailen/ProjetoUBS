@@ -6,6 +6,23 @@ Incremento do monólito modular; Python 3.13, FastAPI, SQLite, REST, OpenAPI, FH
 
 Paciente, profissional e gerente usam os portais existentes. O navegador chama um processo FastAPI e ele usa SQLite. LM Studio é outro processo na mesma máquina, opcional, com transporte exclusivamente em loopback. Não existem integrações novas externas.
 
+```mermaid
+flowchart LR
+  P[Paciente] --> E[EloSaúde]
+  T[Equipe: profissional, recepção, gerente e ACS] --> E
+  I[Sistema integrador] -- FHIR somente leitura --> E
+  E -. validação generativa pendente .-> L[LM Studio local]
+```
+
+```mermaid
+flowchart LR
+  B[Telas HTML e JavaScript] -- REST JSON --> A[FastAPI: monólito modular em um processo]
+  A --> D[(SQLite)]
+  A -. HTTP em loopback, ferramentas reais bloqueadas .-> L[Processo LM Studio]
+```
+
+O simulador e o executor são componentes dentro do processo FastAPI; não são serviços ou contêineres adicionais.
+
 ## C4 — componentes
 
 ```mermaid
@@ -38,4 +55,6 @@ O executor não importa serviços nem banco; recebe uma capacidade limitada. O a
 | 32 limites de execução | no máximo duas ferramentas e duas gerações, prazo total e sem repetição | sem loop autônomo; SQLite interrompe consultas; callback Python não é sandbox de CPU |
 | 33 reutilização futura | registro e executor independem do transporte HTTP/MCP | agente ou MCP futuros precisarão autenticar e construir contexto próprio; nenhum é implementado agora |
 
-Gate B bloqueado e Gate C pendente significam que a implementação fica restrita à avaliação simulada, desligada por padrão. A política de ativação pertence ao backend e não é alterável por texto, pedido HTTP ou saída de modelo.
+A validação de Llama está separada da aplicação: o harness usa dados sintéticos e não libera ferramentas. Enquanto os gates estiverem pendentes, a aplicação fica restrita à avaliação simulada, desligada por padrão. A política de ativação pertence ao backend e não é alterável por texto, pedido HTTP ou saída de modelo.
+
+Após a mudança de modelo solicitada pelo usuário, o transporte ganhou limite compartilhado de uma geração por processo, abrangendo tanto interpretação quanto ferramentas, sem fila ou repetição. A arquitetura permanece independente de modelo; o identificador Llama está na configuração de execução e no exemplo, não nas regras de domínio. Dois clientes de avaliação/processos distintos não compartilham essa trava; os roteiros desta entrega são executados sequencialmente, sem iniciar múltiplos processos de inferência.

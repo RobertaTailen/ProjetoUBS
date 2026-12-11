@@ -1,6 +1,6 @@
 # EloSaúde — produto e requisitos
 
-Atualizado em 11/12/2026 (Fase 03). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
+Atualizado em 11/12/2026 (Fase 04). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
 
 ## Diferenças em relação ao SRS original
 
@@ -94,9 +94,17 @@ Os requisitos RF e RNF, com situação e testes, estão na [matriz de rastreabil
 
 O assistente existente recebe um núcleo opcional de interpretação local: configuração validada, contrato de provedores, adaptador LM Studio, simulador de testes, prompts versionados, saída estruturada, guardrails, fallback e telemetria. A recuperação TF-IDF e o classificador tradicional continuam funcionando. Dados do histórico pessoal são lidos pelos serviços e retornados sem envio ao modelo.
 
-O modo padrão é desligado/sombra. Em modo assistido, a interpretação pode orientar aos formulários ou à recepção, sem realizar operações. O painel **Inteligência Artificial** exige gerente e distingue simulação, observação real e ausência de dados. Servidor LM Studio disponível não significa geração validada: nenhum modelo estava carregado nesta execução.
+O modo padrão é desligado/sombra. Em modo assistido, a interpretação pode orientar aos formulários ou à recepção, sem realizar operações. O painel **Inteligência Artificial** exige gerente e distingue simulação, observação real e ausência de dados. Na Fase 03 nenhum modelo estava carregado; na Fase 04, Llama 3.2 1B Instruct passou por avaliação local sequencial. Geração disponível não representa adequação ou liberação: os resultados e limites estão documentados na [validação real](fase-04/02-validacao-llm-real.md).
 
 Critérios adicionais: saída inválida ou divergente preserva agenda; indisponibilidade mantém os fluxos tradicionais; emergência precede modelos; abrir orientação não cancela; aceitar antecipação equivalente é atômico; eventos técnicos não guardam texto sensível. Requisitos RF-AI e RNF-AI, critérios e testes estão na [matriz da Fase 03](fase-03/14-matriz-rastreabilidade.md); [arquitetura e ADRs](fase-03/03-arquitetura-ai-core.md).
+
+## Incremento da Fase 04: ferramentas de leitura restritas
+
+Sete leituras administrativas usam os serviços existentes por um registro fixo, executor com autorização independente do modelo e adaptador com identidade do login. Entradas/saídas são estritas, resultados mínimos e limitados; leitura não altera a agenda/fila. Consultas de próxima consulta e contagem histórica anteriores continuam determinísticas. O novo fluxo envia resultados sintéticos mínimos somente ao simulador explicitamente habilitado; ferramentas com modelo real permanecem bloqueadas por gates pendentes.
+
+Critérios: nenhum acesso a titular/profissional arbitrário; indicadores só para gerente; emergência precede ferramentas; parâmetro inválido não executa; saída não fundamentada usa fallback; até duas ferramentas distintas e prazo total; falha na auditoria não entrega sucesso. **RN-17 a RN-20** vinculam identidade ao backend, proíbem mutação por leitura, separam solicitação de autorização e mantêm o padrão desligado. [RF-T/RNF-T, critérios e rastreabilidade](fase-04/13-matriz-rastreabilidade.md), [C4 e ADRs 27–33](fase-04/03-arquitetura-ferramentas.md).
+
+Escritas são apenas contratos de projeto com proposta, confirmação humana específica, idempotência e transação. Não existem ferramentas autônomas de escrita, agentes ou MCP implementados. Avaliação real do modelo e avaliação independente permanecem pendentes. [Gates e relatório](fase-04/16-relatorio-final.md).
 
 ## Limitações do MVP
 

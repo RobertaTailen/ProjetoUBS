@@ -2,6 +2,8 @@
 
 Nenhuma das operações abaixo é executável ou anunciada ao LLM. A API e os formulários convencionais permanecem responsáveis por suas operações autorizadas.
 
+Para os sete contratos candidatos, o perfil proposto é paciente autenticado com vínculo ao titular; a identidade é resolvida pelo backend e não recebida como parâmetro do modelo. Cada operação exige confirmação explícita da proposta específica. Atuação de equipe em nome de paciente precisaria de contrato e autorização separados. Idempotência, rollback, auditoria e proteção da confirmação descritos abaixo se aplicam individualmente aos sete contratos.
+
 | Contrato candidato | Parâmetros da proposta | Revalidação e fronteira transacional | Risco e cenários essenciais |
 |---|---|---|---|
 | agendar_consulta | vaga_id, canal; titular do login | vaga futura/livre, tipo/dia sem duplicidade; consulta + lembretes + auditoria | dupla ocupação; concorrência e falha de COMMIT |

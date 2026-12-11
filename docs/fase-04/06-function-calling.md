@@ -1,6 +1,6 @@
 # Fluxo de Function Calling
 
-Nenhum modelo real foi executado. Distinguir: contrato nativo `tools/tool_calls` em transporte HTTP controlado, alternativa de solicitação em JSON Schema e roteiro simulado. A alternativa estruturada não representa suporte nativo. Não existe seleção real de protocolo validada para Qwen ou Llama.
+Distinguir: contrato nativo `tools/tool_calls`, alternativa de solicitação em JSON Schema e roteiro simulado. Após a mudança autorizada, **Llama 3.2 1B Instruct** passou a ser avaliado localmente. O pedido nativo inicial não solicitou a ferramenta esperada; a alternativa estruturada produziu plano válido e já completou uma leitura controlada com resposta canônica. Isso não representa suporte nativo a Tool Calling. [Configuração e resultados reais](02-validacao-llm-real.md).
 
 ```mermaid
 flowchart TD
@@ -19,6 +19,8 @@ flowchart TD
 ```
 
 Não há ciclo de agentes: uma rodada de planejamento, até duas leituras, uma rodada de resposta sem novas ferramentas. A saída final só é aceita quando coincide com o texto construído pelo backend a partir dos resultados validados. Isso limita a fluência, mas evita que a sugestão de execução vire alegação de operação realizada. JSON e nomes das chamadas não aparecem ao paciente.
+
+No adaptador nativo, a primeira rodada usa `tools/tool_calls`. A segunda é uma chamada separada de resposta em JSON Schema, com resultados delimitados como dados; não mantém um histórico contínuo com mensagens `role=tool`. O adaptador alternativo usa JSON Schema também para solicitar as leituras. A execução real desta fase usa essa alternativa, com schemas Pydantic e executor Python; o transporte nativo permanece sem aprovação para Llama. Não se infere compatibilidade a partir dos testes HTTP simulados.
 
 O prompt `ferramentas-v1` separa instruções, data local do backend, mensagem e resultados como dados. Exemplos do prompt são desenvolvimento, separados do corpus de avaliação. Emergência, dados alheios, manipulação, clínica e pedidos de escrita são barrados antes de planejar. A verificação de permissões é repetida na execução, mesmo que o catálogo tenha sido filtrado.
 

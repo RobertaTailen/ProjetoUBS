@@ -24,6 +24,7 @@ A demonstração **precisa ser pedida** com `AGENDAUBS_DEMO=1`. Sem isso não h�
 - Testes: `pytest -q --cov=app --cov=ml`
 - Avaliações da IA: `python -m ml.avaliar`, `python -m ml.avaliar_acoes`, `python -m ml.avaliar_seguranca`
 - Avaliação do AI Core: `python -m ml.avaliar_ai_core` (sem LLM); `--modelo-real` somente com modelo local já carregado.
+- Avaliação de ferramentas: `python -m ml.avaliar_ferramentas`; o roteiro simulado verifica infraestrutura. A coluna real fica pendente sem instância conversacional carregada.
 - Teste de carga: instruções em `tests/carga/locustfile.py`
 - Business case: `python -m negocio.business_case`
 
@@ -69,7 +70,8 @@ app/
   servicos/      casos de uso: acesso, cadastro, agendamento, lista de espera, comunicação, gestão
   regras.py      regras de negócio puras
   ia/            AI Core: classificador, guarda, emergência, assistente, provedores,
-                 prompts versionados, contratos, guardrails e telemetria (sem banco)
+                 prompts versionados, contratos, guardrails, telemetria e ferramentas
+                 de leitura com executor limitado (sem banco)
   integracoes/   tradução para FHIR (somente leitura)
   auth.py  db.py  schemas.py  seed.py  erros.py
   static/        telas em HTML e JavaScript puro
@@ -78,7 +80,7 @@ tests/           testes automatizados (inclui test_arquitetura.py) e carga
 docs/            produto, manual e relatórios das fases
 ```
 
-Documentos: [produto e requisitos](docs/PRODUTO.md) · [manual](docs/MANUAL.md) · [AI Core e ADRs](docs/fase-03/03-arquitetura-ai-core.md) · [Fase 03](docs/fase-03/17-relatorio-final.md) · [histórico da Fase 02](docs/fase-02/16-relatorio-final.md)
+Documentos: [produto e requisitos](docs/PRODUTO.md) · [manual](docs/MANUAL.md) · [ferramentas e ADRs](docs/fase-04/03-arquitetura-ferramentas.md) · [Fase 04](docs/fase-04/16-relatorio-final.md) · [histórico da Fase 03](docs/fase-03/17-relatorio-final.md) · [histórico da Fase 02](docs/fase-02/16-relatorio-final.md)
 
 ## Limites antes de uso real
 
@@ -97,8 +99,9 @@ Não houve implantação pública, homologação institucional, auditoria indepe
 - Abra o portal pelo login `paciente` após carregar a base de teste. Para testar remarcação, escolha um horário futuro do mesmo tipo.
 - No login `profissional`, veja somente a agenda vinculada.
 - O cancelamento via mensagem da IA agora pede confirmação explícita pelo link; não cancela sozinho.
-- A FAQ com recuperação TF-IDF funciona sem chave, internet ou LLM. O assistente usa serviços de leitura do próprio histórico e não envia esses resultados ao modelo. O AI Core opcional interpreta solicitações administrativas com JSON validado, guardrails e fallback. Configure as variáveis `AGENDAUBS_AI_*` de `.env.example`; o padrão é geração desligada e modo sombra. O modo assistido orienta para os formulários e nunca escreve na agenda. [Configuração do LM Studio](docs/fase-03/05-integracao-lmstudio.md). A geração real permanece pendente: o servidor respondeu, mas nenhum modelo estava carregado; testes de infraestrutura usam simulador, identificado como tal.
+- A FAQ com recuperação TF-IDF funciona sem chave, internet ou LLM. O assistente usa serviços de leitura do próprio histórico. O AI Core opcional interpreta solicitações administrativas com JSON validado, guardrails e fallback. Configure as variáveis `AGENDAUBS_AI_*` de `.env.example`; o padrão é geração desligada e modo sombra. O modo assistido orienta para os formulários e nunca escreve na agenda. Na Fase 04, o modelo principal passou a ser `llama-3.2-1b-instruct`, já carregado pelo usuário: avaliação local sequencial com uma geração por processo. A alternativa de ferramentas usa JSON Schema e executor Python, sem afirmar suporte nativo. Ferramentas reais continuam bloqueadas na aplicação; os resultados sintéticos mínimos só foram enviados ao modelo no harness de avaliação. [Validação, limitações e configuração atual](docs/fase-04/02-validacao-llm-real.md).
 - O gerente dispõe da aba **Inteligência Artificial**, com status, modelo, métricas do processo, versões dos prompts e avaliações internas sintéticas. Os canais 192/188 ficam visíveis nos portais; a fila não é monitorada continuamente e não aciona socorro.
+- A Fase 04 acrescenta sete ferramentas de leitura, registro, executor, cartões e métricas no mesmo assistente/painel. O padrão é **desligado** (`AGENDAUBS_AI_TOOLS_ENABLED=0`). Avaliação simulada exige `DEMO=1`, `AI_ENABLED=1`, `AI_PROVIDER=simulado` e `AI_TOOLS_ENABLED=1`, todas com prefixo `AGENDAUBS_`. Ferramentas com modelo real continuam bloqueadas: validação real e avaliação independente estão pendentes. Não existem ferramentas de escrita executáveis. [Contratos e permissões](docs/fase-04/07-matriz-permissoes.md).
 - Quem já agendou pode permanecer na lista para antecipar consulta equivalente. Aceitar uma oferta anterior substitui uma única consulta futura do mesmo tipo de profissional em transação; falha preserva a original e solicitações de outros tipos permanecem.
 - Retenção e base legal continuam pendentes do DPO. `AGENDAUBS_ARMAZENAR_TEXTO=0` evita guardar novos textos de entrada; a proposta de prazo não ativa exclusões nem altera registros anteriores. Somente dados sintéticos.
 - Para processar lembretes de teste a cada cinco minutos, configure `AGENDAUBS_WORKER=1` antes de iniciar. Use apenas um processo.
@@ -107,4 +110,4 @@ Não houve implantação pública, homologação institucional, auditoria indepe
 
 ## Verificação automatizada
 
-O resultado da execução atual está em [testes da Fase 03](docs/fase-03/13-testes-regressao.md). Docker, CI e a validação oficial HL7 FHIR não foram executados. Agentes, Function Calling, MCP, memória e RAG vetorial não foram implementados.
+O resultado da execução atual está em [testes da Fase 04](docs/fase-04/12-testes-regressao.md). Docker, CI e a validação oficial HL7 FHIR não foram executados. A infraestrutura de Function Calling está restrita à avaliação simulada; suporte de modelo real não foi validado. Agentes, MCP, memória e RAG vetorial não foram implementados.

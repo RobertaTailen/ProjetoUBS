@@ -13,3 +13,5 @@ Autorização recebida em 11/12/2026. Preservar Python 3.13 e o ambiente existen
 Os serviços atuais de vagas expiram ofertas durante a leitura. As ferramentas deverão reutilizar uma leitura sem esse efeito: consultar disponibilidade não poderá alterar a fila nem seus registros. Auditoria técnica é a única persistência prevista nas ferramentas de leitura.
 
 Gates: A exige infraestrutura e regressão aprovadas; B exige geração e solicitações reais de ferramentas; C exige avaliação independente e revisões. Sem C, permanecer em desenvolvimento/avaliação, com padrão desligado. Nenhuma ferramenta autônoma de escrita será implementada.
+
+Atualização autorizada durante a execução: o usuário disponibilizou Llama 3.2 1B Instruct após relatar travamentos com Qwen. O planejamento foi preservado; o modelo principal passou a `llama-3.2-1b-instruct`, sem carregar Qwen ou baixar modelos. Validação local sequencial, uma geração simultânea por processo e sondas de menor custo, mantendo schemas, executor, permissões e bloqueios. Os resultados reais são registrados mesmo quando inadequados; geração disponível não aprova os gates automaticamente.
