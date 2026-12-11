@@ -1,0 +1,54 @@
+Banco sintético separado; servidor em loopback.
+[OK ] login | tela de login |
+[OK ] seguranca | canais de emergencia antes de entrar |
+   a11y login: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': 0}
+[OK ] login | senha errada mostra aviso | Login ou senha inválidos: Confira os dados e tente de novo.
+[OK ] recepcao | login e abas | ['recepcao', 'tarefas', 'espera', 'pacientes']
+[OK ] recepcao | cadastrar paciente | Paciente cadastrado.
+[OK ] recepcao | duplicidade com mensagem clara | Paciente já cadastrado: CNS ou CPF já existe.
+[OK ] recepcao | buscar por nome, CNS mascarado | NOME	CNS	CPF	TELEFONE	REGIÃO Pessoa Ficticia Tela	•••••••••••4401		11944440001	Estrelas
+[OK ] recepcao | buscar por CNS |
+[OK ] recepcao | busca sem resultado |
+   a11y pacientes: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': 0}
+[OK ] recepcao | listar vagas |
+[FALHA] recepcao | agendar | Paciente já cadastrado: CNS ou CPF já existe.
+[OK ] recepcao | agenda do dia |
+   a11y recepcao: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': -15}
+[FALHA] recepcao | diálogo de remarcação |
+[FALHA] recepcao | remarcar | Consulta agendada para 14/12 08:00. Lembretes programados.
+[OK ] recepcao | cancelar | Vaga oferecida a José Carlos Pereira (lista de espera).
+[OK ] recepcao | registrar falta (consulta de hoje) | Falta registrada.
+[OK ] recepcao | fila de tarefas | TAREFA	PACIENTE	CONSULTA	MOTIVO	RESULTADO DO CONTATO Ligar: sem resposta	Sebasti
+
+.\.venv\Scripts\python.exe :
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\docs\fase-04\evidencias\scripts\ui.py:57: DeprecationWarning:
+connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket =
+connect(..., legacy=True) to connect directly
+No linha:31 caractere:1
++ .\.venv\Scripts\python.exe -X utf8 docs/fase-04/evidencias/scripts/ex ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Usuari...onnect directly:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  ws.send(json.dumps({"id": meu, "method": metodo, "params": params}))
+Traceback (most recent call last):
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\docs\fase-04\evidencias\scripts\ui.py", line 190, in <module>
+    foto("03-tarefas")
+    ~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\docs\fase-04\evidencias\scripts\ui.py", line 86, in foto
+    d = cdp("Page.captureScreenshot", format="png")["data"]
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\docs\fase-04\evidencias\scripts\ui.py", line 59, in cdp
+    m = json.loads(ws.recv(timeout=30))
+                   ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\websockets\sync\connection.py", line
+328, in recv
+    return self.recv_messages.get(timeout, decode)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\websockets\sync\messages.py", line
+172, in get
+    frame = self.get_next_frame(deadline.timeout(raise_if_elapsed=False))
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\websockets\sync\messages.py", line
+92, in get_next_frame
+    raise TimeoutError(f"timed out in {timeout:.1f}s") from None
+TimeoutError: timed out in 30.0s
