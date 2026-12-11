@@ -125,3 +125,14 @@ def test_au18_contrato_documenta_seguranca_e_erros():
         assert "application/problem+json" in agendar_op["responses"][codigo]["content"]
     assert "security" not in doc["paths"]["/api/v1/auth/login"]["post"]
     assert "404" in doc["paths"]["/api/v1/consultas/{consulta_id}"]["get"]["responses"]
+
+
+def test_au13_base_de_demonstracao_antiga_recebe_o_vinculo_do_acs_ao_iniciar(cli):
+    """Base carregada antes de existir o vínculo: sem isto a busca ativa do ACS ficaria vazia."""
+    semear(cli)
+    con = db.conectar()
+    with con:
+        con.execute("DELETE FROM acs_microareas")
+    con.close()
+    db.inicializar()
+    assert sql("SELECT login, microarea FROM acs_microareas") == [("acs", "Bairro de Fátima")]

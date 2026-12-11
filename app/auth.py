@@ -40,6 +40,9 @@ _SEGREDO_DA_DEMONSTRACAO = secrets.token_bytes(32)   # AU-05: aleatório a cada 
 LOGINS_DE_DEMONSTRACAO = {"recepcao", "gerente", "acs", "integracao", "paciente", "paciente2", "profissional"}
 
 
+MICROAREA_ACS_DEMO = "Bairro de Fátima"
+
+
 def modo_demo() -> bool:
     """Demonstração, desenvolvimento e testes: só com AGENDAUBS_DEMO=1, nunca por omissão."""
     return os.environ.get("AGENDAUBS_DEMO", "0") == "1"
@@ -118,6 +121,11 @@ def criar_usuarios_demo(con) -> None:
         h, sal = hash_senha(senha)
         con.execute("INSERT OR IGNORE INTO usuarios (login, nome, perfil, senha_hash, sal) VALUES (?,?,?,?,?)",
                     (login, nome, perfil, h, sal))
+    # Base de demonstração carregada antes de existir o vínculo do ACS (AU-13): liga à microárea fictícia.
+    con.execute("INSERT OR IGNORE INTO acs_microareas (login, microarea) SELECT 'acs', ? "
+                "WHERE EXISTS (SELECT 1 FROM pacientes WHERE microarea = ?) "
+                "AND NOT EXISTS (SELECT 1 FROM acs_microareas WHERE login = 'acs')",
+                (MICROAREA_ACS_DEMO, MICROAREA_ACS_DEMO))
 
 
 def usuario_atual(authorization: str | None = Header(None, description="Bearer <token> obtido em /auth/login")) -> Usuario:
