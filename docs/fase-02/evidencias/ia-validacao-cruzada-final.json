@@ -1,0 +1,58 @@
+{
+  "exemplos": 217,
+  "por_classe": {
+    "confirmar": 61,
+    "cancelar": 52,
+    "remarcar": 46,
+    "outro": 58
+  },
+  "avaliacoes": 2170,
+  "acuracia": 0.853,
+  "f1_macro": 0.855,
+  "matriz_confusao": {
+    "ordem": [
+      "confirmar",
+      "cancelar",
+      "remarcar",
+      "outro"
+    ],
+    "valores": [
+      [
+        545,
+        17,
+        2,
+        46
+      ],
+      [
+        19,
+        426,
+        20,
+        55
+      ],
+      [
+        0,
+        8,
+        432,
+        20
+      ],
+      [
+        30,
+        67,
+        34,
+        449
+      ]
+    ]
+  },
+  "limiares": {
+    "confirmar": 0.7,
+    "cancelar": 0.8,
+    "remarcar": 0.5
+  },
+  "acoes_sem_tarefa_pct": 33.9,
+  "precisao_intencoes_sem_tarefa_pct": 97.6,
+  "intencoes_cancelar_incorretas_por_mil": 2.8,
+  "intencoes_confirmar_incorretas_por_mil": 5.5,
+  "enviadas_para_recepcao_pct": 66.1,
+  "cobertura_confirmar_pct": 73.8,
+  "cobertura_cancelar_pct": 51.5
+}
