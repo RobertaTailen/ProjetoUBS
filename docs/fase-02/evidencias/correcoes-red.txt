@@ -1,0 +1,20 @@
+# RED 02.4 - contra 67c3b8d
+FAILED tests/test_correcoes.py::test_au07_tokens_do_seed_nao_sao_previsiveis
+FAILED tests/test_correcoes.py::test_au13_acs_ve_somente_a_propria_microarea
+FAILED tests/test_correcoes.py::test_au14_leitura_de_cadastro_fica_registrada_sem_o_termo
+FAILED tests/test_correcoes.py::test_au15_encerrar_a_consulta_encerra_as_tarefas[cancelar]
+FAILED tests/test_correcoes.py::test_au15_encerrar_a_consulta_encerra_as_tarefas[presenca]
+FAILED tests/test_correcoes.py::test_au15_confirmar_nao_apaga_tarefa_urgente
+FAILED tests/test_correcoes.py::test_au17_equipe_nao_cancela_consulta_passada
+FAILED tests/test_correcoes.py::test_au20_au21_parametros_invalidos[/api/v1/pacientes?limit=-1]
+FAILED tests/test_correcoes.py::test_au20_au21_parametros_invalidos[/api/v1/auditoria?limit=-1]
+FAILED tests/test_correcoes.py::test_au20_au21_parametros_invalidos[/api/v1/pacientes?limit=0]
+FAILED tests/test_correcoes.py::test_au20_au21_parametros_invalidos[/api/v1/indicadores?inicio=2027-02-30&fim=2027-03-01]
+FAILED tests/test_correcoes.py::test_au20_au21_parametros_invalidos[/api/v1/faltosos?inicio=2027-13-01&fim=2027-12-31]
+FAILED tests/test_correcoes.py::test_au21_cadastro_com_conteudo_invalido[corpo0]
+FAILED tests/test_correcoes.py::test_au21_cadastro_com_conteudo_invalido[corpo1]
+FAILED tests/test_correcoes.py::test_au21_cadastro_com_conteudo_invalido[corpo2]
+FAILED tests/test_correcoes.py::test_au22_request_id_limitado_e_log_sem_token
+FAILED tests/test_correcoes.py::test_au23_cabecalhos_de_protecao - KeyError: ...
+FAILED tests/test_correcoes.py::test_au18_contrato_documenta_seguranca_e_erros
+18 failed, 1 passed in 24.27s

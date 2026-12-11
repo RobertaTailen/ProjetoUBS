@@ -1,7 +1,7 @@
 """Contratos de entrada da API (geram o OpenAPI automaticamente)."""
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 TipoProfissional = Literal["medico", "enfermeiro", "dentista"]
 Canal = Literal["sms", "whatsapp"]
@@ -14,6 +14,20 @@ class PacienteIn(BaseModel):
     telefone: str = Field(..., pattern=r"^\d{10,11}$", description="DDD + número")
     canal: Canal = "whatsapp"
     microarea: str | None = Field(None, max_length=80)
+
+    @field_validator("nome")
+    @classmethod
+    def nome_com_conteudo(cls, v: str) -> str:
+        if len(v.strip()) < 3:
+            raise ValueError("Informe o nome")
+        return v.strip()
+
+    @field_validator("cns", "cpf")
+    @classmethod
+    def identificador_plausivel(cls, v: str | None) -> str | None:
+        if v and len(set(v)) == 1:
+            raise ValueError("Identificador com todos os dígitos iguais")
+        return v
 
     @model_validator(mode="after")
     def exige_identificador(self):

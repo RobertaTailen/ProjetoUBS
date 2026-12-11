@@ -55,7 +55,7 @@ def remarcar_consulta(con, cid, vaga_id, agora, ator):
     p = obter(con,'profissionais',v['profissional_id'],'profissional')
     if vaga_id == c['vaga_id'] or p['tipo'] != c['tipo_profissional']:
         raise ErroNegocio(422,'vaga-incompativel','Vaga incompatível','Escolha outro horário do mesmo tipo de atendimento.')
-    oferta = cancelar_consulta(con,cid,agora,ator)
+    oferta = cancelar_consulta(con,cid,agora,ator,'remarcou')
     nova,_ = criar_consulta(con,vaga_id=vaga_id,paciente_id=c['paciente_id'],canal_origem='remoto' if ator.startswith('paciente:') else 'recepcao',agora=agora,ator=ator)
     fechar_tarefas_da_consulta(con,cid,agora,ator,'remarcou')
     auditar(con,agora,ator,'REMARCAR','consulta',nova,f'consulta_anterior={cid}')

@@ -7,12 +7,13 @@ import hashlib
 import json
 import logging
 import os
+import re
 import secrets
 import sqlite3
 import threading
 import uuid
 from contextlib import asynccontextmanager
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -113,6 +114,11 @@ async def ciclo_de_vida(app: FastAPI):
     import asyncio
     from .auth import _segredo
     _segredo()
+    if not log.handlers:    # AU-22: sem isto os registros INFO da aplicação não apareciam
+        saida = logging.StreamHandler()
+        saida.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+        log.addHandler(saida)
+        log.setLevel(logging.INFO)
     db.inicializar()
     if os.getenv("AGENDAUBS_AUTO_SEED", "1") != "0" and modo_demo():
         from contextlib import closing
@@ -192,14 +198,28 @@ async def _erro_banco(request: Request, exc: sqlite3.Error):
                     "A operação não foi concluída.", request.url.path)
 
 
+FORMATO_REQUEST_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
+CABECALHOS_DE_PROTECAO = {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
+                          "Referrer-Policy": "no-referrer"}
+# 'unsafe-inline' porque as telas atuais usam script, estilo e onclick no próprio HTML.
+POLITICA_DE_CONTEUDO = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+                        "img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
+
+
 @app.middleware("http")
 async def request_id(request: Request, call_next):
     """RNF-OBS-01: toda requisição carrega um X-Request-ID."""
-    rid = request.headers.get("X-Request-ID") or uuid.uuid4().hex
+    rid = request.headers.get("X-Request-ID", "")
+    if not FORMATO_REQUEST_ID.fullmatch(rid):       # AU-22: não refletir conteúdo arbitrário
+        rid = uuid.uuid4().hex
     resposta = await call_next(request)
+    resposta.headers.update(CABECALHOS_DE_PROTECAO)
+    if request.url.path not in ("/docs", "/redoc", "/docs/oauth2-redirect"):
+        resposta.headers["Content-Security-Policy"] = POLITICA_DE_CONTEUDO
     resposta.headers["X-Request-ID"] = rid
     resposta.headers["Cache-Control"] = "no-store"  # dado de saúde não vai para cache
-    log.info("%s %s %s rid=%s", request.method, request.url.path, resposta.status_code, rid)
+    rota = getattr(request.scope.get("route"), "path", "(estático)")    # o molde: o caminho pode ter token
+    log.info("%s %s %s rid=%s", request.method, rota, resposta.status_code, rid)
     return resposta
 
 
@@ -219,6 +239,11 @@ def auditar(con, agora, ator, acao, entidade, entidade_id, detalhe=""):
         "INSERT INTO auditoria (quando, ator, acao, entidade, entidade_id, detalhe) VALUES (?,?,?,?,?,?)",
         (iso(agora), ator, acao, entidade, entidade_id, detalhe),
     )
+
+
+def auditar_leitura(con, agora, ator, paciente_id=None, origem="api"):
+    """AU-14: leitura de cadastro fica registrada, sem o termo pesquisado."""
+    auditar(con, agora, ator, "LER_CADASTRO", "paciente", paciente_id, f"origem={origem}")
 
 
 def mascarar_telefone(tel: str) -> str:
@@ -364,17 +389,20 @@ def ofertar_vaga(con, vaga_id, agora, ator):
     return cur.lastrowid
 
 
-def cancelar_consulta(con, consulta_id, agora, ator):
+def cancelar_consulta(con, consulta_id, agora, ator, resultado="cancelou"):
     """RF-030: cancela, libera a vaga e dispara a oferta à lista de espera."""
     c = ler_consulta(con, consulta_id)
     if not R.pode_transicionar(c["status"], R.CANCELADA):
         raise ErroNegocio(409, "transicao-invalida", "Transição inválida",
                           f"Consulta {c['status']} não pode ser cancelada.")
+    if dt(c["inicio"]) <= agora:    # AU-17: depois do horário, registre presença ou falta (RN-07/08)
+        raise ErroNegocio(422, "consulta-passada", "Consulta já passou", "Registre presença ou falta.")
     con.execute("UPDATE consultas SET status = ?, cancelada_em = ? WHERE id = ?",
                 (R.CANCELADA, iso(agora), consulta_id))
     con.execute("UPDATE lembretes SET status = 'CANCELADO' WHERE consulta_id = ? AND status = 'PENDENTE'",
                 (consulta_id,))
     auditar(con, agora, ator, "CANCELAR", "consulta", consulta_id)
+    fechar_tarefas_da_consulta(con, consulta_id, agora, ator, resultado)     # AU-15
     return ofertar_vaga(con, c["vaga_id"], agora, ator)
 
 
@@ -417,7 +445,8 @@ def aguardando_resposta(con, consulta_id) -> bool:
 
 def fechar_tarefas_da_consulta(con, consulta_id, agora, ator, resultado):
     con.execute("UPDATE tarefas SET status = 'CONCLUIDA', concluida_em = ?, concluida_por = ?, resultado = ? "
-                "WHERE consulta_id = ? AND status = 'ABERTA'", (iso(agora), ator, resultado, consulta_id))
+                "WHERE consulta_id = ? AND status = 'ABERTA' AND tipo <> 'URGENTE'",   # urgência só uma pessoa encerra
+                (iso(agora), ator, resultado, consulta_id))
 
 
 def expirar_ofertas(con, agora, ator) -> int:
@@ -511,7 +540,9 @@ def criar_paciente(dados: PacienteIn, response: Response, con=BANCO,
 
 
 @app.get(f"{API}/pacientes", tags=["Cadastros"], summary="Buscar pacientes por nome, CNS ou CPF")
-def listar_pacientes(busca: str = "", limit: int = Query(50, le=200), con=BANCO, _u=Depends(SO_EQUIPE)):
+def listar_pacientes(busca: str = "", limit: int = Query(50, ge=1, le=200), con=BANCO,
+                     agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
+    auditar_leitura(con, agora, _u.ator)
     termo = f"%{busca}%"
     rows = con.execute(
         "SELECT * FROM pacientes WHERE nome LIKE ? OR cns LIKE ? OR cpf LIKE ? ORDER BY nome LIMIT ?",
@@ -521,8 +552,10 @@ def listar_pacientes(busca: str = "", limit: int = Query(50, le=200), con=BANCO,
 
 
 @app.get(f"{API}/pacientes/{{paciente_id}}", tags=["Cadastros"], summary="Ler paciente")
-def ler_paciente(paciente_id: int, con=BANCO, _u=Depends(SO_EQUIPE)):
-    return dict(obter(con, "pacientes", paciente_id, "paciente"))
+def ler_paciente(paciente_id: int, con=BANCO, agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
+    paciente = dict(obter(con, "pacientes", paciente_id, "paciente"))
+    auditar_leitura(con, agora, _u.ator, paciente_id)
+    return paciente
 
 
 @app.post(f"{API}/profissionais", status_code=201, tags=["Cadastros"], summary="Cadastrar profissional")
@@ -636,6 +669,7 @@ def registrar_presenca(consulta_id: int, dados: PresencaIn, con=BANCO,
                           "Presença só a partir de 30 min antes; falta só depois do horário da consulta.")
     con.execute("UPDATE consultas SET status = ? WHERE id = ?", (novo, consulta_id))
     auditar(con, agora, ator, novo, "consulta", consulta_id)
+    fechar_tarefas_da_consulta(con, consulta_id, agora, ator, novo.lower())    # AU-15
     return consulta_json(ler_consulta(con, consulta_id), agora)
 
 
@@ -943,6 +977,10 @@ def concluir_tarefa(tarefa_id: int, dados: ConclusaoTarefaIn, con=BANCO, agora=D
 # ---------------------------------------------------------------- rotas: gestão
 
 def _periodo(inicio: str, fim: str):
+    try:
+        date.fromisoformat(inicio), date.fromisoformat(fim)
+    except ValueError:      # AU-21: "2027-02-30" tem o formato certo e não existe
+        raise ErroNegocio(422, "dados-invalidos", "Dados inválidos", "Data inexistente.")
     return inicio, fim + "T23:59:59"
 
 
@@ -997,8 +1035,10 @@ def _indicadores_ia(con, a, b) -> dict:
 def faltosos(inicio: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
              fim: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANCO, _u=Depends(GERENTE_OU_ACS)):
     a, b = _periodo(inicio, fim)
-    rows = con.execute(CONSULTA_SQL + " WHERE c.status = 'FALTOU' AND v.inicio BETWEEN ? AND ? ORDER BY v.inicio",
-                       (a, b)).fetchall()
+    # AU-13: o ACS vê apenas as microáreas vinculadas ao próprio login; sem vínculo, nada.
+    rows = con.execute(CONSULTA_SQL + " WHERE c.status = 'FALTOU' AND v.inicio BETWEEN ? AND ? "
+                       "AND (? <> 'acs' OR p.microarea IN (SELECT microarea FROM acs_microareas WHERE login = ?)) "
+                       "ORDER BY v.inicio", (a, b, _u.perfil, _u.login)).fetchall()
     grupos: dict[str, list] = {}
     for r in rows:
         grupos.setdefault(r["microarea"] or "sem microárea", []).append(
@@ -1009,7 +1049,7 @@ def faltosos(inicio: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
 
 @app.get(f"{API}/auditoria", tags=["Gestão"], summary="Consultar trilha de auditoria")
 def ver_auditoria(entidade: str | None = None, entidade_id: int | None = None,
-                  limit: int = Query(100, le=500), con=BANCO, _u=Depends(SO_GERENTE)):
+                  limit: int = Query(100, ge=1, le=500), con=BANCO, _u=Depends(SO_GERENTE)):
     rows = con.execute(
         "SELECT * FROM auditoria WHERE (? IS NULL OR entidade = ?) AND (? IS NULL OR entidade_id = ?) "
         "ORDER BY id DESC LIMIT ?", (entidade, entidade, entidade_id, entidade_id, limit),
@@ -1037,6 +1077,38 @@ from .portal import router as portal_router
 app.include_router(portal_router)
 app.include_router(fhir_router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+_ERROS = {"401": "Não autenticado", "403": "Sem permissão", "404": "Não encontrado", "409": "Conflito com o estado atual",
+          "422": "Dados inválidos", "503": "Banco temporariamente indisponível"}
+
+
+def _contrato() -> dict:
+    """AU-18: acrescenta ao OpenAPI gerado o esquema de segurança e os erros em problem+json."""
+    if app.openapi_schema:
+        return app.openapi_schema
+    doc = FastAPI.openapi(app)
+    componentes = doc.setdefault("components", {})
+    componentes["securitySchemes"] = {"bearerAuth": {"type": "http", "scheme": "bearer"}}
+    componentes["schemas"]["Problema"] = {"type": "object", "properties": {
+        c: {"type": "integer" if c == "status" else "string"} for c in ("type", "title", "status", "detail", "instance")}}
+    corpo = {"application/problem+json": {"schema": {"$ref": "#/components/schemas/Problema"}}}
+    for caminho, operacoes in doc["paths"].items():
+        for metodo, op in operacoes.items():
+            codigos = {"422", "503"}
+            if any(p["name"] == "authorization" for p in op.get("parameters", [])):
+                op["security"] = [{"bearerAuth": []}]
+                codigos |= {"401", "403"}
+            if "{" in caminho:
+                codigos.add("404")
+            if metodo != "get":
+                codigos.add("409")
+            for codigo in sorted(codigos):
+                op["responses"][codigo] = {"description": _ERROS[codigo], "content": corpo}
+    return doc
+
+
+app.openapi = _contrato
 
 
 @app.get("/", include_in_schema=False)

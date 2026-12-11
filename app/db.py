@@ -124,6 +124,13 @@ CREATE TABLE IF NOT EXISTS vinculos_usuario (
     profissional_id INTEGER UNIQUE REFERENCES profissionais(id),
     CHECK ((paciente_id IS NULL) != (profissional_id IS NULL))
 );
+-- AU-13: o agente comunitário só vê as próprias microáreas
+CREATE TABLE IF NOT EXISTS acs_microareas (
+    login      TEXT NOT NULL,
+    microarea  TEXT NOT NULL,
+    PRIMARY KEY (login, microarea)
+);
+
 CREATE TABLE IF NOT EXISTS feedback_ia (
     id INTEGER PRIMARY KEY, mensagem_id INTEGER REFERENCES mensagens(id),
     intencao TEXT NOT NULL, ator TEXT NOT NULL, criado_em TEXT NOT NULL

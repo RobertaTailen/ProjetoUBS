@@ -1,4 +1,5 @@
 """Dados fictícios para testes (nomes, CNS e telefones inventados)."""
+import secrets
 from datetime import datetime, timedelta
 
 from . import regras as R
@@ -73,7 +74,7 @@ def popular(con, agora: datetime) -> dict:
                     """INSERT INTO consultas (vaga_id, paciente_id, status, canal_origem, token, criada_em,
                                               confirmada_em, cancelada_em) VALUES (?,?,?,?,?,?,?,?)""",
                     (v, pacientes[(d_idx + i + (6 if tipo == "enfermeiro" else 0)) % len(pacientes)], status, "remoto" if i == 5 else "recepcao",
-                     f"hist-{v}", _iso(ini - timedelta(days=7)), confirmada, cancelada),
+                     f"hist-{secrets.token_urlsafe(16)}", _iso(ini - timedelta(days=7)), confirmada, cancelada),
                 )
                 historico += 1
 
@@ -84,7 +85,7 @@ def popular(con, agora: datetime) -> dict:
     consultas_hoje = {}
     for v, pac in ((v1, pacientes[10]), (v2, pacientes[11])):
         cur = con.execute("""INSERT INTO consultas (vaga_id, paciente_id, status, canal_origem, token, criada_em)
-                             VALUES (?,?,?,?,?,?)""", (v, pac, R.AGENDADA, "recepcao", f"hoje-{v}",
+                             VALUES (?,?,?,?,?,?)""", (v, pac, R.AGENDADA, "recepcao", f"hoje-{secrets.token_urlsafe(16)}",
                                                         _iso(agora - timedelta(days=5))))
         consultas_hoje[v] = cur.lastrowid
     criar_tarefa(con, agora, consulta_id=consultas_hoje[v2], paciente_id=pacientes[11], tipo="LIGAR",
@@ -168,6 +169,8 @@ def popular(con, agora: datetime) -> dict:
                     (pac, tipo, prio, _iso(agora - timedelta(days=dias))))
     vaga_oferta = vaga_agenda("enfermeiro", dia2, 11)
     oferta_id = ofertar_vaga(con, vaga_oferta, agora, "seed")
+
+    con.execute("INSERT OR IGNORE INTO acs_microareas (login, microarea) VALUES ('acs', ?)", (PACIENTES[0][1],))
 
     from .auth import hash_senha
     for login, nome, perfil, coluna, ident in (
