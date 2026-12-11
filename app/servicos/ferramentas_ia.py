@@ -10,6 +10,7 @@ from .. import db
 from ..auth import modo_demo
 from ..comum import auditar
 from ..ia import assistente
+from ..ia import routing, routing_config, routing_metrics
 from ..ia.config import carregar_config
 from ..ia.providers.ferramentas import SimuladoFerramentas
 from ..ia.tools import config, flow, telemetry
@@ -18,6 +19,7 @@ from ..ia.tools.registry import ESCRITAS_BLOQUEADAS, REGISTRO
 from . import acesso, agendamento, gestao, lista_espera
 
 _VAGAS = threading.BoundedSemaphore(2)
+_VAGAS_ROUTER = threading.BoundedSemaphore(1)
 RELATORIO = Path(__file__).resolve().parents[2]/"ml"/"relatorio_ferramentas.json"
 
 
@@ -84,6 +86,8 @@ def criar_provedor():
 
 
 def tentar(con, texto, usuario, agora):
+    if router_habilitado():
+        return _tentar_router(con, texto, usuario, agora)
     iniciou = time.monotonic()
     try:
         c, ia = config.carregar(), carregar_config()
@@ -145,4 +149,36 @@ def painel():
             "mecanismo": "roteiro-simulado" if motivo is None else "nenhum",
             "registro": [f.contrato() for f in REGISTRO.values()],
             "escritas_bloqueadas": sorted(ESCRITAS_BLOQUEADAS), "metricas": telemetry.metricas.resumo(),
-            "avaliacao": avaliacao}
+            "avaliacao": avaliacao,
+            "roteamento": {"habilitado": router_habilitado(), "generativo": False,
+                "modo": "desenvolvimento-local-sintetico", "versao": routing.VERSAO,
+                "metricas": routing_metrics.metricas.resumo()}}
+
+
+def router_habilitado():
+    try:
+        return routing_config.carregar().habilitado and modo_demo()
+    except ValueError:
+        return False
+
+
+def _tentar_router(con, texto, usuario, agora):
+    iniciou = time.monotonic()
+    eventos = []
+    def registrar(e):
+        routing_metrics.metricas.registrar(e)
+        eventos.append(e)
+    if not _VAGAS_ROUTER.acquire(blocking=False):
+        registrar({"estrategia": "humano", "codigo": "limite-concorrencia", "chamadas_modelo": 0,
+            "ferramentas": [], "fallback": True, "timeout": False, "bloqueio": False, "humano": True,
+            "origem": "uso_local", "duracao_ms": (time.monotonic()-iniciou)*1000})
+        resposta = dict(flow.FALLBACK)
+    else:
+        try:
+            resposta = routing.executar(texto, Contexto(usuario.perfil, agora), LeiturasControladas(usuario, agora),
+                registrar, iniciou+routing_config.carregar().timeout_s, estrategia="deterministica")
+        finally:
+            _VAGAS_ROUTER.release()
+    for e in eventos:
+        auditar(con, agora, usuario.ator, "AI_ROUTER", "ia", None, json.dumps(e, ensure_ascii=False))
+    return resposta

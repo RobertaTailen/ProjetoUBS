@@ -330,6 +330,8 @@
       <p id="toolsGates" class="vazio"></p><div class="kpis" id="toolsKpis"></div>
       <div id="toolsRegistro"></div><p id="toolsMais" class="vazio"></p>
       <p id="toolsAvaliacao" class="vazio"></p>
+      <h3>Roteamento administrativo local</h3>
+      <p id="routerEstado" class="vazio"></p><div id="routerMetricas"></div>
       <h3>Consulta administrativa</h3>
       <p class="vazio">Modo restrito de avaliação. O assistente consulta somente os indicadores autorizados e a base institucional. Alterações são feitas pelos formulários convencionais.</p>
       <form onsubmit="event.preventDefault();consultarAssistenteIA()">
@@ -671,6 +673,11 @@ async function carregarIA() {
 }
 
 function mostrarFerramentasIA(f) {
+  const router = f.roteamento;
+  $("routerEstado").textContent = router ? `Alternativa determinística ${router.habilitado ? "habilitada" : "desligada"}; somente desenvolvimento com dados sintéticos. Geração experimental não liberada. Métricas do processo atual; não incluem guardrails e consultas legadas que responderam antes do roteador.` : "Roteamento ainda não disponível.";
+  const rm = router?.metricas;
+  const rotulosRouter = {interacoes:"Interações", chamadas_modelo:"Chamadas ao modelo", sem_chamada_modelo:"Sem chamada ao modelo", geracoes_renderizacao_dispensadas:"Gerações de apresentação dispensadas", fallback_total:"Fallbacks", timeout_total:"Timeouts", bloqueio_total:"Bloqueios", humano_total:"Orientações humanas", uso_local:"Uso local", avaliacao_real:"Avaliação real", avaliacao_deterministica:"Avaliação determinística"};
+  $("routerMetricas").innerHTML = rm ? `<table><tr><th scope="col">Estratégia</th><th scope="col">Solicitações</th><th scope="col">Média</th><th scope="col">P95</th></tr>${Object.entries(rm.estrategias).map(([n,d])=>`<tr><td data-label="Estratégia">${esc(n)}</td><td data-label="Solicitações">${esc(d.quantidade)}</td><td data-label="Média">${d.media_ms == null ? "—" : esc(d.media_ms.toFixed(2)+" ms")}</td><td data-label="P95">${d.p95_ms == null ? "—" : esc(d.p95_ms.toFixed(2)+" ms")}</td></tr>`).join("")}</table><p>${Object.entries(rotulosRouter).map(([k,n])=>esc(n)+": "+esc(rm.contagens[k] || 0)).join(" · ")}</p><p>Ferramentas: ${esc(Object.entries(rm.ferramentas).map(([n,q])=>n+": "+q).join(", ") || "nenhuma")}. Sem chamada ao modelo é uma contagem observada; gerações de apresentação dispensadas se referem à etapa obrigatória do fluxo anterior.</p>` : "";
   $("toolsEstado").textContent = f.habilitadas ? "Avaliação SIMULADA habilitada. Seleção por roteiro, sem modelo real." : `Ferramentas restritas: ${f.motivo}. Fluxos convencionais disponíveis.`;
   $("toolsGates").textContent = `Integração real: ${f.gate_b} · Liberação: ${f.gate_c} · Modo: ${f.modo} · Mecanismo efetivo: ${f.mecanismo} · Modelo: ${f.modelo || "nenhum"} · Prompt: ${f.prompt}`;
   const m = f.metricas;

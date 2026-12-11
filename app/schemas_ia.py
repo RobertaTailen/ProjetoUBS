@@ -61,6 +61,7 @@ class PainelFerramentas(BaseModel):
     escritas_bloqueadas: list[str]
     metricas: MetricasFerramentas
     avaliacao: dict | None
+    roteamento: dict | None = None
 
 
 class StatusIA(BaseModel):
