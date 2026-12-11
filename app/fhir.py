@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from . import regras as R
 from .auth import exige
-from .main import BANCO, relogio
+from .main import BANCO, auditar_leitura, relogio
 
 router = APIRouter(prefix="/fhir", tags=["FHIR R4"])
 FHIR_JSON = "application/fhir+json"
@@ -107,17 +107,21 @@ SELECT c.*, v.inicio, v.fim, v.profissional_id, p.nome AS paciente, pr.nome AS p
 
 @router.get("/metadata", summary="CapabilityStatement: o que esta fachada FHIR oferece")
 def metadata(agora=Depends(relogio)):
-    tipos = ["Patient", "Practitioner", "Schedule", "Slot", "Appointment"]
+    interacoes = {"Patient": ["read"], "Practitioner": ["read"], "Schedule": ["read"],
+                  "Slot": ["read", "search-type"], "Appointment": ["read", "search-type"]}
     return resposta({"resourceType": "CapabilityStatement", "status": "active", "kind": "instance",
                      "date": instante(agora.isoformat(timespec="seconds")), "fhirVersion": "4.0.1",
-                     "format": ["json"], "software": {"name": "AgendaUBS", "version": "1.1.0"},
+                     "format": ["json"], "software": {"name": "EloSaúde", "version": "2.0.0"},
+                     "implementation": {"description": "Fachada de leitura em ambiente local de testes"},
                      "rest": [{"mode": "server", "resource": [
-                         {"type": t, "interaction": [{"code": "read"}, {"code": "search-type"}]} for t in tipos]}]})
+                         {"type": t, "interaction": [{"code": c} for c in codigos]} for t, codigos in interacoes.items()]}]})
 
 
 @router.get("/Patient/{pid}", summary="Paciente")
-def ler_patient(pid: int, con=BANCO, _u=Depends(LEITORES)):
+def ler_patient(pid: int, con=BANCO, agora=Depends(relogio), _u=Depends(LEITORES)):
     p = con.execute("SELECT * FROM pacientes WHERE id = ?", (pid,)).fetchone()
+    if p:
+        auditar_leitura(con, agora, _u.ator, pid, "fhir")
     return resposta(patient(p)) if p else nao_encontrado("Patient", str(pid))
 
 
@@ -133,14 +137,25 @@ def ler_schedule(sid: int, con=BANCO, _u=Depends(LEITORES)):
     return resposta(schedule(pr)) if pr else nao_encontrado("Schedule", str(sid))
 
 
+SQL_SLOT = """SELECT v.*, EXISTS (SELECT 1 FROM consultas c WHERE c.vaga_id = v.id
+                                   AND c.status IN ('AGENDADA','CONFIRMADA')) AS ocupada,
+                     EXISTS (SELECT 1 FROM ofertas o WHERE o.vaga_id = v.id AND o.status = 'PENDENTE'
+                              AND o.expira_em > ?) AS reservada
+                FROM vagas v"""
+
+
 @router.get("/Slot", summary="Vagas de um dia (busca por date)")
-def buscar_slot(date: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANCO, _u=Depends(LEITORES)):
-    rows = con.execute(
-        """SELECT v.*, EXISTS (SELECT 1 FROM consultas c WHERE c.vaga_id = v.id
-                                AND c.status IN ('AGENDADA','CONFIRMADA')) AS ocupada,
-                  EXISTS (SELECT 1 FROM ofertas o WHERE o.vaga_id = v.id AND o.status = 'PENDENTE') AS reservada
-             FROM vagas v WHERE substr(v.inicio,1,10) = ? ORDER BY v.inicio""", (date,)).fetchall()
+def buscar_slot(date: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANCO, agora=Depends(relogio),
+                _u=Depends(LEITORES)):
+    rows = con.execute(SQL_SLOT + " WHERE substr(v.inicio,1,10) = ? ORDER BY v.inicio",
+                       (agora.isoformat(timespec="seconds"), date)).fetchall()
     return resposta(bundle([slot(v) for v in rows]))
+
+
+@router.get("/Slot/{sid}", summary="Vaga")
+def ler_slot(sid: int, con=BANCO, agora=Depends(relogio), _u=Depends(LEITORES)):
+    v = con.execute(SQL_SLOT + " WHERE v.id = ?", (agora.isoformat(timespec="seconds"), sid)).fetchone()
+    return resposta(slot(v)) if v else nao_encontrado("Slot", str(sid))
 
 
 @router.get("/Appointment/{aid}", summary="Consulta")
