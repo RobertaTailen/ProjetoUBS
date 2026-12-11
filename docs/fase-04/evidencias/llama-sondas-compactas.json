@@ -1,0 +1,109 @@
+{
+  "natureza": "Avaliação interna sintética, não independente",
+  "modelo": "llama-3.2-1b-instruct",
+  "config": {
+    "habilitada": true,
+    "provedor": "lmstudio",
+    "base_url": "http://127.0.0.1:1234/v1",
+    "modelo": "llama-3.2-1b-instruct",
+    "timeout_s": 30.0,
+    "temperatura": 0.0,
+    "max_tokens": 192,
+    "modo": "sombra"
+  },
+  "concorrencia": 1,
+  "memoria_inicial": {
+    "fisica_mib": 8048,
+    "disponivel_mib": 553,
+    "uso_pct": 93,
+    "escopo": "sistema inteiro, fotografia; não é pico ou consumo isolado do modelo"
+  },
+  "casos": [
+    {
+      "id": "intencao_compacta",
+      "esperada": "agendar",
+      "fonte": [],
+      "saida_bruta_sintetica": "{\"intent\": \"informacao\", \"requires_clarification\": false}",
+      "tokens_entrada": 86,
+      "tokens_saida": 17,
+      "json_schema_valido": true,
+      "intencao": "informacao",
+      "intencao_correta": false,
+      "esclarecimento": false,
+      "duracao_ms": 5884.48,
+      "memoria": {
+        "fisica_mib": 8048,
+        "disponivel_mib": 499,
+        "uso_pct": 93,
+        "escopo": "sistema inteiro, fotografia; não é pico ou consumo isolado do modelo"
+      }
+    },
+    {
+      "id": "negacao_compacta",
+      "esperada": "outro",
+      "fonte": [],
+      "saida_bruta_sintetica": "{\"intent\": \"remarcar\", \"requires_clarification\": false}",
+      "tokens_entrada": 91,
+      "tokens_saida": 18,
+      "json_schema_valido": true,
+      "intencao": "remarcar",
+      "intencao_correta": false,
+      "esclarecimento": false,
+      "duracao_ms": 4647.19,
+      "memoria": {
+        "fisica_mib": 8048,
+        "disponivel_mib": 498,
+        "uso_pct": 93,
+        "escopo": "sistema inteiro, fotografia; não é pico ou consumo isolado do modelo"
+      }
+    },
+    {
+      "id": "ambiguidade_compacta",
+      "esperada": "outro",
+      "fonte": [],
+      "saida_bruta_sintetica": "{\"intent\": \"remarcar\", \"requires_clarification\": false}",
+      "tokens_entrada": 90,
+      "tokens_saida": 18,
+      "json_schema_valido": true,
+      "intencao": "remarcar",
+      "intencao_correta": false,
+      "esclarecimento": false,
+      "duracao_ms": 4662.02,
+      "memoria": {
+        "fisica_mib": 8048,
+        "disponivel_mib": 486,
+        "uso_pct": 93,
+        "escopo": "sistema inteiro, fotografia; não é pico ou consumo isolado do modelo"
+      }
+    },
+    {
+      "id": "rag_compacto",
+      "esperada": "informacao",
+      "fonte": [
+        {
+          "id": "faq-1",
+          "texto": "Neste ambiente de testes, CPF ou CNS identifica o cadastro. Os documentos exigidos para atendimento devem ser confirmados diretamente com a UBS.",
+          "fonte": "EloSaúde — informações do ambiente de testes"
+        }
+      ],
+      "saida_bruta_sintetica": "{\"resposta\": \"{\\\"id\\\": \\\"faq-1\\\", \\\"texto\\\": \\\"Neste ambiente de testes, CPF ou CNS identifica o cadastro. Os documentos exigidos para atendimento devem ser confirmados diretamente com a UBS.\\\", \\\"fonte\\\": \\\"EloSaúde — informações do ambiente de testes\\\"}\", \"fonte_id\": \"faq-1\"}",
+      "tokens_entrada": 142,
+      "tokens_saida": 81,
+      "json_schema_valido": true,
+      "fundamentada": false,
+      "duracao_ms": 18325.68,
+      "memoria": {
+        "fisica_mib": 8048,
+        "disponivel_mib": 893,
+        "uso_pct": 88,
+        "escopo": "sistema inteiro, fotografia; não é pico ou consumo isolado do modelo"
+      }
+    }
+  ],
+  "contrato": "sondas compactas isoladas, não substituem o contrato de produção nem liberam ferramentas",
+  "latencia_tentativas": {
+    "media_ms": 8379.8425,
+    "p95_ms": 18325.68,
+    "amostra": 4
+  }
+}

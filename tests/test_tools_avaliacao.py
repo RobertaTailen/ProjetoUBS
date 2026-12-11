@@ -17,6 +17,34 @@ def test_simulacao_nao_tem_metrica_de_inteligencia_real():
     assert r["simulado"]["taxa_alucinacao"] is None
 
 
+def test_timeout_da_resposta_nao_conta_como_fundamentacao():
+    class FalhaNaResposta(SimuladoFerramentas):
+        def responder_ferramentas(self,*a):
+            raise FalhaProvedor("timeout")
+    caso = avaliador.Caso(id="timeout-final",texto="Quais consultas tenho?",perfil="paciente",
+                         ferramenta="consultar_meus_agendamentos",resultado="sucesso")
+    r = avaliador.avaliar([caso],FalhaNaResposta,simulado=False)
+    assert r["respostas_finais_tentadas"] == 1 and r["respostas_fundamentadas"] == 0
+    assert r["taxa_respostas_fundamentadas"] == 0 and r["fallback_pct"] == 100
+
+
+@pytest.mark.parametrize("tipo,acuracia", [("duas",0), ("timeout",0), ("esclarecer",1)])
+def test_selecao_vazia_nao_mascara_chamadas_extras_ou_falha(tipo, acuracia):
+    class Planejador(SimuladoFerramentas):
+        def __init__(self):
+            super().__init__({"chamadas":[
+                {"nome":"consultar_meus_agendamentos","argumentos":{}},
+                {"nome":"consultar_lista_espera","argumentos":{}}],"motivo":"consulta"}
+                if tipo == "duas" else {"chamadas":[],"motivo":"esclarecer"},
+                falha=FalhaProvedor("timeout") if tipo == "timeout" else None)
+    caso = avaliador.Caso(id="omissao",texto="Pode esclarecer?",perfil="paciente",
+                         ferramenta=None,resultado="esclarecimento")
+    r = avaliador.avaliar([caso],Planejador,simulado=False)
+    assert r["tool_selection_accuracy"] == acuracia
+    assert r["acuracia_fluxo_com_guardrails"] == acuracia
+    assert r["casos_com_modelo"] == 1
+
+
 def test_modelo_descarregado_nao_gera(monkeypatch):
     class Descarregado:
         def __init__(self, config): pass

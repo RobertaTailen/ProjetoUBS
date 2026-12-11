@@ -32,6 +32,7 @@ Banco sintético separado; servidor em loopback.
 [OK ] ia-core | metricas delimitadas ao processo |
 [OK ] ferramentas | registro de sete leituras |
 [OK ] ferramentas | gates pendentes e sem escrita |
+[OK ] ferramentas | avaliação separada dos contadores e da liberação |
 [OK ] ferramentas | modo de execução verdadeiro |
 [OK ] ferramentas | gerente consulta indicadores existentes |
 [OK ] gerente | painel de indicadores | 33,5% Absenteísmo (meta: 18%) 32,8% Consultas confirmadas 2,6% Vagas reaproveitadas (1 de 39) 4 Vagas oferecidas à lista de espera · 1 aceitas · 0 com presença 17,5% Agendamento remoto (meta: 40%) 371 Consultas · 216 presenças, 109 faltas 33,3% Respostas resolvidas pela IA (3 recebidas) 1 Tarefas ab
@@ -50,18 +51,6 @@ Banco sintético separado; servidor em loopback.
 [OK ] link | confirmar |
 [OK ] link | cancelar |
 [OK ] link | link inválido tratado |
-.\.venv\Scripts\python.exe :
-C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\docs\fase-04\evidencias\scripts\ui.py:57: DeprecationWarning:
-connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket =
-connect(..., legacy=True) to connect directly
-No linha:2 caractere:1
-+ .\.venv\Scripts\python.exe -X utf8 docs/fase-04/evidencias/scripts/ex ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (C:\Users\Usuari...onnect directly:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
-
-  ws.send(json.dumps({"id": meu, "method": metodo, "params": params}))
-
 [OK ] link | sem conexão não é tratado como link inválido |
 [OK ] link | sem conexão ao responder avisa que nada foi confirmado | Não foi possível falar com o servidor. Sua resposta não foi confirmada.
 [OK ] paciente | redireciona ao portal |
@@ -106,8 +95,20 @@ No linha:2 caractere:1
 [OK ] responsivo | cartões do assistente em 375px |
 [OK ] responsivo | paciente/portal sem rolagem horizontal da página (375px) | excesso=0px
 
-TOTAL=88 OK=88 FALHA=0
+TOTAL=89 OK=89 FALHA=0
 --- erros de console / HTTP >= 400 observados:
    ('login', 'http-401', '/api/v1/auth/login')
    ('recepcao', 'http-409', '/api/v1/pacientes')
    ('link-publico', 'http-404', '/api/v1/confirmacoes/inexistente')
+
+.\.venv\Scripts\python.exe :
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\docs\fase-04\evidencias\scripts\ui.py:57: DeprecationWarning:
+connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket =
+connect(..., legacy=True) to connect directly
+No linha:2 caractere:271
++ ... ado-88.txt; .\.venv\Scripts\python.exe -X utf8 docs/fase-04/evidencia ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Usuari...onnect directly:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  ws.send(json.dumps({"id": meu, "method": metodo, "params": params}))

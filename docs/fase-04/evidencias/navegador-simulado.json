@@ -1,6 +1,6 @@
 {
-  "verificacoes": 88,
-  "aprovadas": 88,
+  "verificacoes": 89,
+  "aprovadas": 89,
   "falhas": [],
   "resultados": [
     [
@@ -151,6 +151,11 @@
     [
       "ferramentas",
       "gates pendentes e sem escrita",
+      true
+    ],
+    [
+      "ferramentas",
+      "avaliação separada dos contadores e da liberação",
       true
     ],
     [

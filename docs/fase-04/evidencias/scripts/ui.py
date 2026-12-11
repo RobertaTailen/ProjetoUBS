@@ -214,6 +214,7 @@ try:
     ok("ia-core", "metricas delimitadas ao processo", "somente deste processo" in texto("iaEscopo"))
     ok("ferramentas", "registro de sete leituras", espera("document.querySelectorAll('#toolsRegistro tr').length===8"))
     ok("ferramentas", "gates pendentes e sem escrita", "pendente" in texto("toolsGates") and "Escritas bloqueadas: 7" in texto("toolsMais"))
+    ok("ferramentas", "avaliação separada dos contadores e da liberação", "Modelo avaliado:" in texto("toolsAvaliacao") and "incluindo bloqueios sem geração" in texto("toolsAvaliacao") and "não liberam ferramentas" in texto("toolsAvaliacao"))
     ok("ferramentas", "modo de execução verdadeiro", ("SIMULADA" if SIMULADO else "restritas") in texto("toolsEstado"))
     if SIMULADO:
         valor("toolsPergunta", "Qual a taxa de faltas neste mês?")

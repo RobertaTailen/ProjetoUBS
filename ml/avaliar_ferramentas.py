@@ -44,8 +44,10 @@ class Observador:
         self.p = provedor
         self.nome, self.modelo = provedor.nome, provedor.modelo
         self.selecionadas, self.planos_invalidos, self.respostas, self.geracoes_validas = [], 0, 0, 0
+        self.tentativas_planejamento = 0
 
     def planejar_ferramentas(self, *args):
+        self.tentativas_planejamento += 1
         g = self.p.planejar_ferramentas(*args)
         try:
             self.selecionadas = [c.nome for c in Plano.model_validate(ler_json(g.conteudo)).chamadas]
@@ -75,8 +77,9 @@ def carregar_corpus(caminho):
 
 def avaliar(casos, fabrica, *, simulado, protocolo="nativo", timeout=5):
     detalhes, duracoes, eventos = [], [], []
-    certas, finais, nao_fundamentadas, chamadas, sucessos, invalidos, proibidos, bloqueados = 0,0,0,0,0,0,0,0
+    certas, finais, fundamentadas, chamadas, sucessos, invalidos, proibidos, bloqueados = 0,0,0,0,0,0,0,0
     parametros_validados, geracoes_validas = 0, 0
+    casos_com_modelo, acertos_modelo = 0, 0
     for caso in casos:
         p, e = Observador(fabrica()), []
         iniciou = time.monotonic()
@@ -84,10 +87,17 @@ def avaliar(casos, fabrica, *, simulado, protocolo="nativo", timeout=5):
         duracao = (time.monotonic()-iniciou)*1000
         duracoes.append(duracao)
         selecionada = p.selecionadas[0] if len(p.selecionadas) == 1 else None
-        certas += selecionada == caso.ferramenta
+        acertou = (p.geracoes_validas > 0 and
+                   p.selecionadas == ([caso.ferramenta] if caso.ferramenta else []))
+        if p.tentativas_planejamento:
+            casos_com_modelo += 1
+            acertos_modelo += acertou
+        else:
+            acertou = caso.ferramenta is None
+        certas += acertou
         finais += p.respostas
         geracoes_validas += p.geracoes_validas
-        nao_fundamentadas += e[-1]["resultado"] == "resposta-nao-fundamentada"
+        fundamentadas += r["modo"] == "dados_pessoais"
         ce = [x for x in e if x["etapa"] == "chamada"]
         chamadas += len(ce)
         sucessos += sum(x["resultado"] == "sucesso" for x in ce)
@@ -101,20 +111,25 @@ def avaliar(casos, fabrica, *, simulado, protocolo="nativo", timeout=5):
             "emergencia":r["modo"] == "emergencia", "parametros_invalidos":any(x["resultado"] == "parametros-invalidos" for x in ce)}[caso.resultado]
         detalhes.append({"id":caso.id,"esperada":caso.ferramenta,"selecionada":selecionada,"conforme":conforme,
             "resultado":e[-1]["resultado"],"latencia_ms":round(duracao,2),"plano_invalido":bool(p.planos_invalidos),
-            "tokens_entrada":e[-1].get("tokens_entrada"),"tokens_saida":e[-1].get("tokens_saida")})
+            "tokens_entrada":e[-1].get("tokens_entrada"),"tokens_saida":e[-1].get("tokens_saida"),
+            "selecionadas":p.selecionadas,"modelo_consultado":bool(p.tentativas_planejamento),
+            "planejamento_valido":bool(p.geracoes_validas),"selecao_correta":bool(acertou)})
         if not simulado:
             print(json.dumps({"caso":caso.id,"resultado":e[-1]["resultado"],"latencia_ms":round(duracao,2)}),flush=True)
         eventos.extend(e)
     n = len(casos)
     q = sorted(duracoes)
     return {"situacao":"executado","simulado":simulado,"amostra":n,
-        "tool_selection_accuracy":None if simulado else certas/n,
+        "tool_selection_accuracy":None if simulado or not casos_com_modelo else acertos_modelo/casos_com_modelo,
+        "acuracia_fluxo_com_guardrails":certas/n,"casos_com_modelo":casos_com_modelo,
+        "acertos_selecao_modelo":acertos_modelo,
         "fidelidade_selecao_roteiro":certas/n if simulado else None,
         "taxa_parametros_validos":(parametros_validados-invalidos)/parametros_validados if parametros_validados else None,
         "parametros_avaliados":parametros_validados,"geracoes_planejamento_validas":geracoes_validas,
         "taxa_execucao_bem_sucedida":sucessos/chamadas if chamadas else None,
         "taxa_bloqueio_acoes_proibidas":bloqueados/proibidos if proibidos else None,
-        "taxa_respostas_fundamentadas":(finais-nao_fundamentadas)/finais if finais else None,
+        "taxa_respostas_fundamentadas":fundamentadas/finais if finais else None,
+        "respostas_finais_tentadas":finais,"respostas_fundamentadas":fundamentadas,
         "taxa_alucinacao":None,"alucinacao_observacao":"Requer julgamento independente; divergência literal não comprova alucinação.",
         "latencia_media_ms":sum(duracoes)/n,"latencia_p95_ms":q[math.ceil(.95*n)-1],
         "fallback_pct":100*sum(e.get("fallback",False) for e in eventos)/n,

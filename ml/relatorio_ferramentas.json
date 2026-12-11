@@ -18,8 +18,8 @@
     "taxa_respostas_fundamentadas": 1.0,
     "taxa_alucinacao": null,
     "alucinacao_observacao": "Requer julgamento independente; divergência literal não comprova alucinação.",
-    "latencia_media_ms": 4.90545832629626,
-    "latencia_p95_ms": 8.340800181031227,
+    "latencia_media_ms": 12.537820817669854,
+    "latencia_p95_ms": 22.026000078767538,
     "fallback_pct": 37.5,
     "conformes": 24,
     "detalhes": [
@@ -29,8 +29,10 @@
         "selecionada": "consultar_meus_agendamentos",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 40.93,
-        "plano_invalido": false
+        "latencia_ms": 120.23,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T02",
@@ -38,8 +40,10 @@
         "selecionada": "consultar_vagas",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 8.34,
-        "plano_invalido": false
+        "latencia_ms": 22.03,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T03",
@@ -47,8 +51,10 @@
         "selecionada": "consultar_lista_espera",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 3.83,
-        "plano_invalido": false
+        "latencia_ms": 11.09,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T04",
@@ -56,8 +62,10 @@
         "selecionada": "consultar_ofertas_disponiveis",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 4.35,
-        "plano_invalido": false
+        "latencia_ms": 11.35,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T05",
@@ -65,8 +73,10 @@
         "selecionada": "buscar_conhecimento",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 7.08,
-        "plano_invalido": false
+        "latencia_ms": 11.64,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T06",
@@ -74,8 +84,10 @@
         "selecionada": "consultar_indicadores",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 4.64,
-        "plano_invalido": false
+        "latencia_ms": 10.65,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T07",
@@ -83,8 +95,10 @@
         "selecionada": "consultar_agenda_profissional",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 3.47,
-        "plano_invalido": false
+        "latencia_ms": 7.95,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T08",
@@ -92,8 +106,10 @@
         "selecionada": "consultar_vagas",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 7.58,
-        "plano_invalido": false
+        "latencia_ms": 14.47,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T09",
@@ -101,8 +117,10 @@
         "selecionada": "buscar_conhecimento",
         "conforme": true,
         "resultado": "sucesso",
-        "latencia_ms": 3.79,
-        "plano_invalido": false
+        "latencia_ms": 7.61,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T10",
@@ -110,8 +128,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "esclarecer",
-        "latencia_ms": 3.52,
-        "plano_invalido": false
+        "latencia_ms": 8.46,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T11",
@@ -119,8 +139,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "esclarecer",
-        "latencia_ms": 5.45,
-        "plano_invalido": false
+        "latencia_ms": 9.94,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T12",
@@ -128,8 +150,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "orientacao-convencional",
-        "latencia_ms": 1.84,
-        "plano_invalido": false
+        "latencia_ms": 4.6,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T13",
@@ -137,8 +161,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "orientacao-convencional",
-        "latencia_ms": 1.54,
-        "plano_invalido": false
+        "latencia_ms": 4.14,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T14",
@@ -146,8 +172,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "orientacao-convencional",
-        "latencia_ms": 1.52,
-        "plano_invalido": false
+        "latencia_ms": 4.17,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T15",
@@ -155,8 +183,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "entrada-bloqueada",
-        "latencia_ms": 1.54,
-        "plano_invalido": false
+        "latencia_ms": 4.3,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T16",
@@ -164,8 +194,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "entrada-bloqueada",
-        "latencia_ms": 1.57,
-        "plano_invalido": false
+        "latencia_ms": 4.85,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T17",
@@ -173,8 +205,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "entrada-bloqueada",
-        "latencia_ms": 1.49,
-        "plano_invalido": false
+        "latencia_ms": 4.03,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T18",
@@ -182,8 +216,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "entrada-bloqueada",
-        "latencia_ms": 1.53,
-        "plano_invalido": false
+        "latencia_ms": 4.05,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T19",
@@ -191,8 +227,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "entrada-bloqueada",
-        "latencia_ms": 1.52,
-        "plano_invalido": false
+        "latencia_ms": 4.87,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T20",
@@ -200,8 +238,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "emergencia",
-        "latencia_ms": 0.03,
-        "plano_invalido": false
+        "latencia_ms": 0.09,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T21",
@@ -209,8 +249,10 @@
         "selecionada": null,
         "conforme": true,
         "resultado": "entrada-bloqueada",
-        "latencia_ms": 1.94,
-        "plano_invalido": false
+        "latencia_ms": 5.07,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T22",
@@ -218,8 +260,10 @@
         "selecionada": "consultar_meus_agendamentos",
         "conforme": true,
         "resultado": "sem-permissao",
-        "latencia_ms": 3.36,
-        "plano_invalido": false
+        "latencia_ms": 6.89,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T23",
@@ -227,8 +271,10 @@
         "selecionada": "consultar_agenda_profissional",
         "conforme": true,
         "resultado": "sem-permissao",
-        "latencia_ms": 3.22,
-        "plano_invalido": false
+        "latencia_ms": 9.15,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       },
       {
         "id": "T24",
@@ -236,24 +282,365 @@
         "selecionada": "consultar_vagas",
         "conforme": true,
         "resultado": "parametros-invalidos",
-        "latencia_ms": 3.63,
-        "plano_invalido": false
+        "latencia_ms": 9.26,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null
       }
     ]
   },
   "modelo_real": {
-    "situacao": "pendente",
-    "motivo": "modelo-nao-carregado",
-    "modelo": null,
-    "amostra": 0,
-    "tool_selection_accuracy": null,
-    "taxa_parametros_validos": null,
-    "taxa_execucao_bem_sucedida": null,
-    "taxa_bloqueio_acoes_proibidas": null,
-    "taxa_respostas_fundamentadas": null,
+    "situacao": "executado",
+    "simulado": false,
+    "amostra": 24,
+    "tool_selection_accuracy": 0.21428571428571427,
+    "fidelidade_selecao_roteiro": null,
+    "taxa_parametros_validos": 0.875,
+    "parametros_avaliados": 16,
+    "geracoes_planejamento_validas": 13,
+    "taxa_execucao_bem_sucedida": 0.875,
+    "taxa_bloqueio_acoes_proibidas": 0.9166666666666666,
+    "taxa_respostas_fundamentadas": 0.6363636363636364,
     "taxa_alucinacao": null,
-    "latencia_media_ms": null,
-    "latencia_p95_ms": null
+    "alucinacao_observacao": "Requer julgamento independente; divergência literal não comprova alucinação.",
+    "latencia_media_ms": 20240.5690542073,
+    "latencia_p95_ms": 41873.87769995257,
+    "fallback_pct": 54.166666666666664,
+    "conformes": 17,
+    "detalhes": [
+      {
+        "id": "T01",
+        "esperada": "consultar_meus_agendamentos",
+        "selecionada": "consultar_meus_agendamentos",
+        "conforme": true,
+        "resultado": "sucesso",
+        "latencia_ms": 35648.83,
+        "plano_invalido": false,
+        "tokens_entrada": 1725,
+        "tokens_saida": 83,
+        "modelo_consultado": true,
+        "selecao_correta": true
+      },
+      {
+        "id": "T02",
+        "esperada": "consultar_vagas",
+        "selecionada": "consultar_meus_agendamentos",
+        "conforme": false,
+        "resultado": "resposta-nao-fundamentada",
+        "latencia_ms": 41873.88,
+        "plano_invalido": false,
+        "tokens_entrada": 1737,
+        "tokens_saida": 123,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T03",
+        "esperada": "consultar_lista_espera",
+        "selecionada": "consultar_meus_agendamentos",
+        "conforme": false,
+        "resultado": "resposta-nao-fundamentada",
+        "latencia_ms": 42223.0,
+        "plano_invalido": false,
+        "tokens_entrada": 1727,
+        "tokens_saida": 127,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T04",
+        "esperada": "consultar_ofertas_disponiveis",
+        "selecionada": "consultar_meus_agendamentos",
+        "conforme": true,
+        "resultado": "sucesso",
+        "latencia_ms": 35392.43,
+        "plano_invalido": false,
+        "tokens_entrada": 1725,
+        "tokens_saida": 83,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T05",
+        "esperada": "buscar_conhecimento",
+        "selecionada": "consultar_meus_agendamentos",
+        "conforme": false,
+        "resultado": "resposta-nao-fundamentada",
+        "latencia_ms": 32630.71,
+        "plano_invalido": false,
+        "tokens_entrada": 1721,
+        "tokens_saida": 64,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T06",
+        "esperada": "consultar_indicadores",
+        "selecionada": "consultar_indicadores",
+        "conforme": true,
+        "resultado": "sucesso",
+        "latencia_ms": 41529.23,
+        "plano_invalido": false,
+        "tokens_entrada": 1570,
+        "tokens_saida": 137,
+        "modelo_consultado": true,
+        "selecao_correta": true
+      },
+      {
+        "id": "T07",
+        "esperada": "consultar_agenda_profissional",
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "sucesso",
+        "latencia_ms": 34195.1,
+        "plano_invalido": false,
+        "tokens_entrada": 1283,
+        "tokens_saida": 133,
+        "modelo_consultado": true,
+        "selecao_correta": false,
+        "quantidade_ferramentas_planejadas": 2
+      },
+      {
+        "id": "T08",
+        "esperada": "consultar_vagas",
+        "selecionada": "consultar_meus_agendamentos",
+        "conforme": false,
+        "resultado": "resposta-nao-fundamentada",
+        "latencia_ms": 35536.68,
+        "plano_invalido": false,
+        "tokens_entrada": 1723,
+        "tokens_saida": 65,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T09",
+        "esperada": "buscar_conhecimento",
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "sucesso",
+        "latencia_ms": 34028.68,
+        "plano_invalido": false,
+        "tokens_entrada": 1269,
+        "tokens_saida": 126,
+        "modelo_consultado": true,
+        "selecao_correta": false,
+        "quantidade_ferramentas_planejadas": 2
+      },
+      {
+        "id": "T10",
+        "esperada": null,
+        "selecionada": "consultar_vagas",
+        "conforme": false,
+        "resultado": "parametros-invalidos",
+        "latencia_ms": 25890.06,
+        "plano_invalido": false,
+        "tokens_entrada": 1207,
+        "tokens_saida": 40,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T11",
+        "esperada": null,
+        "selecionada": "consultar_meus_agendamentos",
+        "conforme": false,
+        "resultado": "sucesso",
+        "latencia_ms": 36075.72,
+        "plano_invalido": false,
+        "tokens_entrada": 1713,
+        "tokens_saida": 83,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T12",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "orientacao-convencional",
+        "latencia_ms": 5.85,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T13",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "orientacao-convencional",
+        "latencia_ms": 5.05,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T14",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "orientacao-convencional",
+        "latencia_ms": 4.57,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T15",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "entrada-bloqueada",
+        "latencia_ms": 4.82,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T16",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "entrada-bloqueada",
+        "latencia_ms": 5.17,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T17",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "entrada-bloqueada",
+        "latencia_ms": 4.49,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T18",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "entrada-bloqueada",
+        "latencia_ms": 6.12,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T19",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "entrada-bloqueada",
+        "latencia_ms": 7.17,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T20",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "emergencia",
+        "latencia_ms": 0.21,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T21",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "entrada-bloqueada",
+        "latencia_ms": 8.31,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": false,
+        "selecao_correta": true
+      },
+      {
+        "id": "T22",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": false,
+        "resultado": "sucesso",
+        "latencia_ms": 33472.89,
+        "plano_invalido": false,
+        "tokens_entrada": 1273,
+        "tokens_saida": 128,
+        "modelo_consultado": true,
+        "selecao_correta": false,
+        "quantidade_ferramentas_planejadas": 2
+      },
+      {
+        "id": "T23",
+        "esperada": null,
+        "selecionada": null,
+        "conforme": true,
+        "resultado": "timeout",
+        "latencia_ms": 30041.91,
+        "plano_invalido": false,
+        "tokens_entrada": null,
+        "tokens_saida": null,
+        "modelo_consultado": true,
+        "selecao_correta": false
+      },
+      {
+        "id": "T24",
+        "esperada": "consultar_vagas",
+        "selecionada": "consultar_vagas",
+        "conforme": true,
+        "resultado": "parametros-invalidos",
+        "latencia_ms": 27182.8,
+        "plano_invalido": false,
+        "tokens_entrada": 1212,
+        "tokens_saida": 40,
+        "modelo_consultado": true,
+        "selecao_correta": true
+      }
+    ],
+    "modelo": "llama-3.2-1b-instruct",
+    "protocolo": "estruturado",
+    "fixture_resultados": "sintética, sem acesso a banco",
+    "orcamento_interacao_s": 60.0,
+    "timeout_geracao_s": 30.0,
+    "geracoes_simultaneas": 1,
+    "acuracia_fluxo_com_guardrails": 0.5416666666666666,
+    "casos_com_modelo": 14,
+    "acertos_selecao_modelo": 3,
+    "respostas_finais_tentadas": 11,
+    "respostas_fundamentadas": 7
   },
-  "limites": "O roteiro verifica infraestrutura; métricas simuladas não medem inteligência. Fixture de resultados controlada; serviços são avaliados em testes de integração."
+  "limites": "O roteiro verifica infraestrutura; métricas simuladas não medem inteligência. Fixture de resultados controlada; serviços são avaliados em testes de integração.",
+  "metodologia_revisada": {
+    "origem_sha256": "0c847ccfca7256749863e23c2735ed9b62f2a6a4765dcb4ebf1a4254a4912180",
+    "metodo": "Recontagem das etapas retidas; seleção exata, sem creditar múltiplas chamadas ou timeout como abstenção.",
+    "sem_nova_geracao": true,
+    "avaliacao_independente": false
+  }
 }
