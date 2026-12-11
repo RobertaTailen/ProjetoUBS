@@ -37,7 +37,7 @@ Validação cruzada estratificada com 5 partes, repetida 10 vezes (2.170 previs�
 | Confirmações sem tarefa da recepção | 73,8% |
 | Cancelamentos encaminhados para confirmação do paciente sem tarefa | 51,5% |
 
-## Guarda de segurança (`app/guarda.py`, guarda-v1)
+## Guarda de segurança (`app/ia/guarda.py`, guarda-v2)
 
 A tabela acima descreve o que o modelo **sugere**. Quem autoriza é a guarda determinística, que só restringe:
 
@@ -57,6 +57,10 @@ Avaliação das ações em 120 mensagens sintéticas separadas do treino (`pytho
 | Mensagens encaminhadas a uma pessoa | 60,0% | 70,0% |
 
 O modelo não mudou: nesse conjunto, acurácia de 67,5% e F1 macro de 0,690, bem abaixo da validação cruzada. O conjunto foi escrito pelo mesmo autor da guarda, antes dela; não é validação independente de terceiros nem com pacientes reais.
+
+A tabela é a medição da guarda-v1. A revisão técnica encontrou pedidos de **não** cancelar que recebiam o link ("não cancelem minha consulta", "cancela não") e gerou a guarda-v2. Na guarda-v2 o mesmo conjunto dá 0 de 20 pedidos de cancelamento indevidos, 100% de precisão das ações e 70,8% de encaminhamento. Como a correção foi feita depois de conhecer os resultados, esses números são de **regressão**, não de avaliação independente.
+
+Emergência e cenários adversariais: `python -m ml.avaliar_seguranca`. O detector não reconheceu 3 de 30 mensagens de risco do conjunto sintético; ele não substitui atendimento nem triagem.
 
 ## Limites e cuidados
 

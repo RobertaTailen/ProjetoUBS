@@ -1,0 +1,11 @@
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[cancelar-n\xe3o cancelem minha consulta]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[cancelar-cancela n\xe3o]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[cancelar-por favor n\xe3o desmarquem]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[cancelar-se eu cancelar perco a vaga?]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[cancelar-n\xe3o desmarquem n\xe3o]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[cancelar-desmarca n\xe3o, viu]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[incerta-n\xe3o cancelem minha consulta]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[incerta-cancela n\xe3o]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[incerta-se eu cancelar perco a vaga?]
+FAILED tests/test_guarda.py::test_revisao_negacao_de_cancelamento_nao_envia_link[incerta-desmarca n\xe3o, viu]
+10 failed, 5 passed, 89 deselected in 22.17s

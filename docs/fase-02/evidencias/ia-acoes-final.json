@@ -70,16 +70,15 @@
   "confirmacoes_indevidas_pct_das_mensagens": 0.0,
   "precisao_confirmacoes_pct": 100.0,
   "cancelamentos_executados": 0,
-  "pedidos_de_cancelamento": 21,
-  "pedidos_de_cancelamento_indevidos": 1,
-  "precisao_acoes_automaticas_pct": 97.2,
+  "pedidos_de_cancelamento": 20,
+  "pedidos_de_cancelamento_indevidos": 0,
+  "precisao_acoes_automaticas_pct": 100.0,
   "confirmar_atendidos_pct": 42.9,
   "cancelar_atendidos_pct": 80.0,
   "remarcar_atendidos_pct": 94.7,
-  "encaminhadas_a_pessoa_pct": 70.0
+  "encaminhadas_a_pessoa_pct": 70.8
  },
  "acoes_erradas": [
-  "'vou nesse horário mesmo': esperado confirmar, ação TAREFA_REMARCAR",
-  "'não é pra cancelar não': esperado outro, ação PEDIR_CANCELAMENTO"
+  "'vou nesse horário mesmo': esperado confirmar, ação TAREFA_REMARCAR"
  ]
 }

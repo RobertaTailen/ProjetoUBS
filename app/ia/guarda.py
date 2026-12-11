@@ -13,7 +13,7 @@ from dataclasses import dataclass
 
 from .classificador import normalizar
 
-VERSAO = "guarda-v1"
+VERSAO = "guarda-v2"
 
 CONFIRMAR = "CONFIRMAR"
 PEDIR_CANCELAMENTO = "PEDIR_CANCELAMENTO"   # só envia o link; não cancela
@@ -32,14 +32,19 @@ ABREVIACOES = {"n": "nao", "naum": "nao", "q": "que", "s": "sim", "ss": "sim", "
                "td": "tudo", "pf": "por favor", "pfv": "por favor"}
 
 # "não quero cancelar", "não precisa desmarcar", "não vou faltar": recusam OUTRA ação.
+# Também a negação depois do verbo ("cancela não"), só quando o "não" encerra a frase:
+# em "cancela não vou poder ir" ele pertence ao que vem depois.
+_FIM_DE_FRASE = r"(?=$| \|| viu\b| ta\b)"
 NEGACAO_DE_OUTRA_ACAO = re.compile(
     r"\bnao (?:e (?:pra|para) |(?:quero|preciso|precisa|vou|irei|pretendo|vai) (?:mais )?)?"
-    r"(?:cancelar|cancela|cancele|desmarcar|desmarca|desmarque|remarcar|remarca|reagendar|mudar|trocar|"
-    r"faltar|deixar de ir)\b(?:(?: o| a)? (?:horario|data|dia|consulta|nada)\b)?")
+    r"(?:cancelar|cancela|cancele|cancelem|desmarcar|desmarca|desmarque|desmarquem|remarcar|remarca|reagendar|"
+    r"mudar|trocar|faltar|deixar de ir)\b(?:(?: o| a)?(?: minha| meu)? (?:horario|data|dia|consulta|nada)\b)?"
+    rf"(?: nao{_FIM_DE_FRASE})?|"
+    rf"\b(?:cancela|cancele|cancelem|desmarca|desmarque|desmarquem) nao{_FIM_DE_FRASE}")
 
 DUVIDA = re.compile(
     r"\b(?:talvez|acho|nao sei|sei nao|certeza nao|nao tenho certeza|tent[a-z]+|"
-    r"se (?:eu )?(?:der|conseguir|puder|sair|nao)|vou ver|depois|depende|provavelmente|"
+    r"se (?:eu )?(?:der|conseguir|puder|sair|nao|cancelar|cancelo|desmarcar|desmarco|faltar)|vou ver|depois|depende|provavelmente|"
     r"pode ser que|quem sabe|ainda nao|nao garanto)\b")
 
 REMARCACAO = re.compile(

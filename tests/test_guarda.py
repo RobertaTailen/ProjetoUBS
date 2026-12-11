@@ -196,3 +196,20 @@ def test_au02_simbolo_cordial_nao_atrapalha(cli, consulta, monkeypatch, texto):
 def test_au02_anuncio_de_cancelamento_pede_confirmacao(cli, consulta, texto):
     assert responder(cli, texto)["acao"] == "PEDIR_CANCELAMENTO"
     assert status(cli, consulta) == "AGENDADA"
+
+
+# Revisão técnica (02.6): pedidos de NÃO cancelar e perguntas hipotéticas não podem receber o link.
+@pytest.mark.parametrize("texto", ["não cancelem minha consulta", "cancela não", "por favor não desmarquem",
+                                   "se eu cancelar perco a vaga?", "não desmarquem não", "desmarca não, viu"])
+@pytest.mark.parametrize("modelo_diz", ["cancelar", "incerta"])
+def test_revisao_negacao_de_cancelamento_nao_envia_link(cli, consulta, monkeypatch, texto, modelo_diz):
+    forcar(monkeypatch, modelo_diz)
+    r = responder(cli, texto)
+    assert r["acao"] == "TAREFA_RESPONDER", r
+    assert "#confirmar/" not in r["resposta_automatica"]
+
+
+@pytest.mark.parametrize("texto", ["cancela, não vou poder ir", "cancela não vou poder ir", "pode cancelar?"])
+def test_revisao_pedido_real_de_cancelamento_continua_valendo(cli, consulta, monkeypatch, texto):
+    forcar(monkeypatch, "cancelar")
+    assert responder(cli, texto)["acao"] == "PEDIR_CANCELAMENTO"
