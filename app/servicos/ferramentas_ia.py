@@ -1,0 +1,148 @@
+"""Ponte de autorização/persistência. O modelo só vê contratos e resultados mínimos sintéticos."""
+import json
+import sqlite3
+import threading
+import time
+from datetime import date, timedelta
+from pathlib import Path
+
+from .. import db
+from ..auth import modo_demo
+from ..comum import auditar
+from ..ia import assistente
+from ..ia.config import carregar_config
+from ..ia.providers.ferramentas import SimuladoFerramentas
+from ..ia.tools import config, flow, telemetry
+from ..ia.tools.permissions import Contexto, FalhaFerramenta, autorizar
+from ..ia.tools.registry import ESCRITAS_BLOQUEADAS, REGISTRO
+from . import acesso, agendamento, gestao, lista_espera
+
+_VAGAS = threading.BoundedSemaphore(2)
+RELATORIO = Path(__file__).resolve().parents[2]/"ml"/"relatorio_ferramentas.json"
+
+
+class LeiturasControladas:
+    def __init__(self, usuario, agora):
+        self.usuario, self.agora = usuario, agora
+
+    def ler(self, nome, entrada, prazo):
+        autorizar(nome, self.usuario.perfil)  # repetir mesmo que o executor tenha autorizado
+        restante = prazo-time.monotonic()
+        if restante <= 0:
+            raise FalhaFerramenta("timeout")
+        uri = Path(db.caminho_banco()).resolve().as_uri()+"?mode=ro"
+        con = sqlite3.connect(uri, uri=True, timeout=min(restante, 1))
+        con.row_factory = sqlite3.Row
+        try:
+            con.execute("PRAGMA query_only=ON")
+            con.set_progress_handler(lambda: int(time.monotonic() >= prazo), 100)
+            return self._consultar(con, nome, entrada)
+        except sqlite3.Error as exc:
+            raise FalhaFerramenta("timeout" if time.monotonic() >= prazo else "backend-indisponivel") from exc
+        finally:
+            con.close()
+
+    def _consultar(self, con, nome, p):
+        if nome == "consultar_vagas":
+            itens, dia = [], date.fromisoformat(p.inicio)
+            while dia <= date.fromisoformat(p.fim) and len(itens) <= p.limite:
+                itens += agendamento.listar_vagas(con, dia.isoformat(), p.tipo_profissional, True, self.agora,
+                    expirar=False, limite=p.limite+1-len(itens), turno=p.turno)
+                dia += timedelta(days=1)
+            itens = [{"inicio": i["inicio"], "fim": i["fim"], "tipo_profissional": i["tipo"]} for i in itens]
+        elif nome == "consultar_indicadores":
+            d = gestao.indicadores(con, p.inicio, p.fim)
+            return {"inicio": p.inicio, "fim": p.fim, **{k: d[k] for k in ("consultas", "presencas", "faltas", "absenteismo_pct")}}
+        elif nome == "buscar_conhecimento":
+            r = assistente.orientar(p.pergunta)
+            trechos = [{"id": f"faq-{i+1}", "texto": d["resposta"], "fonte": d["fonte"]}
+                       for i, d in enumerate(assistente.base()[0])
+                       if r["modo"] == "recuperacao" and r["resposta"] == d["resposta"]][:1]
+            return {"trechos": trechos}
+        elif nome == "consultar_agenda_profissional":
+            ident = acesso.vinculo(con, self.usuario.login, "profissional_id")
+            itens = agendamento.agenda_do_profissional(con, ident, p.dia, self.agora, limite=p.limite+1)
+            itens = [{k: i[k] for k in ("inicio", "tipo_profissional", "status")} for i in itens]
+        else:
+            pid = acesso.vinculo(con, self.usuario.login, "paciente_id")
+            if nome == "consultar_meus_agendamentos":
+                itens = agendamento.consultas_do_paciente(con, pid, self.agora, limite=p.limite+1,
+                                                         somente_futuras=p.situacao == "futuras")
+                itens = [{k: i[k] for k in ("inicio", "tipo_profissional", "status")} for i in itens]
+            elif nome == "consultar_lista_espera":
+                itens = lista_espera.lista_do_paciente(con, pid, self.agora, limite=p.limite+1)
+                itens = [{"tipo_profissional": i["tipo_profissional"], "status": "OFERTADO" if i["oferta_id"]
+                          else "AGUARDANDO"} for i in itens]
+            else:  # único outro nome autorizado no registro para paciente
+                itens = lista_espera.ofertas_disponiveis_do_paciente(con, pid, self.agora, p.limite+1)
+        return {"itens": itens[:p.limite], "mais_resultados": len(itens) > p.limite}
+
+
+def criar_provedor():
+    # Gate B/C pendentes: não há fábrica que ative LM Studio para ferramentas nesta entrega.
+    return SimuladoFerramentas()
+
+
+def tentar(con, texto, usuario, agora):
+    iniciou = time.monotonic()
+    try:
+        c, ia = config.carregar(), carregar_config()
+        motivo = config.motivo_bloqueio(c, ia, modo_demo())
+    except ValueError:
+        return None
+    if motivo:
+        return None
+    eventos = []
+    def registrar(e):
+        metadados = {**e, "simulado": True, "provedor": "simulado", "modelo": "roteiro-ferramentas-v1",
+                     "modo": "avaliacao-simulada", "prompt": flow.VERSAO, "protocolo": "roteiro-simulado"}
+        telemetry.metricas.registrar(metadados)
+        eventos.append(metadados)
+    if not _VAGAS.acquire(blocking=False):
+        registrar({"etapa": "fluxo", "nome": "fluxo", "resultado": "limite-concorrencia", "fallback": True,
+                   "duracao_ms": (time.monotonic()-iniciou)*1000})
+        _auditar(con, agora, usuario.ator, eventos)
+        return dict(flow.FALLBACK)
+    try:
+        try:
+            provedor = criar_provedor()
+        except Exception:
+            registrar({"etapa": "fluxo", "nome": "fluxo", "resultado": "falha-provedor", "fallback": True,
+                       "duracao_ms": (time.monotonic()-iniciou)*1000})
+            _auditar(con, agora, usuario.ator, eventos)
+            return dict(flow.FALLBACK)
+        r = flow.executar_fluxo(texto, Contexto(usuario.perfil, agora), LeiturasControladas(usuario, agora),
+            provedor, registrar, iniciou+c.timeout_s, c.protocolo)
+        # Nenhuma transação de escrita é mantida durante as chamadas ao provedor.
+        _auditar(con, agora, usuario.ator, eventos)
+        return r
+    finally:
+        _VAGAS.release()
+
+
+def _auditar(con, agora, ator, eventos):
+    for e in eventos:
+        auditar(con, agora, ator, "AI_FERRAMENTA", "ia", None, json.dumps(e, ensure_ascii=False))
+
+
+def painel():
+    try:
+        c, ia = config.carregar(), carregar_config()
+        motivo = config.motivo_bloqueio(c, ia, modo_demo())
+        modelo = "roteiro-ferramentas-v1" if ia.provedor == "simulado" else ia.modelo
+        protocolo = c.protocolo
+    except ValueError:
+        motivo, modelo, protocolo = "configuracao-invalida", "", "nao-configurado"
+    try:
+        avaliacao = json.loads(RELATORIO.read_text(encoding="utf-8"))
+        if not isinstance(avaliacao, dict):
+            raise ValueError("Relatório inválido")
+    except (OSError, ValueError):
+        avaliacao = None
+    return {"habilitadas": motivo is None, "motivo": motivo or "avaliacao-simulada",
+            "modo": "avaliacao-simulada" if motivo is None else "restrito", "modelo": modelo,
+            "protocolo": protocolo, "gate_b": "pendente", "gate_c": "pendente", "prompt": flow.VERSAO,
+            "mecanismo": "roteiro-simulado" if motivo is None else "nenhum",
+            "registro": [f.contrato() for f in REGISTRO.values()],
+            "escritas_bloqueadas": sorted(ESCRITAS_BLOQUEADAS), "metricas": telemetry.metricas.resumo(),
+            "avaliacao": avaliacao}

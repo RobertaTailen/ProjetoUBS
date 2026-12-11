@@ -17,6 +17,7 @@ from .agendamento import (cancelar_consulta, confirmar_consulta, contar_no_histo
                           proxima_consulta, remarcar_consulta)
 from .ofertas import expirar_ofertas, oferta_json
 from .tarefas import aguardando_resposta, criar_tarefa, fechar_tarefas_da_consulta
+from . import acesso, ferramentas_ia
 
 
 def processar_lembretes(con, agora, ator) -> dict:
@@ -219,7 +220,7 @@ def orientar_urgencia(con, paciente_do_login, ator, agora, risco) -> dict:
             "fontes": ["SAMU 192", "CVV 188"], "modo": "emergencia"}
 
 
-def perguntar_ao_assistente(con, texto: str, paciente_do_login, ator, agora) -> dict:
+def perguntar_ao_assistente(con, texto: str, paciente_do_login, ator, agora, *, usuario=None) -> dict:
     """Ordem fixa: risco à vida, depois recusa clínica, depois dados do próprio paciente, depois FAQ."""
     risco = emergencia.detectar(texto)
     if risco:
@@ -241,11 +242,33 @@ def perguntar_ao_assistente(con, texto: str, paciente_do_login, ator, agora) -> 
         texto, lambda: proxima_consulta(con, pid, agora), lambda status: contar_no_historico(con, pid, status, agora))
     if resposta is not None:
         return resposta
+    if usuario is not None:
+        resultado_ferramentas = ferramentas_ia.tentar(con, texto, usuario, agora)
+        if resultado_ferramentas is not None:
+            return resultado_ferramentas
     leitura = ia.interpretar(texto)
     resultado = ai_core.interpretar(texto, orientacao, leitura)
     if resultado.evento:
         _auditar_ai(con, agora, ator, resultado.evento)
     return resultado.resposta
+
+
+def perguntar_por_perfil(con, texto, usuario, agora):
+    """Mesmo assistente, com capacidades limitadas ao perfil autenticado."""
+    if usuario.perfil == "paciente":
+        return perguntar_ao_assistente(con, texto, lambda: acesso.vinculo(con, usuario.login, "paciente_id"),
+                                      usuario.ator, agora, usuario=usuario)
+    risco = emergencia.detectar(texto)
+    if risco:
+        return orientar_urgencia(con, lambda: None, usuario.ator, agora, risco)
+    if guardrails.verificar_entrada(texto):
+        return {"resposta": "Posso ajudar somente com consultas administrativas autorizadas. "
+                "Para questões clínicas, procure um profissional de saúde. Em emergência, ligue 192.",
+                "acao": None, "fontes": [], "modo": "seguranca"}
+    resultado = ferramentas_ia.tentar(con, texto, usuario, agora)
+    return resultado if resultado is not None else {
+        "resposta": "Use a agenda ou o painel convencional para consultar os dados. O atendimento por formulários continua disponível.",
+        "acao": None, "fontes": [], "modo": "fallback"}
 
 
 def _auditar_ai(con, agora, ator, evento):

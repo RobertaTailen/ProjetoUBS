@@ -98,12 +98,25 @@ def recusar_oferta(con, oferta_id, agora, ator):
     return {"recusada": oferta_id, "proxima_oferta": oferta_json(con, proxima) if proxima else None}
 
 
-def lista_do_paciente(con, paciente_id: int, agora) -> list[dict]:
+def lista_do_paciente(con, paciente_id: int, agora, *, limite=None) -> list[dict]:
     return [dict(r) for r in con.execute(
         '''SELECT le.id,le.tipo_profissional,le.status,o.id AS oferta_id,o.expira_em,v.inicio
              FROM lista_espera le LEFT JOIN ofertas o ON o.lista_espera_id=le.id AND o.status='PENDENTE' AND o.expira_em>?
-             LEFT JOIN vagas v ON v.id=o.vaga_id WHERE le.paciente_id=? AND le.status IN ('AGUARDANDO','OFERTADO')''',
-        (agora.isoformat(), paciente_id))]
+             LEFT JOIN vagas v ON v.id=o.vaga_id WHERE le.paciente_id=? AND le.status IN ('AGUARDANDO','OFERTADO')
+             ORDER BY le.id LIMIT ?''',
+        (agora.isoformat(), paciente_id, limite if limite is not None else -1))]
+
+
+def ofertas_disponiveis_do_paciente(con, paciente_id, agora, limite):
+    """Snapshot sem expirar ou reservar: só ofertas próprias, válidas e sem consulta ocupando a vaga."""
+    return [dict(r) for r in con.execute(
+        "SELECT v.inicio,o.expira_em,pr.tipo AS tipo_profissional FROM ofertas o "
+        "JOIN lista_espera le ON le.id=o.lista_espera_id JOIN vagas v ON v.id=o.vaga_id "
+        "JOIN profissionais pr ON pr.id=v.profissional_id "
+        "WHERE le.paciente_id=? AND le.status='OFERTADO' AND pr.tipo=le.tipo_profissional "
+        "AND o.status='PENDENTE' AND o.expira_em>? AND v.inicio>? "
+        "AND NOT EXISTS(SELECT 1 FROM consultas c WHERE c.vaga_id=v.id AND c.status IN ('AGENDADA','CONFIRMADA')) "
+        "ORDER BY v.inicio LIMIT ?", (paciente_id, iso(agora), iso(agora), limite))]
 
 
 def responder_oferta_do_paciente(con, paciente_id: int, oferta_id: int, acao: str, agora, ator) -> dict:

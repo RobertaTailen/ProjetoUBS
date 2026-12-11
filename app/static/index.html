@@ -325,6 +325,20 @@
     <div class="kpis" id="iaKpis" aria-live="polite"></div>
     <div class="card ia-detalhes" style="margin-top:16px"><h2>Prompts versionados</h2><div id="iaPrompts"></div></div>
     <div class="card ia-detalhes"><h2>Avaliações</h2><div id="iaAvaliacoes"></div></div>
+    <div class="card ia-detalhes"><h2>Ferramentas de leitura</h2>
+      <p id="toolsEstado" role="status">Aguardando consulta.</p>
+      <p id="toolsGates" class="vazio"></p><div class="kpis" id="toolsKpis"></div>
+      <div id="toolsRegistro"></div><p id="toolsMais" class="vazio"></p>
+      <p id="toolsAvaliacao" class="vazio"></p>
+      <h3>Consulta administrativa</h3>
+      <p class="vazio">Modo restrito de avaliação. O assistente consulta somente os indicadores autorizados e a base institucional. Alterações são feitas pelos formulários convencionais.</p>
+      <form onsubmit="event.preventDefault();consultarAssistenteIA()">
+        <label for="toolsPergunta">Sua pergunta</label>
+        <input id="toolsPergunta" maxlength="500" placeholder="Qual foi a taxa de faltas neste mês?">
+        <button id="toolsEnviar" class="btn" type="submit">Consultar</button>
+      </form>
+      <div id="toolsResposta" role="status" aria-live="polite"></div>
+    </div>
   </section>
 
   <!-- ===== Pacientes (recepção e gerência) ===== -->
@@ -634,7 +648,8 @@ async function carregarPainel() {
 async function carregarIA() {
   $("iaEstado").textContent = "Consultando o AI Core…";
   try {
-    const [s, m, a] = await Promise.all([api("GET", "/ia/status"), api("GET", "/ia/metricas"), api("GET", "/ia/avaliacoes")]);
+    const [s, m, a, f] = await Promise.all([api("GET", "/ia/status"), api("GET", "/ia/metricas"), api("GET", "/ia/avaliacoes"), api("GET", "/ia/ferramentas")]);
+    mostrarFerramentasIA(f);
     const motivos = {desligada:"Geração desligada; atendimento tradicional disponível.", pronto:"Modelo local disponível.",
       "modelo-nao-configurado":"Modelo não configurado.", "modelo-nao-carregado":"Modelo não carregado no LM Studio.",
       "estado-do-modelo-indisponivel":"Não foi possível confirmar a disponibilidade do modelo local.",
@@ -653,6 +668,23 @@ async function carregarIA() {
       `<p class="vazio">${esc(r.limites || "Não substitui avaliação independente.")}</p>` +
       `<table><tr><th scope="col">Mecanismo</th><th scope="col">Situação</th><th scope="col">Acurácia</th><th scope="col">F1 macro</th><th scope="col">P95</th></tr>${Object.entries(r.comparacao || {}).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v.situacao)}</td><td>${esc(v.acuracia ?? "—")}</td><td>${esc(v.f1_macro ?? "—")}</td><td>${esc(v.latencia_p95_ms == null ? "—" : v.latencia_p95_ms + " ms")}</td></tr>`).join("")}</table>`;
   } catch (e) { $("iaEstado").textContent = "Não foi possível consultar agora. Tente novamente."; }
+}
+
+function mostrarFerramentasIA(f) {
+  $("toolsEstado").textContent = f.habilitadas ? "Avaliação SIMULADA habilitada. Seleção por roteiro, sem modelo real." : `Ferramentas restritas: ${f.motivo}. Fluxos convencionais disponíveis.`;
+  $("toolsGates").textContent = `Integração real: ${f.gate_b} · Liberação: ${f.gate_c} · Modo: ${f.modo} · Mecanismo efetivo: ${f.mecanismo} · Modelo: ${f.modelo || "nenhum"} · Prompt: ${f.prompt}`;
+  const m = f.metricas;
+  $("toolsKpis").innerHTML = [[m.chamadas,"Chamadas"],[m.aprovadas,"Execuções aprovadas"],[m.bloqueadas,"Chamadas bloqueadas"],[m.falhas,"Falhas de execução"],[m.erros_parametros,"Erros de parâmetros"],[m.acessos_negados,"Acessos negados"],[m.fallbacks,"Fallbacks"],[m.simuladas,"Chamadas simuladas"],[m.reais,"Chamadas reais"],[m.tempo_medio_ms == null ? "—" : m.tempo_medio_ms+" ms","Tempo médio"],[m.latencia_p95_ms == null ? "—" : m.latencia_p95_ms+" ms","Latência P95"]].map(([v,t])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join("");
+  $("toolsMais").textContent = `Agregados somente deste processo; P95 de ${m.amostra_p95} observações recentes, até 2.048. Mais utilizadas: ${Object.entries(m.mais_utilizadas).map(([n,q])=>n+": "+q).join(", ") || "nenhuma chamada"}. Escritas bloqueadas: ${f.escritas_bloqueadas.length}.`;
+  $("toolsRegistro").innerHTML = `<table><tr><th scope="col">Ferramenta</th><th scope="col">Operação</th><th scope="col">Perfis</th><th scope="col">Limite</th><th scope="col">Versão</th></tr>${f.registro.map(t=>`<tr><td data-label="Ferramenta">${esc(t.nome)}</td><td data-label="Operação">${esc(t.operacao)}</td><td data-label="Perfis">${esc(t.perfis.join(", "))}</td><td data-label="Limite">${esc(t.limite)}</td><td data-label="Versão">${esc(t.versao)}</td></tr>`).join("")}</table>`;
+  $("toolsAvaliacao").textContent = f.avaliacao ? `${f.avaliacao.natureza}. Avaliação de modelo real: ${f.avaliacao.modelo_real?.situacao || "pendente"}. Testes simulados verificam infraestrutura.` : "Avaliação de ferramentas ainda não disponível neste ambiente.";
+}
+async function consultarAssistenteIA() {
+  const texto = $("toolsPergunta").value.trim(); if(!texto || $("toolsEnviar").disabled)return;
+  $("toolsEnviar").disabled=true; $("toolsResposta").setAttribute("aria-busy","true"); $("toolsResposta").textContent="Consultando…";
+  try { const r=await api("POST","/assistente",{texto}); $("toolsResposta").textContent=r.resposta; await carregarIA(); }
+  catch { $("toolsResposta").textContent="Não foi possível consultar agora. Use o painel convencional."; }
+  finally { $("toolsEnviar").disabled=false; $("toolsResposta").setAttribute("aria-busy","false"); $("toolsPergunta").focus(); }
 }
 
 // ---- cadastros

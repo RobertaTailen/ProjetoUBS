@@ -166,17 +166,22 @@ def abrir_agenda(con, dados, agora, ator):
             "vagas_criadas": criadas, "vagas_ja_existentes": len(vagas) - criadas}
 
 
-def listar_vagas(con, data, tipo, livres, agora):
-    expirar_ofertas(con, agora, "sistema")          # AU-10
+def listar_vagas(con, data, tipo, livres, agora, *, expirar=True, limite=None, turno="todos"):
+    if expirar:
+        expirar_ofertas(con, agora, "sistema")          # AU-10; ferramentas usam snapshot sem mutações
     rows = con.execute(
         """SELECT v.*, pr.nome AS profissional, pr.tipo,
                   EXISTS (SELECT 1 FROM consultas c WHERE c.vaga_id = v.id
                            AND c.status IN ('AGENDADA','CONFIRMADA')) AS ocupada,
-                  EXISTS (SELECT 1 FROM ofertas o WHERE o.vaga_id = v.id AND o.status = 'PENDENTE') AS reservada
+                  EXISTS (SELECT 1 FROM ofertas o WHERE o.vaga_id = v.id AND o.status = 'PENDENTE'
+                           AND o.expira_em > ?) AS reservada
              FROM vagas v JOIN profissionais pr ON pr.id = v.profissional_id
             WHERE substr(v.inicio,1,10) = ? AND (? IS NULL OR pr.tipo = ?)
-            ORDER BY v.inicio, pr.nome""",
-        (data, tipo, tipo),
+              AND (? = 0 OR (NOT ocupada AND NOT reservada AND v.inicio > ?))
+              AND (? = 'todos' OR (? = 'manha' AND substr(v.inicio,12,2) < '12')
+                   OR (? = 'tarde' AND substr(v.inicio,12,2) >= '12'))
+            ORDER BY v.inicio, pr.nome LIMIT ?""",
+        (iso(agora), data, tipo, tipo, int(livres), iso(agora), turno, turno, turno, limite if limite is not None else -1),
     ).fetchall()
     saida = []
     for r in rows:
@@ -270,14 +275,17 @@ def acao_do_paciente(con, paciente_id: int, consulta_id: int, acao: str, agora, 
     return consulta_publica(ler_consulta(con, consulta_id), agora)
 
 
-def consultas_do_paciente(con, paciente_id: int, agora) -> list[dict]:
-    rows = con.execute(CONSULTA_SQL + " WHERE c.paciente_id=? ORDER BY v.inicio DESC", (paciente_id,)).fetchall()
+def consultas_do_paciente(con, paciente_id: int, agora, *, limite=None, somente_futuras=False) -> list[dict]:
+    filtro = " AND c.status IN ('AGENDADA','CONFIRMADA') AND v.inicio>?" if somente_futuras else ""
+    args = (paciente_id, iso(agora), limite) if somente_futuras else (paciente_id, limite)
+    rows = con.execute(CONSULTA_SQL + " WHERE c.paciente_id=?" + filtro +
+                       " ORDER BY v.inicio DESC LIMIT ?", args[:-1] + (limite if limite is not None else -1,)).fetchall()
     return [consulta_publica(c, agora) for c in rows]
 
 
-def agenda_do_profissional(con, profissional_id: int, data: str, agora) -> list[dict]:
-    rows = con.execute(CONSULTA_SQL + " WHERE v.profissional_id=? AND substr(v.inicio,1,10)=? ORDER BY v.inicio",
-                       (profissional_id, data))
+def agenda_do_profissional(con, profissional_id: int, data: str, agora, *, limite=None) -> list[dict]:
+    rows = con.execute(CONSULTA_SQL + " WHERE v.profissional_id=? AND substr(v.inicio,1,10)=? ORDER BY v.inicio LIMIT ?",
+                       (profissional_id, data, limite if limite is not None else -1))
     return [consulta_publica(c, agora) for c in rows]
 
 

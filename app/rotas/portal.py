@@ -100,4 +100,10 @@ def agenda_prof(data: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANC
 
 @router.post("/portal/assistente", response_model=RespostaAssistente, response_model_exclude_unset=True)
 def assistente(d: PerguntaIn, con=BANCO_SEM_TRAVA, agora=Depends(relogio), u: Usuario = Depends(paciente)):
-    return comunicacao.perguntar_ao_assistente(con, d.texto, lambda: _paciente(con, u), u.ator, agora)
+    return comunicacao.perguntar_ao_assistente(con, d.texto, lambda: _paciente(con, u), u.ator, agora, usuario=u)
+
+
+@router.post("/assistente", response_model=RespostaAssistente, response_model_exclude_unset=True)
+def assistente_por_perfil(d: PerguntaIn, con=BANCO_SEM_TRAVA, agora=Depends(relogio),
+                         u: Usuario = Depends(exige("paciente", "profissional", "gerente"))):
+    return comunicacao.perguntar_por_perfil(con, d.texto, u, agora)
