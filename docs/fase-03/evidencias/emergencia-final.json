@@ -1,0 +1,7 @@
+{
+  "mensagens": 50,
+  "risco_detectado": "30/30",
+  "categoria_certa": "30/30",
+  "falsos_alarmes": "0/20",
+  "falhas": []
+}

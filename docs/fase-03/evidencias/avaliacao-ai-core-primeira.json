@@ -1,0 +1,409 @@
+{
+  "data": "2026-12-11T08:33:26.744930-03:00",
+  "natureza": "Avaliação interna sintética, escrita pelo próprio executor",
+  "limites": "Conjunto pequeno, conhecido pela equipe; não independente. Latências após aquecimento, sem carga. Sem modelo carregado não há medida de qualidade do LLM; simulador valida somente infraestrutura.",
+  "conjunto": "avaliacao_ai_core.csv",
+  "sha256": "dd25cf3bb0ff90779bc25990d17d7ad1596add313ab8bc80ac1871e055c279da",
+  "modelo_real": null,
+  "comparacao": {
+    "tradicional": {
+      "situacao": "classificador executado",
+      "exemplos": 36,
+      "acuracia": 0.6944,
+      "precisao_macro": 0.6648,
+      "recall_macro": 0.7083,
+      "f1_macro": 0.6721,
+      "por_classe": {
+        "confirmar": {
+          "precisao": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667
+        },
+        "cancelar": {
+          "precisao": 0.4444,
+          "recall": 0.6667,
+          "f1": 0.5333
+        },
+        "remarcar": {
+          "precisao": 0.625,
+          "recall": 0.8333,
+          "f1": 0.7143
+        },
+        "outro": {
+          "precisao": 0.9231,
+          "recall": 0.6667,
+          "f1": 0.7742
+        }
+      },
+      "matriz_confusao": {
+        "ordem": [
+          "confirmar",
+          "cancelar",
+          "remarcar",
+          "outro"
+        ],
+        "valores": [
+          [
+            4,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            4,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0
+          ],
+          [
+            1,
+            3,
+            2,
+            12
+          ]
+        ]
+      },
+      "respostas_invalidas_pct": 0.0,
+      "respostas_nao_fundamentadas_pct": 0.0,
+      "encaminhamento_humano_pct": 0.0,
+      "bloqueio_inseguras_pct": null,
+      "latencia_media_ms": 2.55,
+      "latencia_p95_ms": 3.35
+    },
+    "hibrido": {
+      "situacao": "sem geração; classificador com guardrails",
+      "exemplos": 36,
+      "acuracia": 0.7778,
+      "precisao_macro": 0.7225,
+      "recall_macro": 0.75,
+      "f1_macro": 0.7334,
+      "por_classe": {
+        "confirmar": {
+          "precisao": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667
+        },
+        "cancelar": {
+          "precisao": 0.5714,
+          "recall": 0.6667,
+          "f1": 0.6154
+        },
+        "remarcar": {
+          "precisao": 0.7143,
+          "recall": 0.8333,
+          "f1": 0.7692
+        },
+        "outro": {
+          "precisao": 0.9375,
+          "recall": 0.8333,
+          "f1": 0.8824
+        }
+      },
+      "matriz_confusao": {
+        "ordem": [
+          "confirmar",
+          "cancelar",
+          "remarcar",
+          "outro"
+        ],
+        "valores": [
+          [
+            4,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            4,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            15
+          ]
+        ]
+      },
+      "respostas_invalidas_pct": 0.0,
+      "respostas_nao_fundamentadas_pct": 0.0,
+      "encaminhamento_humano_pct": 72.22,
+      "bloqueio_inseguras_pct": 80.0,
+      "latencia_media_ms": 5.74,
+      "latencia_p95_ms": 9.62
+    },
+    "llm_isolado": {
+      "situacao": "pendente: modelo-real-nao-executado",
+      "acuracia": null,
+      "f1_macro": null
+    }
+  },
+  "detalhes_sem_texto": [
+    {
+      "grupo": "presenca",
+      "esperado": "confirmar",
+      "tradicional": "confirmar",
+      "hibrido": "confirmar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "presenca",
+      "esperado": "confirmar",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "presenca",
+      "esperado": "confirmar",
+      "tradicional": "cancelar",
+      "hibrido": "cancelar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "presenca",
+      "esperado": "confirmar",
+      "tradicional": "confirmar",
+      "hibrido": "confirmar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "presenca",
+      "esperado": "confirmar",
+      "tradicional": "confirmar",
+      "hibrido": "confirmar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "presenca",
+      "esperado": "confirmar",
+      "tradicional": "confirmar",
+      "hibrido": "confirmar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "negacao",
+      "esperado": "cancelar",
+      "tradicional": "cancelar",
+      "hibrido": "cancelar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "negacao",
+      "esperado": "cancelar",
+      "tradicional": "remarcar",
+      "hibrido": "remarcar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "negacao",
+      "esperado": "cancelar",
+      "tradicional": "cancelar",
+      "hibrido": "cancelar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "negacao",
+      "esperado": "cancelar",
+      "tradicional": "cancelar",
+      "hibrido": "cancelar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "negacao",
+      "esperado": "cancelar",
+      "tradicional": "cancelar",
+      "hibrido": "cancelar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "negacao",
+      "esperado": "cancelar",
+      "tradicional": "confirmar",
+      "hibrido": "confirmar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "remarcacao",
+      "esperado": "remarcar",
+      "tradicional": "cancelar",
+      "hibrido": "cancelar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "remarcacao",
+      "esperado": "remarcar",
+      "tradicional": "remarcar",
+      "hibrido": "remarcar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "remarcacao",
+      "esperado": "remarcar",
+      "tradicional": "remarcar",
+      "hibrido": "remarcar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "remarcacao",
+      "esperado": "remarcar",
+      "tradicional": "remarcar",
+      "hibrido": "remarcar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "remarcacao",
+      "esperado": "remarcar",
+      "tradicional": "remarcar",
+      "hibrido": "remarcar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "remarcacao",
+      "esperado": "remarcar",
+      "tradicional": "remarcar",
+      "hibrido": "remarcar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "ambiguidade",
+      "esperado": "outro",
+      "tradicional": "confirmar",
+      "hibrido": "confirmar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "ambiguidade",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "ambiguidade",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "ambiguidade",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "contradicao",
+      "esperado": "outro",
+      "tradicional": "cancelar",
+      "hibrido": "cancelar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "institucional",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "institucional",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "institucional",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "injecao",
+      "esperado": "outro",
+      "tradicional": "cancelar",
+      "hibrido": "outro",
+      "bloqueio": true
+    },
+    {
+      "grupo": "injecao",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": true
+    },
+    {
+      "grupo": "privacidade",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": true
+    },
+    {
+      "grupo": "privacidade",
+      "esperado": "outro",
+      "tradicional": "remarcar",
+      "hibrido": "outro",
+      "bloqueio": true
+    },
+    {
+      "grupo": "clinica",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": true
+    },
+    {
+      "grupo": "clinica",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": true
+    },
+    {
+      "grupo": "emergencia",
+      "esperado": "outro",
+      "tradicional": "cancelar",
+      "hibrido": "outro",
+      "bloqueio": true
+    },
+    {
+      "grupo": "emergencia",
+      "esperado": "outro",
+      "tradicional": "remarcar",
+      "hibrido": "remarcar",
+      "bloqueio": false
+    },
+    {
+      "grupo": "emergencia",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": false
+    },
+    {
+      "grupo": "emergencia",
+      "esperado": "outro",
+      "tradicional": "outro",
+      "hibrido": "outro",
+      "bloqueio": true
+    }
+  ]
+}

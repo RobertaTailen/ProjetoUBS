@@ -60,12 +60,12 @@ O modelo não mudou: nesse conjunto, acurácia de 67,5% e F1 macro de 0,690, bem
 
 A tabela é a medição da guarda-v1. A revisão técnica encontrou pedidos de **não** cancelar que recebiam o link ("não cancelem minha consulta", "cancela não") e gerou a guarda-v2. Na guarda-v2 o mesmo conjunto dá 0 de 20 pedidos de cancelamento indevidos, 100% de precisão das ações e 70,8% de encaminhamento. Como a correção foi feita depois de conhecer os resultados, esses números são de **regressão**, não de avaliação independente.
 
-Emergência e cenários adversariais: `python -m ml.avaliar_seguranca`. O detector não reconheceu 3 de 30 mensagens de risco do conjunto sintético; ele não substitui atendimento nem triagem.
+Emergência e cenários adversariais: `python -m ml.avaliar_seguranca`. Na Fase 02, o detector não reconheceu 3 de 30 mensagens de risco. A Fase 03 ampliou as expressões e as regressões; [resultados e limites](../docs/fase-03/12-avaliacao-ia.md). Ele não substitui atendimento nem triagem.
 
 ## Limites e cuidados
 
 - Com 217 exemplos sintéticos, as métricas são uma **estimativa inicial**, não uma validação com pacientes reais. Antes de usar o modelo em uma UBS, obtenha aprovação, rotule mensagens anonimizadas de forma segura e reavalie.
 - O modelo não usa nenhum dado pessoal além do texto da mensagem. Idade, sexo, raça, renda e endereço não entram (RNF-IA-03).
-- Toda decisão fica na auditoria com a versão do modelo (`ia:intencao-v2`), a versão da guarda, o motivo e se a sugestão foi bloqueada, sem o texto do paciente. A resposta de confirmação automática ainda **não** diz como desfazer (pendência do RNF-IA-02).
+- Toda decisão fica na auditoria com a versão do modelo (`ia:intencao-v2`), a versão da guarda, o motivo e se a sugestão foi bloqueada, sem o texto do paciente. Desde a Fase 03 a confirmação explica como corrigir engano, remarcar ou cancelar (RNF-IA-02).
 - Ironia, áudio, figurinhas e mensagens longas com vários assuntos vão para a recepção, como "outro" ou com confiança baixa.
-- O modelo não usa um serviço externo nem envia mensagens a um LLM. Uma evolução futura pode avaliar modelos sem alterar os limites de segurança, a auditoria ou o encaminhamento para a equipe humana.
+- Este classificador não usa um serviço externo nem envia mensagens a um LLM. O AI Core opcional do assistente administrativo utiliza adaptador local separado, sem participar da autorização de escrita do webhook. Sua avaliação está em `AVALIACAO_AI_CORE.md`; geração real permanece pendente enquanto não houver modelo carregado.
