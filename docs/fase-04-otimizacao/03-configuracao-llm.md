@@ -8,4 +8,6 @@ Procedimento manual futuro para comparar janela de 2048: encerrar qualquer ensai
 
 Q4_K_M do próprio Llama poderia ser investigado futuramente mediante autorização para download, com nova avaliação de qualidade. A quantização instalada Q8_0 foi preservada.
 
+A listagem também anuncia `parallel=4` no servidor carregado. Essa configuração não foi alterada; o cliente limita a uma geração por processo. Não foi isolado o custo de memória desses slots, do cache ou da janela, portanto não atribuir o uso total ao tamanho dos pesos.
+
 As fotografias de memória são do computador inteiro. Ensaios reais param em uso físico de 95% ou menos de 500 MiB disponíveis. Timeout também interrompe a sequência de inferência: o servidor pode continuar gerando após a desconexão; não iniciar outro roteiro automaticamente.

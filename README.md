@@ -112,4 +112,4 @@ Não houve implantação pública, homologação institucional, auditoria indepe
 
 ## Verificação automatizada
 
-O resultado da execução atual está em [testes da Fase 04](docs/fase-04/12-testes-regressao.md). Docker, CI e a validação oficial HL7 FHIR não foram executados. A infraestrutura de Function Calling está restrita à avaliação simulada; suporte de modelo real não foi validado. Agentes, MCP, memória e RAG vetorial não foram implementados.
+Execução atual: **790 testes aprovados**, cobertura `app/` **97,371%**, navegador **77/77 desligado e 91/91 com router ativo**. [Testes da otimização complementar](docs/fase-04-otimizacao/11-testes-regressao.md). O router determinístico usa serviços reais sobre dados sintéticos; geração por Llama permanece no harness experimental, sem aprovação de seleção geral ou liberação. Docker, CI e validação oficial HL7 FHIR não foram executados. Agentes, MCP, memória e RAG vetorial não foram implementados.

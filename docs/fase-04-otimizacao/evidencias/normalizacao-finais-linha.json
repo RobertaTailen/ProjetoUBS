@@ -1,0 +1,30 @@
+[
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-adicional.txt",
+    "quebras_cr_cr_lf_corrigidas": 60
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-historica.txt",
+    "quebras_cr_cr_lf_corrigidas": 60
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\classificador-comparacao.txt",
+    "quebras_cr_cr_lf_corrigidas": 189
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\suite-baseline.txt",
+    "quebras_cr_cr_lf_corrigidas": 110
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-inicial.txt",
+    "quebras_cr_cr_lf_corrigidas": 26
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-integracao-revisao.txt",
+    "quebras_cr_cr_lf_corrigidas": 13
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-integracao.txt",
+    "quebras_cr_cr_lf_corrigidas": 46
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "baseline": "cdfcbd3c94c75434698f666f4de6c632b06acc27",
+  "testes": 658,
+  "avisos": 12,
+  "segundos": 754.13,
+  "app": {
+    "cobertas": 2659,
+    "instrucoes": 2738,
+    "percentual": 97.11468224981739
+  },
+  "app_ml": {
+    "cobertas": 2803,
+    "instrucoes": 3228,
+    "percentual": 86.83395291201983
+  },
+  "relatorio_bruto": {
+    "covered_lines": 2803,
+    "num_statements": 3607,
+    "percent_covered": 77.71000831716107,
+    "percent_covered_display": "78",
+    "missing_lines": 804,
+    "excluded_lines": 14,
+    "percent_statements_covered": 77.71000831716107,
+    "percent_statements_covered_display": "78"
+  },
+  "novos_arquivos_incluidos_no_bruto": [
+    "app/ia/parametros.py",
+    "app/ia/providers/roteamento.py",
+    "app/ia/routing.py",
+    "app/ia/routing_config.py",
+    "app/ia/routing_metrics.py",
+    "ml/avaliar_roteamento.py"
+  ],
+  "ocorrencia": "Gate bruto de cobertura falhou pois arquivos novos, ainda nao importados, foram criados durante a execucao. Os 658 testes passaram. Recontagem usa somente caminhos existentes no commit inicial; originais nao foram editados antes do fim da suite. Nao e nova execucao."
+}

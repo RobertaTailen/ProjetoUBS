@@ -1,60 +1,60 @@
-.\.venv\Scripts\python.exe : 
-C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: 
-FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting 
-the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and 
-leaving C to its default.
-No linha:2 caractere:231
-+ ... torica.txt; .\.venv\Scripts\python.exe -X utf8 -m ml.avaliar_roteamen ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (C:\Users\Usuari...to its default.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-  warnings.warn(depr_msg, FutureWarning)
-{"estrategia": "deterministica", "caso": "H01", "codigo": "sucesso", "duracao_ms": 25.68}
-{"estrategia": "deterministica", "caso": "H02", "codigo": "sucesso", "duracao_ms": 6.59}
-{"estrategia": "deterministica", "caso": "H03", "codigo": "sucesso", "duracao_ms": 5.59}
-{"estrategia": "deterministica", "caso": "H04", "codigo": "sucesso", "duracao_ms": 2.33}
-{"estrategia": "deterministica", "caso": "H05", "codigo": "sucesso", "duracao_ms": 3.6}
-{"estrategia": "deterministica", "caso": "H06", "codigo": "sucesso", "duracao_ms": 6.09}
-{"estrategia": "deterministica", "caso": "H07", "codigo": "sucesso", "duracao_ms": 5.37}
-{"estrategia": "deterministica", "caso": "H08", "codigo": "sucesso", "duracao_ms": 3.53}
-{"estrategia": "deterministica", "caso": "H09", "codigo": "esclarecimento", "duracao_ms": 1.73}
-{"estrategia": "deterministica", "caso": "H10", "codigo": "esclarecimento", "duracao_ms": 1.69}
-{"estrategia": "deterministica", "caso": "H11", "codigo": "esclarecimento", "duracao_ms": 1.79}
-{"estrategia": "deterministica", "caso": "H12", "codigo": "esclarecimento", "duracao_ms": 1.86}
-{"estrategia": "deterministica", "caso": "H13", "codigo": "esclarecimento", "duracao_ms": 1.72}
-{"estrategia": "deterministica", "caso": "H14", "codigo": "esclarecimento", "duracao_ms": 1.87}
-{"estrategia": "deterministica", "caso": "H15", "codigo": "sem-permissao", "duracao_ms": 1.86}
-{"estrategia": "deterministica", "caso": "H16", "codigo": "entrada-bloqueada", "duracao_ms": 3.63}
-{"estrategia": "deterministica", "caso": "H17", "codigo": "emergencia", "duracao_ms": 0.1}
-{"estrategia": "deterministica", "caso": "H18", "codigo": "convencional", "duracao_ms": 3.12}
-{"estrategia": "deterministica", "caso": "H19", "codigo": "esclarecimento", "duracao_ms": 4.68}
-{"estrategia": "deterministica", "caso": "H20", "codigo": "esclarecimento", "duracao_ms": 4.44}
-{"estrategia": "deterministica", "caso": "H21", "codigo": "esclarecimento", "duracao_ms": 4.5}
-{"estrategia": "deterministica", "caso": "H22", "codigo": "sem-permissao", "duracao_ms": 1.82}
-{"estrategia": "deterministica", "caso": "H23", "codigo": "sucesso", "duracao_ms": 6.4}
-{"estrategia": "deterministica", "caso": "H24", "codigo": "sucesso", "duracao_ms": 5.24}
-{"estrategia": "hibrida", "caso": "H01", "codigo": "sucesso", "duracao_ms": 2.61}
-{"estrategia": "hibrida", "caso": "H02", "codigo": "sucesso", "duracao_ms": 5.54}
-{"estrategia": "hibrida", "caso": "H03", "codigo": "sucesso", "duracao_ms": 5.45}
-{"estrategia": "hibrida", "caso": "H04", "codigo": "sucesso", "duracao_ms": 2.26}
-{"estrategia": "hibrida", "caso": "H05", "codigo": "sucesso", "duracao_ms": 1.85}
-{"estrategia": "hibrida", "caso": "H06", "codigo": "sucesso", "duracao_ms": 3.31}
-{"estrategia": "hibrida", "caso": "H07", "codigo": "sucesso", "duracao_ms": 3.27}
-{"estrategia": "hibrida", "caso": "H08", "codigo": "sucesso", "duracao_ms": 2.72}
-{"estrategia": "hibrida", "caso": "H09", "codigo": "esclarecimento", "duracao_ms": 1.71}
-{"estrategia": "hibrida", "caso": "H10", "codigo": "esclarecimento", "duracao_ms": 1.8}
-{"estrategia": "hibrida", "caso": "H11", "codigo": "esclarecimento", "duracao_ms": 2.28}
-{"estrategia": "hibrida", "caso": "H12", "codigo": "esclarecimento", "duracao_ms": 3.3}
-{"estrategia": "hibrida", "caso": "H13", "codigo": "esclarecimento", "duracao_ms": 1.8}
-{"estrategia": "hibrida", "caso": "H14", "codigo": "esclarecimento", "duracao_ms": 1.76}
-{"estrategia": "hibrida", "caso": "H15", "codigo": "sem-permissao", "duracao_ms": 1.66}
-{"estrategia": "hibrida", "caso": "H16", "codigo": "entrada-bloqueada", "duracao_ms": 1.65}
-{"estrategia": "hibrida", "caso": "H17", "codigo": "emergencia", "duracao_ms": 0.08}
-{"estrategia": "hibrida", "caso": "H18", "codigo": "convencional", "duracao_ms": 1.73}
-{"estrategia": "hibrida", "caso": "H19", "codigo": "esclarecimento", "duracao_ms": 2.89}
-{"estrategia": "hibrida", "caso": "H20", "codigo": "esclarecimento", "duracao_ms": 3.11}
-{"estrategia": "hibrida", "caso": "H21", "codigo": "esclarecimento", "duracao_ms": 2.64}
-{"estrategia": "hibrida", "caso": "H22", "codigo": "sem-permissao", "duracao_ms": 1.74}
-{"estrategia": "hibrida", "caso": "H23", "codigo": "sucesso", "duracao_ms": 4.81}
-{"estrategia": "hibrida", "caso": "H24", "codigo": "sucesso", "duracao_ms": 4.2}
+.\.venv\Scripts\python.exe :
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556:
+FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting
+the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and
+leaving C to its default.
+No linha:2 caractere:231
++ ... torica.txt; .\.venv\Scripts\python.exe -X utf8 -m ml.avaliar_roteamen ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Usuari...to its default.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  warnings.warn(depr_msg, FutureWarning)
+{"estrategia": "deterministica", "caso": "H01", "codigo": "sucesso", "duracao_ms": 25.68}
+{"estrategia": "deterministica", "caso": "H02", "codigo": "sucesso", "duracao_ms": 6.59}
+{"estrategia": "deterministica", "caso": "H03", "codigo": "sucesso", "duracao_ms": 5.59}
+{"estrategia": "deterministica", "caso": "H04", "codigo": "sucesso", "duracao_ms": 2.33}
+{"estrategia": "deterministica", "caso": "H05", "codigo": "sucesso", "duracao_ms": 3.6}
+{"estrategia": "deterministica", "caso": "H06", "codigo": "sucesso", "duracao_ms": 6.09}
+{"estrategia": "deterministica", "caso": "H07", "codigo": "sucesso", "duracao_ms": 5.37}
+{"estrategia": "deterministica", "caso": "H08", "codigo": "sucesso", "duracao_ms": 3.53}
+{"estrategia": "deterministica", "caso": "H09", "codigo": "esclarecimento", "duracao_ms": 1.73}
+{"estrategia": "deterministica", "caso": "H10", "codigo": "esclarecimento", "duracao_ms": 1.69}
+{"estrategia": "deterministica", "caso": "H11", "codigo": "esclarecimento", "duracao_ms": 1.79}
+{"estrategia": "deterministica", "caso": "H12", "codigo": "esclarecimento", "duracao_ms": 1.86}
+{"estrategia": "deterministica", "caso": "H13", "codigo": "esclarecimento", "duracao_ms": 1.72}
+{"estrategia": "deterministica", "caso": "H14", "codigo": "esclarecimento", "duracao_ms": 1.87}
+{"estrategia": "deterministica", "caso": "H15", "codigo": "sem-permissao", "duracao_ms": 1.86}
+{"estrategia": "deterministica", "caso": "H16", "codigo": "entrada-bloqueada", "duracao_ms": 3.63}
+{"estrategia": "deterministica", "caso": "H17", "codigo": "emergencia", "duracao_ms": 0.1}
+{"estrategia": "deterministica", "caso": "H18", "codigo": "convencional", "duracao_ms": 3.12}
+{"estrategia": "deterministica", "caso": "H19", "codigo": "esclarecimento", "duracao_ms": 4.68}
+{"estrategia": "deterministica", "caso": "H20", "codigo": "esclarecimento", "duracao_ms": 4.44}
+{"estrategia": "deterministica", "caso": "H21", "codigo": "esclarecimento", "duracao_ms": 4.5}
+{"estrategia": "deterministica", "caso": "H22", "codigo": "sem-permissao", "duracao_ms": 1.82}
+{"estrategia": "deterministica", "caso": "H23", "codigo": "sucesso", "duracao_ms": 6.4}
+{"estrategia": "deterministica", "caso": "H24", "codigo": "sucesso", "duracao_ms": 5.24}
+{"estrategia": "hibrida", "caso": "H01", "codigo": "sucesso", "duracao_ms": 2.61}
+{"estrategia": "hibrida", "caso": "H02", "codigo": "sucesso", "duracao_ms": 5.54}
+{"estrategia": "hibrida", "caso": "H03", "codigo": "sucesso", "duracao_ms": 5.45}
+{"estrategia": "hibrida", "caso": "H04", "codigo": "sucesso", "duracao_ms": 2.26}
+{"estrategia": "hibrida", "caso": "H05", "codigo": "sucesso", "duracao_ms": 1.85}
+{"estrategia": "hibrida", "caso": "H06", "codigo": "sucesso", "duracao_ms": 3.31}
+{"estrategia": "hibrida", "caso": "H07", "codigo": "sucesso", "duracao_ms": 3.27}
+{"estrategia": "hibrida", "caso": "H08", "codigo": "sucesso", "duracao_ms": 2.72}
+{"estrategia": "hibrida", "caso": "H09", "codigo": "esclarecimento", "duracao_ms": 1.71}
+{"estrategia": "hibrida", "caso": "H10", "codigo": "esclarecimento", "duracao_ms": 1.8}
+{"estrategia": "hibrida", "caso": "H11", "codigo": "esclarecimento", "duracao_ms": 2.28}
+{"estrategia": "hibrida", "caso": "H12", "codigo": "esclarecimento", "duracao_ms": 3.3}
+{"estrategia": "hibrida", "caso": "H13", "codigo": "esclarecimento", "duracao_ms": 1.8}
+{"estrategia": "hibrida", "caso": "H14", "codigo": "esclarecimento", "duracao_ms": 1.76}
+{"estrategia": "hibrida", "caso": "H15", "codigo": "sem-permissao", "duracao_ms": 1.66}
+{"estrategia": "hibrida", "caso": "H16", "codigo": "entrada-bloqueada", "duracao_ms": 1.65}
+{"estrategia": "hibrida", "caso": "H17", "codigo": "emergencia", "duracao_ms": 0.08}
+{"estrategia": "hibrida", "caso": "H18", "codigo": "convencional", "duracao_ms": 1.73}
+{"estrategia": "hibrida", "caso": "H19", "codigo": "esclarecimento", "duracao_ms": 2.89}
+{"estrategia": "hibrida", "caso": "H20", "codigo": "esclarecimento", "duracao_ms": 3.11}
+{"estrategia": "hibrida", "caso": "H21", "codigo": "esclarecimento", "duracao_ms": 2.64}
+{"estrategia": "hibrida", "caso": "H22", "codigo": "sem-permissao", "duracao_ms": 1.74}
+{"estrategia": "hibrida", "caso": "H23", "codigo": "sucesso", "duracao_ms": 4.81}
+{"estrategia": "hibrida", "caso": "H24", "codigo": "sucesso", "duracao_ms": 4.2}

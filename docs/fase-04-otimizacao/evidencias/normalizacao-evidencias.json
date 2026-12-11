@@ -1,0 +1,37 @@
+[
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-adicional.txt",
+    "sha256_antes": "31436196db1b88af2451ef6c059ea0b097dd563b2413dcf78c64fd620baddeb7",
+    "motivo": "UTF-16 do PowerShell 5 convertido em UTF-8 para leitura de evidencias; conteudo preservado"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-historica.txt",
+    "sha256_antes": "8eec9a9c28d71334c8f949cb287898c6b9164c8d5536b521dc895983cab60947",
+    "motivo": "UTF-16 do PowerShell 5 convertido em UTF-8 para leitura de evidencias; conteudo preservado"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\classificador-comparacao.txt",
+    "sha256_antes": "d269477649ee560d05eb06f5d100dd6da5572380d721d1a705f0fa58fdd8ae47",
+    "motivo": "UTF-16 do PowerShell 5 convertido em UTF-8 para leitura de evidencias; conteudo preservado"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\suite-baseline.txt",
+    "sha256_antes": "da841131952531c6f45535e8ba551e4c616cd56f6a35f6ce4ae0f6d852e15722",
+    "motivo": "UTF-16 do PowerShell 5 convertido em UTF-8 para leitura de evidencias; conteudo preservado"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-inicial.txt",
+    "sha256_antes": "4a6af9e6842fd22a8c62ec79c69fc6d3f22dab613b368b2e3b3ae4517ba91fa7",
+    "motivo": "UTF-16 do PowerShell 5 convertido em UTF-8 para leitura de evidencias; conteudo preservado"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-integracao-revisao.txt",
+    "sha256_antes": "8a1f1eb38f31b8533d414fce392a243e470e60c00378492f70de1d59389832ca",
+    "motivo": "UTF-16 do PowerShell 5 convertido em UTF-8 para leitura de evidencias; conteudo preservado"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-integracao.txt",
+    "sha256_antes": "3730752b6b0806bd572e46d946d1674b88446ed33a63bc45b92efa4bd8a44b7e",
+    "motivo": "UTF-16 do PowerShell 5 convertido em UTF-8 para leitura de evidencias; conteudo preservado"
+  }
+]

@@ -14,5 +14,6 @@
 | métricas incomparáveis | escopos, origem, fixtures e denominadores identificados | não atribuir ganho intrínseco ao LLM; TTFT/CPU/GPU/pico não medidos |
 | portabilidade e acessibilidade | Windows/Python 3.13/Edge desktop e 375 px | Linux/CI/Docker, dispositivo real, usuários e avaliação oficial HL7 não executados |
 | contratos legados | 54 operações preservadas, novo campo gerencial opcional | AU-18 e demais pendências anteriores continuam |
+| alteração de um banco original durante a execução | 11/12 hashes iguais; login/worker convencional às 14:30–14:31, banco íntegro, investigação somente leitura; ensaios em bancos temporários | esclarecer possível uso paralelo; não sobrescrever o arquivo atual nem afirmar igualdade com a baseline |
 
 Gate C permanece pendente. Não há homologação SUS, produção, escrita autônoma, agente ou MCP liberado. A Fase 05 permanece planejamento.

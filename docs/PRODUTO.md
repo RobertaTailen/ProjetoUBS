@@ -1,6 +1,6 @@
 # EloSaúde — produto e requisitos
 
-Atualizado em 11/12/2026 (Fase 04). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
+Atualizado em 11/12/2026 (Fase 04 e otimização complementar). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
 
 ## Diferenças em relação ao SRS original
 

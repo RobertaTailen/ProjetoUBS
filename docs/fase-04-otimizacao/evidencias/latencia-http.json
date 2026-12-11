@@ -1,0 +1,253 @@
+{
+  "natureza": "uso local efetivo de backend e SQLite com dados sintéticos; sem LLM",
+  "amostra": 35,
+  "media_ms": 27.221508563629218,
+  "p95_ms": 31.037299893796444,
+  "inclui": "HTTP, autenticação, serviço, executor, SQLite e auditoria; não inclui login/inicialização",
+  "metricas_router": {
+    "habilitado": true,
+    "generativo": false,
+    "modo": "desenvolvimento-local-sintetico",
+    "versao": "router-v1",
+    "metricas": {
+      "escopo": "processo-atual; P95 últimas 2048 por estratégia",
+      "estrategias": {
+        "humano": {
+          "quantidade": 0,
+          "media_ms": null,
+          "p95_ms": null,
+          "amostra_p95": 0
+        },
+        "llm": {
+          "quantidade": 0,
+          "media_ms": null,
+          "p95_ms": null,
+          "amostra_p95": 0
+        },
+        "ml": {
+          "quantidade": 0,
+          "media_ms": null,
+          "p95_ms": null,
+          "amostra_p95": 0
+        },
+        "recuperacao": {
+          "quantidade": 5,
+          "media_ms": 5.9513600543141365,
+          "p95_ms": 6.554600084200501,
+          "amostra_p95": 5
+        },
+        "regras": {
+          "quantidade": 30,
+          "media_ms": 6.852930000362297,
+          "p95_ms": 11.659399839118123,
+          "amostra_p95": 30
+        },
+        "seguranca": {
+          "quantidade": 0,
+          "media_ms": null,
+          "p95_ms": null,
+          "amostra_p95": 0
+        }
+      },
+      "contagens": {
+        "regras": 30,
+        "interacoes": 35,
+        "chamadas_modelo": 0,
+        "sem_chamada_modelo": 35,
+        "geracoes_renderizacao_dispensadas": 35,
+        "fallback_total": 0,
+        "timeout_total": 0,
+        "bloqueio_total": 0,
+        "humano_total": 0,
+        "uso_local": 35,
+        "recuperacao": 5
+      },
+      "ferramentas": {
+        "consultar_meus_agendamentos": 5,
+        "consultar_vagas": 5,
+        "consultar_lista_espera": 5,
+        "consultar_ofertas_disponiveis": 5,
+        "buscar_conhecimento": 5,
+        "consultar_indicadores": 5,
+        "consultar_agenda_profissional": 5
+      }
+    }
+  },
+  "medicoes": [
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "latencia_http_ms": 157.282899832353
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "latencia_http_ms": 31.037299893796444
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "latencia_http_ms": 18.503200029954314
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "latencia_http_ms": 20.945800002664328
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "latencia_http_ms": 23.232299834489822
+    },
+    {
+      "rodada": 0,
+      "perfil": "gerente",
+      "latencia_http_ms": 26.42429992556572
+    },
+    {
+      "rodada": 0,
+      "perfil": "profissional",
+      "latencia_http_ms": 22.66440005041659
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "latencia_http_ms": 24.832900147885084
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "latencia_http_ms": 28.130399994552135
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "latencia_http_ms": 19.96619999408722
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "latencia_http_ms": 21.494500106200576
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "latencia_http_ms": 24.38259986229241
+    },
+    {
+      "rodada": 1,
+      "perfil": "gerente",
+      "latencia_http_ms": 23.49380007945001
+    },
+    {
+      "rodada": 1,
+      "perfil": "profissional",
+      "latencia_http_ms": 21.254600025713444
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "latencia_http_ms": 22.825400112196803
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "latencia_http_ms": 26.97089989669621
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "latencia_http_ms": 21.879799896851182
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "latencia_http_ms": 22.048800019547343
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "latencia_http_ms": 20.969799952581525
+    },
+    {
+      "rodada": 2,
+      "perfil": "gerente",
+      "latencia_http_ms": 21.79170004092157
+    },
+    {
+      "rodada": 2,
+      "perfil": "profissional",
+      "latencia_http_ms": 20.40320006199181
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "latencia_http_ms": 21.010699914768338
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "latencia_http_ms": 29.242300195619464
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "latencia_http_ms": 19.106999970972538
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "latencia_http_ms": 24.998700013384223
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "latencia_http_ms": 23.51010008715093
+    },
+    {
+      "rodada": 3,
+      "perfil": "gerente",
+      "latencia_http_ms": 22.341999923810363
+    },
+    {
+      "rodada": 3,
+      "perfil": "profissional",
+      "latencia_http_ms": 18.368500052019954
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "latencia_http_ms": 26.47790010087192
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "latencia_http_ms": 29.95499991811812
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "latencia_http_ms": 20.93319990672171
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "latencia_http_ms": 29.494799906387925
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "latencia_http_ms": 21.61499997600913
+    },
+    {
+      "rodada": 4,
+      "perfil": "gerente",
+      "latencia_http_ms": 24.41389998421073
+    },
+    {
+      "rodada": 4,
+      "perfil": "profissional",
+      "latencia_http_ms": 20.748900016769767
+    }
+  ]
+}

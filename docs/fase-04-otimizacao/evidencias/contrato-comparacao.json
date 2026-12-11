@@ -1,0 +1,11 @@
+{
+  "operacoes_antes": 54,
+  "operacoes_depois": 54,
+  "removidas": [],
+  "acrescentadas": [],
+  "fhir_paths_respostas_identicos": true,
+  "painel_novos_campos_opcionais": [
+    "roteamento"
+  ],
+  "campos_obrigatorios_painel_preservados": true
+}

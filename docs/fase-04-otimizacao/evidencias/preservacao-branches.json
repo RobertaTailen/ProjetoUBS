@@ -1,0 +1,26 @@
+[
+  {
+    "ref": "refs/heads/feature/ai-core-llm",
+    "inicial": "930e19d2b635dd30d680aca4cb69ba5720eeb0ec",
+    "atual": "930e19d2b635dd30d680aca4cb69ba5720eeb0ec",
+    "preservada": true
+  },
+  {
+    "ref": "refs/heads/feature/ai-tool-calling",
+    "inicial": "cdfcbd3c94c75434698f666f4de6c632b06acc27",
+    "atual": "cdfcbd3c94c75434698f666f4de6c632b06acc27",
+    "preservada": true
+  },
+  {
+    "ref": "refs/heads/fix/critical-stabilization",
+    "inicial": "0bd8e3e7b92a8aa4fb2ee754f05d11f0035b4d37",
+    "atual": "0bd8e3e7b92a8aa4fb2ee754f05d11f0035b4d37",
+    "preservada": true
+  },
+  {
+    "ref": "refs/heads/main",
+    "inicial": "c7397052a3f9a547d4d2b6038f30b9bc85344f15",
+    "atual": "c7397052a3f9a547d4d2b6038f30b9bc85344f15",
+    "preservada": true
+  }
+]

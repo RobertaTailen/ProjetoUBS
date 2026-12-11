@@ -1,0 +1,10 @@
+{
+  "commit": "bae69737e3374b5d34ef6e5a904ff2c17cc768f7",
+  "correspondencia": {
+    "app": true,
+    "tests": true,
+    "ml": true
+  },
+  "alteracoes_nao_commitadas": "",
+  "corpus_adicional_preservado_desde_congelamento": true
+}

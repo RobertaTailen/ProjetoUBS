@@ -1,0 +1,97 @@
+[
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-adicional.txt",
+    "sha256_antes": "0033b075aae410ecf7bd0f3015bf41bdcb624c5ad95c98311ad1408465467538",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-historica.txt",
+    "sha256_antes": "5a6efd5e859f198348d581245ced0780d5b5ec24bfa01d65ed9c1a4197c0c743",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-real-a-revisao.txt",
+    "sha256_antes": "a86594787798eb96166698f95cfe3e09dc97ddbc9f2fa399e66743c49bdfd5c2",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-real-historica.txt",
+    "sha256_antes": "ce6f506b648cf1883f9911152cc71c1425a4b4efd5b35789b26ff6232e1f8dd0",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\avaliacao-real.txt",
+    "sha256_antes": "ce72436955562d059691770ac56686e6d0fb42cc174f8bf6790273b83eeaf6d0",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\classificador-comparacao.txt",
+    "sha256_antes": "ebc259c07edb8a9219e151c5bf4ed6fb7841a06016a00f4f6315121f2091abf4",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\dependencias-final.txt",
+    "sha256_antes": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\latencia-http.txt",
+    "sha256_antes": "f6fa1f2be0b83caa075c85d31bdef3beebe1b0e52e56192ce9b9548248b7daa1",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\navegador-desligado.txt",
+    "sha256_antes": "0839b21763d9a76e67b822952c5880dedfa9bfb1a329980cf17c40c67be5701c",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\navegador-router.txt",
+    "sha256_antes": "375318368a13886c01deb9ed643817c1f817fd853794068cecbc0785783ec3d6",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\revisao-filtros-replay.txt",
+    "sha256_antes": "20821b209fa3acbcebedf1c61ec20774fbfa51c13e125f5948759b27bc1c2f0a",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\suite-baseline.txt",
+    "sha256_antes": "bbeae6dc0ce4f620c5765753c2616452030830cc5fedc889fab0db67e8621257",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\suite-final-coleta-falhou.txt",
+    "sha256_antes": "5d70934454c6cd092b3623a010edc1ae12e05e7489414fe00cd1fb7a26060717",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\suite-final.txt",
+    "sha256_antes": "1806faaa6c50d44ead1426b64e43740ca5a7afa09e0b3d53fb9e581d7a3f410f",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\suite-interrompida-revisao-filtros.txt",
+    "sha256_antes": "bb7fab1c1e697537b689a55668c1bc351691d453696ee931802d9089de0a517d",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-novos-cobertura.txt",
+    "sha256_antes": "7776725fcf68e2cb07a52def44544ce6b4c24e39fc85fb464fee97213e28b321",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-inicial.txt",
+    "sha256_antes": "4386578e1063a7414e492e15cb0a413b9d24158e5ec01789cb7dd39df386deed",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-integracao-revisao.txt",
+    "sha256_antes": "3834b58d8b879c78500aad497e9d09ab0f62b635cc53ac143c0091543cd75252",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  },
+  {
+    "arquivo": "docs\\fase-04-otimizacao\\evidencias\\testes-router-integracao.txt",
+    "sha256_antes": "973aa2c57c6e4e9152fb9be47192c7bb2570d4e7522ea4edae0497d9704e6841",
+    "operacao": "remover somente espacos finais e linhas vazias no fim; UTF-8 LF"
+  }
+]
