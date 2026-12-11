@@ -17,7 +17,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
-DADOS = Path(__file__).resolve().parent.parent / "ml" / "intencoes.csv"
+DADOS = Path(__file__).resolve().parents[2] / "ml" / "intencoes.csv"
 VERSAO = "intencao-v2"
 INTENCOES = ("confirmar", "cancelar", "remarcar", "outro")
 

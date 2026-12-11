@@ -18,6 +18,8 @@ from dataclasses import dataclass
 
 from fastapi import Depends, Header
 
+from .erros import ErroNegocio
+
 PERFIS = ("recepcao", "gerente", "acs", "integracao", "paciente", "profissional")
 VALIDADE_S = 8 * 3600
 ITERACOES = 200_000
@@ -119,7 +121,6 @@ def criar_usuarios_demo(con) -> None:
 
 
 def usuario_atual(authorization: str | None = Header(None, description="Bearer <token> obtido em /auth/login")) -> Usuario:
-    from .main import ErroNegocio  # import tardio para evitar ciclo
     if not authorization or not authorization.lower().startswith("bearer "):
         raise ErroNegocio(401, "nao-autenticado", "Não autenticado", "Faça login e envie o token no cabeçalho Authorization.")
     dados = ler_token(authorization.split(" ", 1)[1].strip())
@@ -131,7 +132,6 @@ def usuario_atual(authorization: str | None = Header(None, description="Bearer <
 def exige(*perfis: str):
     """Dependência que só deixa passar os perfis listados (403 para os demais)."""
     def _dep(usuario: Usuario = Depends(usuario_atual)) -> Usuario:
-        from .main import ErroNegocio
         if usuario.perfil not in perfis:
             raise ErroNegocio(403, "sem-permissao", "Sem permissão",
                               f"O perfil {usuario.perfil} não pode executar esta ação.")

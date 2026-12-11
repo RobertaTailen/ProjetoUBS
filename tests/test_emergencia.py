@@ -68,7 +68,7 @@ def test_au11_assistente_orienta_mesmo_se_o_banco_falhar(cli, monkeypatch):
         raise sqlite3.OperationalError("database is locked")
     assert cli.post("/api/v1/demo/seed").status_code == 200
     h = {"Authorization": "Bearer " + login(cli, "paciente")}
-    monkeypatch.setattr("app.portal.criar_tarefa", falhar, raising=False)
+    monkeypatch.setattr("app.servicos.comunicacao.criar_tarefa", falhar, raising=False)
     r = cli.post("/api/v1/portal/assistente", json={"texto": "quero me matar"}, headers=h)
     assert r.status_code == 200 and "192" in r.json()["resposta"]
     assert "não foi possível avisar" in r.json()["resposta"]

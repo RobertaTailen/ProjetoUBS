@@ -11,7 +11,7 @@ a consulta como está. Na dúvida, quem decide é uma pessoa.
 import re
 from dataclasses import dataclass
 
-from .ia import normalizar
+from .classificador import normalizar
 
 VERSAO = "guarda-v1"
 

@@ -1,0 +1,50 @@
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 70%]
+........................................................................ [ 93%]
+...................                                                      [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+app\__init__.py                    0      0   100%
+app\assistente.py                  2      0   100%
+app\auth.py                       85      2    98%   99-100
+app\comum.py                      48      0   100%
+app\db.py                         18      0   100%
+app\erros.py                       4      0   100%
+app\ia\__init__.py                 2      0   100%
+app\ia\assistente.py              64      6    91%   45-46, 64, 81, 84, 87
+app\ia\classificador.py           32      0   100%
+app\ia\emergencia.py              38      1    97%   71
+app\ia\guarda.py                  70      2    97%   127, 142
+app\ia\provedor.py                16      7    56%   19-27
+app\integracoes\__init__.py        0      0   100%
+app\integracoes\fhir.py           52      1    98%   133
+app\main.py                      127     14    89%   41-43, 47-52, 71-75
+app\regras.py                     53      0   100%
+app\rotas\__init__.py              0      0   100%
+app\rotas\agendamento.py          38      0   100%
+app\rotas\autenticacao.py         12      1    92%   19
+app\rotas\cadastro.py             23      0   100%
+app\rotas\comunicacao.py          21      0   100%
+app\rotas\dependencias.py         12      0   100%
+app\rotas\fhir.py                 55      5    91%   62-63, 65, 76, 79
+app\rotas\gestao.py               17      0   100%
+app\rotas\lista_espera.py         21      0   100%
+app\rotas\portal.py               62      0   100%
+app\schemas.py                    59      0   100%
+app\seed.py                       91      0   100%
+app\servicos\__init__.py           0      0   100%
+app\servicos\acesso.py            34      1    97%   52
+app\servicos\agendamento.py      172     16    91%   36, 48, 93-94, 108, 127, 137, 141, 154-155, 157, 224, 228, 263, 266-268
+app\servicos\cadastro.py          24      0   100%
+app\servicos\comunicacao.py      139     11    92%   39-40, 96, 178, 182, 184-186, 188-190
+app\servicos\gestao.py            57      0   100%
+app\servicos\lista_espera.py      54      6    89%   40, 84, 86-88, 92
+app\servicos\ofertas.py           28      1    96%   19
+app\servicos\tarefas.py           15      0   100%
+------------------------------------------------------------
+TOTAL                           1545     74    95%
+307 passed in 508.70s (0:08:28)

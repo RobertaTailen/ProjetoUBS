@@ -3,6 +3,10 @@ import secrets
 from datetime import datetime, timedelta
 
 from . import regras as R
+from .auth import hash_senha
+from .servicos.agendamento import confirmar_consulta, criar_consulta
+from .servicos.ofertas import ofertar_vaga
+from .servicos.tarefas import criar_tarefa
 
 PROFISSIONAIS = [("Dra. Ana Souza", "medico"), ("Enf. Carlos Lima", "enfermeiro"), ("Dr. Paulo Reis", "dentista")]
 
@@ -39,8 +43,6 @@ def _dias_uteis(a_partir: datetime, n: int, passo: int) -> list[datetime]:
 
 
 def popular(con, agora: datetime) -> dict:
-    from .main import confirmar_consulta, criar_consulta, criar_tarefa, ofertar_vaga
-
     profs = {}
     for nome, tipo in PROFISSIONAIS:
         profs[tipo] = con.execute("INSERT INTO profissionais (nome, tipo) VALUES (?,?)", (nome, tipo)).lastrowid
@@ -172,7 +174,6 @@ def popular(con, agora: datetime) -> dict:
 
     con.execute("INSERT OR IGNORE INTO acs_microareas (login, microarea) VALUES ('acs', ?)", (PACIENTES[0][1],))
 
-    from .auth import hash_senha
     for login, nome, perfil, coluna, ident in (
         ("paciente", PACIENTES[0][0], "paciente", "paciente_id", pacientes[0]),
         ("paciente2", PACIENTES[1][0], "paciente", "paciente_id", pacientes[1]),

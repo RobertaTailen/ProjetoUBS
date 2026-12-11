@@ -16,7 +16,7 @@ from functools import lru_cache
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from .guarda import preparar
-from .ia import carregar_exemplos
+from .classificador import carregar_exemplos
 
 AUTOAGRESSAO, MEDICA = "autoagressao", "medica"
 SEMELHANCA_MINIMA = 0.6
