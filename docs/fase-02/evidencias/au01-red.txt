@@ -1,0 +1,237 @@
+# AU-01 RED - testes executados contra o codigo da linha de base (c739705), antes de qualquer correcao
+# git diff --stat app/ requirements*.txt:
+(vazio = codigo intacto)
+tests/test_persistencia.py::test_pt00_ha_cenario_para_toda_rota_de_escrita PASSED [  1%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[login] PASSED [  2%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[login-recusado] PASSED [  3%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[paciente] PASSED [  5%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[profissional] PASSED [  6%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[agenda] PASSED [  7%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[consulta] PASSED [  8%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[cancelamento] PASSED [ 10%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[presenca] PASSED [ 11%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[link-paciente] PASSED [ 12%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[lista-espera] PASSED [ 13%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[aceite] PASSED [ 15%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[recusa] PASSED [ 16%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[lembretes] PASSED [ 17%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[mensagem] PASSED [ 18%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[tarefa] PASSED [ 20%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[carga-teste] PASSED [ 21%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[portal-agendar] PASSED [ 22%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[portal-acao] PASSED [ 23%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[portal-remarcar] PASSED [ 25%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[equipe-remarcar] PASSED [ 26%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[portal-lista] PASSED [ 27%]
+tests/test_persistencia.py::test_pt01_escrita_normal_responde_e_persiste[portal-oferta] PASSED [ 28%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[login] FAILED [ 30%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[login-recusado] FAILED [ 31%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[paciente] FAILED [ 32%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[profissional] FAILED [ 33%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[agenda] FAILED [ 35%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[consulta] FAILED [ 36%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[cancelamento] FAILED [ 37%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[presenca] FAILED [ 38%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[link-paciente] FAILED [ 40%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[lista-espera] FAILED [ 41%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[aceite] FAILED [ 42%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[recusa] FAILED [ 43%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[lembretes] FAILED [ 45%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[mensagem] FAILED [ 46%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[tarefa] FAILED [ 47%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[carga-teste] FAILED [ 48%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-agendar] FAILED [ 50%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-acao] FAILED [ 51%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-remarcar] FAILED [ 52%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[equipe-remarcar] FAILED [ 53%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-lista] FAILED [ 55%]
+tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-oferta] FAILED [ 56%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[login] FAILED [ 57%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[login-recusado] FAILED [ 58%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[paciente] FAILED [ 60%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[profissional] FAILED [ 61%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[agenda] FAILED [ 62%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[consulta] FAILED [ 63%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[cancelamento] FAILED [ 65%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[presenca] FAILED [ 66%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[link-paciente] FAILED [ 67%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[lista-espera] FAILED [ 68%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[aceite] FAILED [ 70%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[recusa] FAILED [ 71%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[lembretes] FAILED [ 72%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[mensagem] FAILED [ 73%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[tarefa] FAILED [ 75%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[carga-teste] FAILED [ 76%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-agendar] FAILED [ 77%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-acao] FAILED [ 78%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-remarcar] FAILED [ 80%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[equipe-remarcar] FAILED [ 81%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-lista] FAILED [ 82%]
+tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-oferta] FAILED [ 83%]
+tests/test_persistencia.py::test_pt04_falha_no_commit_nao_retorna_sucesso[consulta] FAILED [ 85%]
+tests/test_persistencia.py::test_pt04_falha_no_commit_nao_retorna_sucesso[mensagem] FAILED [ 86%]
+tests/test_persistencia.py::test_pt04_falha_no_commit_nao_retorna_sucesso[link-paciente] FAILED [ 87%]
+tests/test_persistencia.py::test_pt05_falha_no_meio_da_transacao_nao_deixa_dados_parciais[consulta] PASSED [ 88%]
+tests/test_persistencia.py::test_pt05_falha_no_meio_da_transacao_nao_deixa_dados_parciais[cancelamento] PASSED [ 90%]
+tests/test_persistencia.py::test_pt05_falha_no_meio_da_transacao_nao_deixa_dados_parciais[equipe-remarcar] PASSED [ 91%]
+tests/test_persistencia.py::test_pt05_falha_no_meio_da_transacao_nao_deixa_dados_parciais[mensagem] PASSED [ 92%]
+tests/test_persistencia.py::test_pt06_volta_a_funcionar_e_repeticao_idempotente_nao_duplica[consulta] FAILED [ 93%]
+tests/test_persistencia.py::test_pt07_bloqueio_curto_e_aguardado_antes_de_responder[consulta] FAILED [ 95%]
+tests/test_persistencia.py::test_pt08_disputa_pela_mesma_vaga[consulta] PASSED [ 96%]
+tests/test_persistencia.py::test_pt09_escritas_simultaneas_em_vagas_diferentes_persistem[consulta] PASSED [ 97%]
+tests/test_persistencia.py::test_pt10_erro_e_registrado_sem_expor_o_token[link-paciente] FAILED [ 98%]
+tests/test_persistencia.py::test_pt11_leitura_com_banco_ocupado_responde_503 FAILED [100%]
+E   AssertionError: esperado 503, veio 200: {"token":"<redigido>","tipo":"Bearer","expira_em":1796979392,"login":"recepcao","nome":"Maria (recepção)","perfil":"recepcao"}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"token":"<redigido>","tipo":"Bearer","expira_em":1796979392,"login":"recepcao","nome":"Maria (recepção)","perfil":"recepcao"}
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 201: {"id":31,"cns":"800000000000001","cpf":null,"nome":"Pessoa Sintética","telefone":"11988880001","canal":"whatsapp","microarea":null,"criado_em":"2027-01-11T08:00:00"}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"id":31,"cns":"800000000000001","cpf":null,"nome":"Pessoa Sintética","telefone":"11988880001","canal":"whatsapp","microarea":null,"criado_em":"2027-01-11T08:00:00"}
+E   AssertionError: esperado 503, veio 201: {"id":4,"nome":"Profissional Sintético","tipo":"medico"}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"id":4,"nome":"Profissional Sintético","tipo":"medico"}
+E   AssertionError: esperado 503, veio 201: {"profissional_id":1,"data":"2027-02-01","vagas_criadas":3,"vagas_ja_existentes":0}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"profissional_id":1,"data":"2027-02-01","vagas_criadas":3,"vagas_ja_existentes":0}
+E   AssertionError: esperado 503, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":30,"paciente":"Teresa Souza Nogueira","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":30,"paciente":"Teresa Souza Nogueira","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>
+E   AssertionError: esperado 503, veio 200: {"consulta":{"id":364,"status":"CANCELADA","inicio":"2027-01-13T09:00:00","fim":"2027-01-13T09:20:00","vaga_id":392,"paciente_id":2,"paciente":"João Pedro Oliveira","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"consulta":{"id":364,"status":"CANCELADA","inicio":"2027-01-13T09:00:00","fim":"2027-01-13T09:20:00","vaga_id":392,"paciente_id":2,"paciente":"João Pedro Oliveira","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>
+E   AssertionError: esperado 503, veio 200: {"id":361,"status":"COMPARECEU","inicio":"2027-01-11T07:30:00","fim":"2027-01-11T08:00:00","vaga_id":361,"paciente_id":11,"paciente":"Luana Martins Dias","profissional":"Enf. Carlos Lima","tipo_profissional":"enfermeiro","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>","pende
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"id":361,"status":"COMPARECEU","inicio":"2027-01-11T07:30:00","fim":"2027-01-11T08:00:00","vaga_id":361,"paciente_id":11,"paciente":"Luana Martins Dias","profissional":"Enf. Carlos Lima","tipo_profissional":"enfermeiro","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>","pende
+E   AssertionError: esperado 503, veio 200: {"id":363,"status":"CONFIRMADA","inicio":"2027-01-13T00:10:00","paciente":"Maria","vaga_oferecida_a_lista_espera":false}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"id":363,"status":"CONFIRMADA","inicio":"2027-01-13T00:10:00","paciente":"Maria","vaga_oferecida_a_lista_espera":false}
+E   AssertionError: esperado 503, veio 201: {"id":11,"paciente_id":30,"tipo_profissional":"dentista","prioridade":3,"entrou_em":"2027-01-11T08:00:00","status":"AGUARDANDO"}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"id":11,"paciente_id":30,"tipo_profissional":"dentista","prioridade":3,"entrou_em":"2027-01-11T08:00:00","status":"AGUARDANDO"}
+E   AssertionError: esperado 503, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-13T11:00:00","fim":"2027-01-13T11:30:00","vaga_id":407,"paciente_id":20,"paciente":"Patrícia Nunes Ribeiro","profissional":"Enf. Carlos Lima","tipo_profissional":"enfermeiro","canal_origem":"remoto","origem_lista_espera":true,"token":"<redigido>
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-13T11:00:00","fim":"2027-01-13T11:30:00","vaga_id":407,"paciente_id":20,"paciente":"Patrícia Nunes Ribeiro","profissional":"Enf. Carlos Lima","tipo_profissional":"enfermeiro","canal_origem":"remoto","origem_lista_espera":true,"token":"<redigido>
+E   AssertionError: esperado 503, veio 200: {"recusada":1,"proxima_oferta":{"id":3,"lista_espera_id":5,"vaga_id":407,"ofertada_em":"2027-01-11T08:00:00","expira_em":"2027-01-11T10:00:00","status":"PENDENTE","paciente":"Gustavo Almeida Dias","inicio":"2027-01-13T11:00:00","profissional":"Enf. Carlos Lima","tipo_profissional":"enfermeiro"}}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"recusada":1,"proxima_oferta":{"id":3,"lista_espera_id":5,"vaga_id":407,"ofertada_em":"2027-01-11T08:00:00","expira_em":"2027-01-11T10:00:00","status":"PENDENTE","paciente":"Gustavo Almeida Dias","inicio":"2027-01-13T11:00:00","profissional":"Enf. Carlos Lima","tipo_profissional":"enfermeiro"}}
+E   AssertionError: esperado 503, veio 200: {"executado_em":"2027-01-11T08:00:00","enviados":[{"lembrete_id":1,"consulta_id":363,"tipo":"48h","canal":"whatsapp","telefone":"(11) *****-0001","telefone_completo":"11999900001","mensagem":"Olá, Maria! Lembrete da UBS Fátima: sua consulta é em 13/01 às 00:10. Responda SIM para confirmar ou NÃO par
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"executado_em":"2027-01-11T08:00:00","enviados":[{"lembrete_id":1,"consulta_id":363,"tipo":"48h","canal":"whatsapp","telefone":"(11) *****-0001","telefone_completo":"11999900001","mensagem":"Olá, Maria! Lembrete da UBS Fátima: sua consulta é em 13/01 às 00:10. Responda SIM para confirmar ou NÃO par
+E   AssertionError: esperado 503, veio 200: {"consulta_id":363,"interpretacao":{"intencao":"confirmar","intencao_provavel":"confirmar","confianca":0.975,"automatico":true,"probabilidades":{"cancelar":0.008,"confirmar":0.975,"outro":0.011,"remarcar":0.006},"modelo":"intencao-v2"},"acao":"CONFIRMOU","resposta_automatica":"Obrigado, Maria! Sua c
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"consulta_id":363,"interpretacao":{"intencao":"confirmar","intencao_provavel":"confirmar","confianca":0.975,"automatico":true,"probabilidades":{"cancelar":0.008,"confirmar":0.975,"outro":0.011,"remarcar":0.006},"modelo":"intencao-v2"},"acao":"CONFIRMOU","resposta_automatica":"Obrigado, Maria! Sua c
+E   AssertionError: esperado 503, veio 200: {"tarefa":{"id":1,"consulta_id":362,"paciente_id":12,"tipo":"LIGAR","motivo":"Sem resposta aos lembretes. Consulta em 11/01 às 11:00.","status":"CONCLUIDA","criada_em":"2027-01-11T08:00:00","concluida_em":"2027-01-11T08:00:00","concluida_por":"recepcao:recepcao","resultado":"nao_atendeu"},"oferta_li
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"tarefa":{"id":1,"consulta_id":362,"paciente_id":12,"tipo":"LIGAR","motivo":"Sem resposta aos lembretes. Consulta em 11/01 às 11:00.","status":"CONCLUIDA","criada_em":"2027-01-11T08:00:00","concluida_em":"2027-01-11T08:00:00","concluida_por":"recepcao:recepcao","resultado":"nao_atendeu"},"oferta_li
+E   AssertionError: esperado 503, veio 200: {"profissionais":3,"pacientes":30,"consultas_historicas":360,"vagas_futuras":78,"lista_espera":9,"tarefas_abertas":3,"ofertas_pendentes":1,"dica":"Em Lembretes e IA, gere uma prévia e responda como a paciente; depois cancele a consulta de 13/01 às 09:00 e veja a vaga ir para a lista de espera."}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"profissionais":3,"pacientes":30,"consultas_historicas":360,"vagas_futuras":78,"lista_espera":9,"tarefas_abertas":3,"ofertas_pendentes":1,"dica":"Em Lembretes e IA, gere uma prévia e responda como a paciente; depois cancele a consulta de 13/01 às 09:00 e veja a vaga ir para a lista de espera."}
+E   AssertionError: esperado 503, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"remoto","origem_lista_espera":false,"pendente_confirmacao":false}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"remoto","origem_lista_espera":false,"pendente_confirmacao":false}
+E   AssertionError: esperado 503, veio 200: {"id":363,"status":"CONFIRMADA","inicio":"2027-01-13T00:10:00","fim":"2027-01-13T00:30:00","vaga_id":441,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"remoto","origem_lista_espera":false,"pendente_confirmacao":false}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"id":363,"status":"CONFIRMADA","inicio":"2027-01-13T00:10:00","fim":"2027-01-13T00:30:00","vaga_id":441,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"remoto","origem_lista_espera":false,"pendente_confirmacao":false}
+E   AssertionError: esperado 503, veio 200: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T08:00:00","fim":"2027-01-12T08:20:00","vaga_id":363,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"remoto","origem_lista_espera":false,"pendente_confirmacao":false}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T08:00:00","fim":"2027-01-12T08:20:00","vaga_id":363,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"remoto","origem_lista_espera":false,"pendente_confirmacao":false}
+E   AssertionError: esperado 503, veio 200: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T08:00:00","fim":"2027-01-12T08:20:00","vaga_id":363,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"recepcao","origem_lista_espera":false,"pendente_confirmacao":false}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T08:00:00","fim":"2027-01-12T08:20:00","vaga_id":363,"paciente_id":1,"paciente":"Maria Aparecida Santos","profissional":"Dra. Ana Souza","tipo_profissional":"medico","canal_origem":"recepcao","origem_lista_espera":false,"pendente_confirmacao":false}
+E   AssertionError: esperado 503, veio 201: {"id":11,"paciente_id":1,"tipo_profissional":"dentista","prioridade":3,"entrou_em":"2027-01-11T08:00:00","status":"AGUARDANDO"}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 201: {"id":11,"paciente_id":1,"tipo_profissional":"dentista","prioridade":3,"entrou_em":"2027-01-11T08:00:00","status":"AGUARDANDO"}
+E   AssertionError: esperado 503, veio 200: {"status":"RECUSADA"}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 200: {"status":"RECUSADA"}
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+E   AssertionError: esperado 500, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":30,"paciente":"Teresa Souza Nogueira","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 500, veio 201: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":30,"paciente":"Teresa Souza Nogueira","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>
+E   AssertionError: esperado 500, veio 200: {"consulta_id":363,"interpretacao":{"intencao":"confirmar","intencao_provavel":"confirmar","confianca":0.975,"automatico":true,"probabilidades":{"cancelar":0.008,"confirmar":0.975,"outro":0.011,"remarcar":0.006},"modelo":"intencao-v2"},"acao":"CONFIRMOU","resposta_automatica":"Obrigado, Maria! Sua c
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 500, veio 200: {"consulta_id":363,"interpretacao":{"intencao":"confirmar","intencao_provavel":"confirmar","confianca":0.975,"automatico":true,"probabilidades":{"cancelar":0.008,"confirmar":0.975,"outro":0.011,"remarcar":0.006},"modelo":"intencao-v2"},"acao":"CONFIRMOU","resposta_automatica":"Obrigado, Maria! Sua c
+E   AssertionError: esperado 500, veio 200: {"id":363,"status":"CONFIRMADA","inicio":"2027-01-13T00:10:00","paciente":"Maria","vaga_oferecida_a_lista_espera":false}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 500, veio 200: {"id":363,"status":"CONFIRMADA","inicio":"2027-01-13T00:10:00","paciente":"Maria","vaga_oferecida_a_lista_espera":false}
+E   AssertionError: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":30,"paciente":"Teresa Souza Nogueira","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>","pendente_confirmacao":false}
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:313: AssertionError: {"id":368,"status":"AGENDADA","inicio":"2027-01-12T13:00:00","fim":"2027-01-12T13:40:00","vaga_id":383,"paciente_id":30,"paciente":"Teresa Souza Nogueira","profissional":"Dr. Paulo Reis","tipo_profissional":"dentista","canal_origem":"recepcao","origem_lista_espera":false,"token":"<redigido>","pendente_confirmacao":false}
+E   AssertionError: respondeu em 0.02s, antes de o COMMIT ser possível
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:339: AssertionError: respondeu em 0.02s, antes de o COMMIT ser possível
+E   AssertionError: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:378: AssertionError: Internal Server Error
+E   AssertionError: esperado 503, veio 500: Internal Server Error
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_persistencia.py:223: AssertionError: esperado 503, veio 500: Internal Server Error
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[login]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[login-recusado]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[paciente]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[profissional]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[agenda]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[consulta]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[cancelamento]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[presenca]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[link-paciente]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[lista-espera]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[aceite]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[recusa]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[lembretes]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[mensagem]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[tarefa]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[carga-teste]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-agendar]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-acao]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-remarcar]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[equipe-remarcar]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-lista]
+FAILED tests/test_persistencia.py::test_pt02_commit_bloqueado_nao_vira_sucesso[portal-oferta]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[login]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[login-recusado]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[paciente]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[profissional]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[agenda]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[consulta]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[cancelamento]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[presenca]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[link-paciente]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[lista-espera]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[aceite]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[recusa]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[lembretes]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[mensagem]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[tarefa]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[carga-teste]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-agendar]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-acao]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-remarcar]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[equipe-remarcar]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-lista]
+FAILED tests/test_persistencia.py::test_pt03_outro_escritor_gera_503[portal-oferta]
+FAILED tests/test_persistencia.py::test_pt04_falha_no_commit_nao_retorna_sucesso[consulta]
+FAILED tests/test_persistencia.py::test_pt04_falha_no_commit_nao_retorna_sucesso[mensagem]
+FAILED tests/test_persistencia.py::test_pt04_falha_no_commit_nao_retorna_sucesso[link-paciente]
+FAILED tests/test_persistencia.py::test_pt06_volta_a_funcionar_e_repeticao_idempotente_nao_duplica[consulta]
+FAILED tests/test_persistencia.py::test_pt07_bloqueio_curto_e_aguardado_antes_de_responder[consulta]
+FAILED tests/test_persistencia.py::test_pt10_erro_e_registrado_sem_expor_o_token[link-paciente]
+FAILED tests/test_persistencia.py::test_pt11_leitura_com_banco_ocupado_responde_503
+================== 51 failed, 29 passed in 152.03s (0:02:32) ==================

@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from . import regras as R
 from .auth import exige
-from .main import get_db, relogio
+from .main import BANCO, relogio
 
 router = APIRouter(prefix="/fhir", tags=["FHIR R4"])
 FHIR_JSON = "application/fhir+json"
@@ -116,25 +116,25 @@ def metadata(agora=Depends(relogio)):
 
 
 @router.get("/Patient/{pid}", summary="Paciente")
-def ler_patient(pid: int, con=Depends(get_db), _u=Depends(LEITORES)):
+def ler_patient(pid: int, con=BANCO, _u=Depends(LEITORES)):
     p = con.execute("SELECT * FROM pacientes WHERE id = ?", (pid,)).fetchone()
     return resposta(patient(p)) if p else nao_encontrado("Patient", str(pid))
 
 
 @router.get("/Practitioner/{pid}", summary="Profissional")
-def ler_practitioner(pid: int, con=Depends(get_db), _u=Depends(LEITORES)):
+def ler_practitioner(pid: int, con=BANCO, _u=Depends(LEITORES)):
     pr = con.execute("SELECT * FROM profissionais WHERE id = ?", (pid,)).fetchone()
     return resposta(practitioner(pr)) if pr else nao_encontrado("Practitioner", str(pid))
 
 
 @router.get("/Schedule/{sid}", summary="Agenda do profissional")
-def ler_schedule(sid: int, con=Depends(get_db), _u=Depends(LEITORES)):
+def ler_schedule(sid: int, con=BANCO, _u=Depends(LEITORES)):
     pr = con.execute("SELECT * FROM profissionais WHERE id = ?", (sid,)).fetchone()
     return resposta(schedule(pr)) if pr else nao_encontrado("Schedule", str(sid))
 
 
 @router.get("/Slot", summary="Vagas de um dia (busca por date)")
-def buscar_slot(date: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=Depends(get_db), _u=Depends(LEITORES)):
+def buscar_slot(date: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANCO, _u=Depends(LEITORES)):
     rows = con.execute(
         """SELECT v.*, EXISTS (SELECT 1 FROM consultas c WHERE c.vaga_id = v.id
                                 AND c.status IN ('AGENDADA','CONFIRMADA')) AS ocupada,
@@ -144,7 +144,7 @@ def buscar_slot(date: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=Depe
 
 
 @router.get("/Appointment/{aid}", summary="Consulta")
-def ler_appointment(aid: str, con=Depends(get_db), _u=Depends(LEITORES)):
+def ler_appointment(aid: str, con=BANCO, _u=Depends(LEITORES)):
     if aid.startswith("espera-") and aid[7:].isdigit():
         le = con.execute("SELECT le.*, p.nome AS paciente FROM lista_espera le JOIN pacientes p ON p.id = le.paciente_id "
                          "WHERE le.id = ?", (int(aid[7:]),)).fetchone()
@@ -157,7 +157,7 @@ def ler_appointment(aid: str, con=Depends(get_db), _u=Depends(LEITORES)):
 
 @router.get("/Appointment", summary="Consultas de um dia (date) ou lista de espera (status=waitlist)")
 def buscar_appointment(date: str | None = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"), status: str | None = None,
-                       con=Depends(get_db), _u=Depends(LEITORES)):
+                       con=BANCO, _u=Depends(LEITORES)):
     if status == "waitlist":
         rows = con.execute("SELECT le.*, p.nome AS paciente FROM lista_espera le JOIN pacientes p ON p.id = le.paciente_id "
                            "WHERE le.status IN ('AGUARDANDO','OFERTADO') ORDER BY le.prioridade, le.entrou_em").fetchall()

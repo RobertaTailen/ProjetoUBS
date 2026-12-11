@@ -49,6 +49,12 @@ def get_db(request: Request):
         con.close()
 
 
+# AU-01: scope="function" encerra a dependência (COMMIT ou ROLLBACK) ANTES de a resposta ser
+# enviada. No escopo padrão ("request") o COMMIT acontecia depois do envio, e uma falha nele
+# deixava o cliente com um "sucesso" que não existia no banco. Toda rota deve usar BANCO.
+BANCO = Depends(get_db, scope="function")
+
+
 def ator_de(*perfis: str):
     """Dependência que exige um dos perfis e devolve o ator para a auditoria (RF-060)."""
     dep = exige(*perfis)
@@ -144,6 +150,23 @@ async def _erro_negocio(request: Request, exc: ErroNegocio):
 async def _erro_validacao(request: Request, exc: RequestValidationError):
     detalhes = [f"{'.'.join(str(p) for p in e['loc'][1:])}: {e['msg']}" for e in exc.errors()]
     return problema(422, "dados-invalidos", "Dados inválidos", "; ".join(detalhes), request.url.path)
+
+
+@app.exception_handler(sqlite3.Error)
+async def _erro_banco(request: Request, exc: sqlite3.Error):
+    """AU-01: a transação não foi gravada; responde falha sem expor detalhes internos."""
+    codigo = getattr(exc, "sqlite_errorcode", None)
+    ocupado = codigo is not None and codigo & 0xFF in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+    rota = getattr(request.scope.get("route"), "path", "?")  # molde, nunca o caminho: ele pode ter token
+    log.error("Falha no banco em %s %s (%s)", request.method, rota,
+              getattr(exc, "sqlite_errorname", type(exc).__name__), exc_info=exc)
+    if ocupado:
+        resposta = problema(503, "banco-indisponivel", "Serviço temporariamente indisponível",
+                            "A operação não foi concluída. Tente novamente em instantes.", request.url.path)
+        resposta.headers["Retry-After"] = "5"
+        return resposta
+    return problema(500, "falha-no-banco", "Falha ao acessar os dados",
+                    "A operação não foi concluída.", request.url.path)
 
 
 @app.middleware("http")
@@ -383,7 +406,7 @@ API = "/api/v1"
 # ---------------------------------------------------------------- rotas: autenticação
 
 @app.post(f"{API}/auth/login", tags=["Autenticação"], summary="Autenticar usuário")
-def login(dados: LoginIn, con=Depends(get_db), agora=Depends(relogio)):
+def login(dados: LoginIn, con=BANCO, agora=Depends(relogio)):
     u = con.execute("SELECT * FROM usuarios WHERE login = ?", (dados.login,)).fetchone()
     if u is None or not confere_senha(dados.senha, u["senha_hash"], u["sal"]):
         auditar(con, agora, f"anonimo:{dados.login[:30]}", "LOGIN_FALHOU", "usuario", None)
@@ -402,7 +425,7 @@ def eu(usuario: Usuario = Depends(usuario_atual)):
 # ---------------------------------------------------------------- rotas: cadastros
 
 @app.post(f"{API}/pacientes", status_code=201, tags=["Cadastros"], summary="Cadastrar paciente")
-def criar_paciente(dados: PacienteIn, response: Response, con=Depends(get_db),
+def criar_paciente(dados: PacienteIn, response: Response, con=BANCO,
                    agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
     try:
         cur = con.execute(
@@ -417,7 +440,7 @@ def criar_paciente(dados: PacienteIn, response: Response, con=Depends(get_db),
 
 
 @app.get(f"{API}/pacientes", tags=["Cadastros"], summary="Buscar pacientes por nome, CNS ou CPF")
-def listar_pacientes(busca: str = "", limit: int = Query(50, le=200), con=Depends(get_db), _u=Depends(SO_EQUIPE)):
+def listar_pacientes(busca: str = "", limit: int = Query(50, le=200), con=BANCO, _u=Depends(SO_EQUIPE)):
     termo = f"%{busca}%"
     rows = con.execute(
         "SELECT * FROM pacientes WHERE nome LIKE ? OR cns LIKE ? OR cpf LIKE ? ORDER BY nome LIMIT ?",
@@ -427,26 +450,26 @@ def listar_pacientes(busca: str = "", limit: int = Query(50, le=200), con=Depend
 
 
 @app.get(f"{API}/pacientes/{{paciente_id}}", tags=["Cadastros"], summary="Ler paciente")
-def ler_paciente(paciente_id: int, con=Depends(get_db), _u=Depends(SO_EQUIPE)):
+def ler_paciente(paciente_id: int, con=BANCO, _u=Depends(SO_EQUIPE)):
     return dict(obter(con, "pacientes", paciente_id, "paciente"))
 
 
 @app.post(f"{API}/profissionais", status_code=201, tags=["Cadastros"], summary="Cadastrar profissional")
-def criar_profissional(dados: ProfissionalIn, con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_GERENTE)):
+def criar_profissional(dados: ProfissionalIn, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_GERENTE)):
     cur = con.execute("INSERT INTO profissionais (nome, tipo) VALUES (?,?)", (dados.nome, dados.tipo))
     auditar(con, agora, ator, "CADASTRAR", "profissional", cur.lastrowid)
     return dict(obter(con, "profissionais", cur.lastrowid, "profissional"))
 
 
 @app.get(f"{API}/profissionais", tags=["Cadastros"], summary="Listar profissionais")
-def listar_profissionais(con=Depends(get_db), _u=Depends(SO_EQUIPE)):
+def listar_profissionais(con=BANCO, _u=Depends(SO_EQUIPE)):
     return [dict(r) for r in con.execute("SELECT * FROM profissionais ORDER BY nome")]
 
 
 # ---------------------------------------------------------------- rotas: agenda e vagas
 
 @app.post(f"{API}/agendas", status_code=201, tags=["Agenda"], summary="Abrir agenda e gerar vagas")
-def abrir_agenda(dados: AgendaIn, con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_GERENTE)):
+def abrir_agenda(dados: AgendaIn, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_GERENTE)):
     obter(con, "profissionais", dados.profissional_id, "profissional")
     try:
         vagas = R.gerar_vagas(dados.data, dados.inicio, dados.fim, dados.duracao_min)
@@ -468,7 +491,7 @@ def abrir_agenda(dados: AgendaIn, con=Depends(get_db), agora=Depends(relogio), a
 @app.get(f"{API}/vagas", tags=["Agenda"], summary="Listar vagas")
 def listar_vagas(data: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
                  tipo: str | None = Query(None, pattern="^(medico|enfermeiro|dentista)$"),
-                 livres: bool = True, con=Depends(get_db), agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
+                 livres: bool = True, con=BANCO, agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
     rows = con.execute(
         """SELECT v.*, pr.nome AS profissional, pr.tipo,
                   EXISTS (SELECT 1 FROM consultas c WHERE c.vaga_id = v.id
@@ -493,7 +516,7 @@ def listar_vagas(data: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
 # ---------------------------------------------------------------- rotas: consultas
 
 @app.post(f"{API}/consultas", status_code=201, tags=["Consultas"], summary="Agendar consulta")
-def agendar(dados: ConsultaIn, response: Response, con=Depends(get_db), agora=Depends(relogio),
+def agendar(dados: ConsultaIn, response: Response, con=BANCO, agora=Depends(relogio),
             ator=Depends(ATOR_EQUIPE),
             idempotency_key: str | None = Header(None, description="Repetir com a mesma chave não duplica")):
     consulta_id, criada = criar_consulta(con, vaga_id=dados.vaga_id, paciente_id=dados.paciente_id,
@@ -507,7 +530,7 @@ def agendar(dados: ConsultaIn, response: Response, con=Depends(get_db), agora=De
 
 @app.get(f"{API}/consultas", tags=["Consultas"], summary="Consultar agenda do dia")
 def listar_consultas(data: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), status: str | None = None,
-                     pendentes: bool = False, con=Depends(get_db), agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
+                     pendentes: bool = False, con=BANCO, agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
     rows = con.execute(CONSULTA_SQL + " WHERE substr(v.inicio,1,10) = ? AND (? IS NULL OR c.status = ?)"
                        " ORDER BY v.inicio", (data, status, status)).fetchall()
     itens = [consulta_json(r, agora) for r in rows]
@@ -515,13 +538,13 @@ def listar_consultas(data: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), sta
 
 
 @app.get(f"{API}/consultas/{{consulta_id}}", tags=["Consultas"], summary="Ler consulta")
-def ler(consulta_id: int, con=Depends(get_db), agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
+def ler(consulta_id: int, con=BANCO, agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
     return consulta_json(ler_consulta(con, consulta_id), agora)
 
 
 @app.post(f"{API}/consultas/{{consulta_id}}/cancelamento", tags=["Consultas"],
           summary="Cancelar consulta e liberar vaga")
-def cancelar(consulta_id: int, con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
+def cancelar(consulta_id: int, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
     oferta_id = cancelar_consulta(con, consulta_id, agora, ator)
     return {"consulta": consulta_json(ler_consulta(con, consulta_id), agora),
             "oferta_lista_espera": oferta_json(con, oferta_id) if oferta_id else None}
@@ -529,7 +552,7 @@ def cancelar(consulta_id: int, con=Depends(get_db), agora=Depends(relogio), ator
 
 @app.post(f"{API}/consultas/{{consulta_id}}/presenca", tags=["Consultas"],
           summary="Registrar presença ou falta")
-def registrar_presenca(consulta_id: int, dados: PresencaIn, con=Depends(get_db),
+def registrar_presenca(consulta_id: int, dados: PresencaIn, con=BANCO,
                        agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
     c = ler_consulta(con, consulta_id)
     novo = R.COMPARECEU if dados.compareceu else R.FALTOU
@@ -546,7 +569,7 @@ def registrar_presenca(consulta_id: int, dados: PresencaIn, con=Depends(get_db),
 
 @app.post(f"{API}/confirmacoes/{{token}}", tags=["Paciente"],
           summary="Confirmar ou cancelar consulta pelo link")
-def responder_lembrete(token: str, dados: RespostaLembreteIn, con=Depends(get_db), agora=Depends(relogio)):
+def responder_lembrete(token: str, dados: RespostaLembreteIn, con=BANCO, agora=Depends(relogio)):
     row = con.execute("SELECT id, status FROM consultas WHERE token = ?", (token,)).fetchone()
     if row is None:
         raise ErroNegocio(404, "link-invalido", "Link inválido", "Este link de confirmação não existe.")
@@ -568,7 +591,7 @@ def responder_lembrete(token: str, dados: RespostaLembreteIn, con=Depends(get_db
 
 
 @app.get(f"{API}/confirmacoes/{{token}}", tags=["Paciente"], summary="Dados mínimos da consulta para a tela do link")
-def ver_link(token: str, con=Depends(get_db), agora=Depends(relogio)):
+def ver_link(token: str, con=BANCO, agora=Depends(relogio)):
     row = con.execute("SELECT id FROM consultas WHERE token = ?", (token,)).fetchone()
     if row is None:
         raise ErroNegocio(404, "link-invalido", "Link inválido", "Este link de confirmação não existe.")
@@ -580,7 +603,7 @@ def ver_link(token: str, con=Depends(get_db), agora=Depends(relogio)):
 # ---------------------------------------------------------------- rotas: lista de espera
 
 @app.post(f"{API}/lista-espera", status_code=201, tags=["Lista de espera"], summary="Entrar na lista de espera")
-def entrar_lista(dados: ListaEsperaIn, con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
+def entrar_lista(dados: ListaEsperaIn, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
     obter(con, "pacientes", dados.paciente_id, "paciente")
     ja = con.execute(
         "SELECT 1 FROM lista_espera WHERE paciente_id = ? AND tipo_profissional = ? "
@@ -598,7 +621,7 @@ def entrar_lista(dados: ListaEsperaIn, con=Depends(get_db), agora=Depends(relogi
 
 
 @app.get(f"{API}/lista-espera", tags=["Lista de espera"], summary="Ver a lista, na ordem de atendimento (RN-06)")
-def ver_lista(tipo: str | None = None, con=Depends(get_db), _u=Depends(SO_EQUIPE)):
+def ver_lista(tipo: str | None = None, con=BANCO, _u=Depends(SO_EQUIPE)):
     rows = con.execute(
         """SELECT le.*, p.nome AS paciente,
                   (SELECT o.id FROM ofertas o WHERE o.lista_espera_id = le.id AND o.status = 'PENDENTE') AS oferta_id
@@ -611,7 +634,7 @@ def ver_lista(tipo: str | None = None, con=Depends(get_db), _u=Depends(SO_EQUIPE
 
 
 @app.get(f"{API}/ofertas/{{oferta_id}}", tags=["Lista de espera"], summary="Ler oferta")
-def ler_oferta(oferta_id: int, con=Depends(get_db), _u=Depends(SO_EQUIPE)):
+def ler_oferta(oferta_id: int, con=BANCO, _u=Depends(SO_EQUIPE)):
     o = oferta_json(con, oferta_id)
     if o is None:
         raise ErroNegocio(404, "oferta-nao-encontrada", "Oferta não encontrada", f"Oferta {oferta_id} não existe.")
@@ -628,7 +651,7 @@ def _oferta_pendente(con, oferta_id, agora):
 
 @app.post(f"{API}/ofertas/{{oferta_id}}/aceite", status_code=201, tags=["Lista de espera"],
           summary="Aceitar vaga oferecida")
-def aceitar_oferta(oferta_id: int, con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
+def aceitar_oferta(oferta_id: int, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
     o = _oferta_pendente(con, oferta_id, agora)
     le = obter(con, "lista_espera", o["lista_espera_id"], "registro")
     consulta_id, _ = criar_consulta(con, vaga_id=o["vaga_id"], paciente_id=le["paciente_id"],
@@ -641,7 +664,7 @@ def aceitar_oferta(oferta_id: int, con=Depends(get_db), agora=Depends(relogio), 
 
 @app.post(f"{API}/ofertas/{{oferta_id}}/recusa", tags=["Lista de espera"],
           summary="Recusar vaga oferecida e notificar próximo da fila")
-def recusar_oferta(oferta_id: int, con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
+def recusar_oferta(oferta_id: int, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_EQUIPE)):
     o = _oferta_pendente(con, oferta_id, agora)
     con.execute("UPDATE ofertas SET status = 'RECUSADA' WHERE id = ?", (oferta_id,))
     con.execute("UPDATE lista_espera SET status = 'AGUARDANDO' WHERE id = ?", (o["lista_espera_id"],))
@@ -654,7 +677,7 @@ def recusar_oferta(oferta_id: int, con=Depends(get_db), agora=Depends(relogio), 
 
 @app.post(f"{API}/jobs/lembretes", tags=["Lembretes"],
           summary="Processar lembretes vencidos e ofertas expiradas")
-def processar_lembretes(con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_JOB)):
+def processar_lembretes(con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_JOB)):
     """Registra lembretes vencidos no ambiente de teste; não envia mensagens."""
     expiradas = expirar_ofertas(con, agora, ator)
     base = os.environ.get("AGENDAUBS_URL", "http://localhost:8000")
@@ -699,7 +722,7 @@ def processar_lembretes(con=Depends(get_db), agora=Depends(relogio), ator=Depend
 
 
 @app.get(f"{API}/lembretes", tags=["Lembretes"], summary="Lembretes de uma consulta")
-def listar_lembretes(consulta_id: int, con=Depends(get_db), _u=Depends(SO_EQUIPE)):
+def listar_lembretes(consulta_id: int, con=BANCO, _u=Depends(SO_EQUIPE)):
     return [dict(r) for r in con.execute(
         "SELECT * FROM lembretes WHERE consulta_id = ? ORDER BY programado_para", (consulta_id,))]
 
@@ -708,7 +731,7 @@ def listar_lembretes(consulta_id: int, con=Depends(get_db), _u=Depends(SO_EQUIPE
 
 @app.post(f"{API}/mensagens/recebidas", tags=["IA e tarefas"],
           summary="Interpretar resposta do paciente ou abrir tarefa para a recepção")
-def mensagem_recebida(dados: MensagemRecebidaIn, con=Depends(get_db), agora=Depends(relogio), ator=Depends(ATOR_CANAL)):
+def mensagem_recebida(dados: MensagemRecebidaIn, con=BANCO, agora=Depends(relogio), ator=Depends(ATOR_CANAL)):
     """Recebe respostas no ambiente de teste; não há conexão com provedor de mensagens."""
     alvos = con.execute(
         """SELECT c.id, c.paciente_id, c.status, v.inicio, p.nome FROM consultas c
@@ -766,7 +789,7 @@ def mensagem_recebida(dados: MensagemRecebidaIn, con=Depends(get_db), agora=Depe
 
 
 @app.get(f"{API}/tarefas", tags=["IA e tarefas"], summary="Consultar tarefas da recepção")
-def listar_tarefas(status: str = Query("ABERTA", pattern="^(ABERTA|CONCLUIDA)$"), con=Depends(get_db),
+def listar_tarefas(status: str = Query("ABERTA", pattern="^(ABERTA|CONCLUIDA)$"), con=BANCO,
                    agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
     rows = con.execute(
         """SELECT t.*, p.nome AS paciente, p.telefone, v.inicio, c.status AS status_consulta,
@@ -782,7 +805,7 @@ def listar_tarefas(status: str = Query("ABERTA", pattern="^(ABERTA|CONCLUIDA)$")
 
 @app.post(f"{API}/tarefas/{{tarefa_id}}/conclusao", tags=["IA e tarefas"],
           summary="Registrar resultado do contato")
-def concluir_tarefa(tarefa_id: int, dados: ConclusaoTarefaIn, con=Depends(get_db), agora=Depends(relogio),
+def concluir_tarefa(tarefa_id: int, dados: ConclusaoTarefaIn, con=BANCO, agora=Depends(relogio),
                     ator=Depends(ATOR_EQUIPE)):
     t = obter(con, "tarefas", tarefa_id, "tarefa")
     if t["status"] != "ABERTA":
@@ -815,7 +838,7 @@ def _periodo(inicio: str, fim: str):
 
 @app.get(f"{API}/indicadores", tags=["Gestão"], summary="Consultar indicadores")
 def indicadores(inicio: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
-                fim: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=Depends(get_db), _u=Depends(SO_GERENTE)):
+                fim: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANCO, _u=Depends(SO_GERENTE)):
     a, b = _periodo(inicio, fim)
     rows = con.execute(CONSULTA_SQL + " WHERE v.inicio BETWEEN ? AND ?", (a, b)).fetchall()
     pres = sum(r["status"] == R.COMPARECEU for r in rows)
@@ -862,7 +885,7 @@ def _indicadores_ia(con, a, b) -> dict:
 
 @app.get(f"{API}/faltosos", tags=["Gestão"], summary="Consultar faltas por região ou bairro")
 def faltosos(inicio: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
-             fim: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=Depends(get_db), _u=Depends(GERENTE_OU_ACS)):
+             fim: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"), con=BANCO, _u=Depends(GERENTE_OU_ACS)):
     a, b = _periodo(inicio, fim)
     rows = con.execute(CONSULTA_SQL + " WHERE c.status = 'FALTOU' AND v.inicio BETWEEN ? AND ? ORDER BY v.inicio",
                        (a, b)).fetchall()
@@ -876,7 +899,7 @@ def faltosos(inicio: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
 
 @app.get(f"{API}/auditoria", tags=["Gestão"], summary="Consultar trilha de auditoria")
 def ver_auditoria(entidade: str | None = None, entidade_id: int | None = None,
-                  limit: int = Query(100, le=500), con=Depends(get_db), _u=Depends(SO_GERENTE)):
+                  limit: int = Query(100, le=500), con=BANCO, _u=Depends(SO_GERENTE)):
     rows = con.execute(
         "SELECT * FROM auditoria WHERE (? IS NULL OR entidade = ?) AND (? IS NULL OR entidade_id = ?) "
         "ORDER BY id DESC LIMIT ?", (entidade, entidade, entidade_id, entidade_id, limit),
@@ -887,7 +910,7 @@ def ver_auditoria(entidade: str | None = None, entidade_id: int | None = None,
 # ---------------------------------------------------------------- base de teste e front-end
 
 @app.post(f"{API}/demo/seed", tags=["Base de teste"], summary="Carregar dados fictícios de teste")
-def demo_seed(con=Depends(get_db), agora=Depends(relogio)):
+def demo_seed(con=BANCO, agora=Depends(relogio)):
     if os.environ.get("AGENDAUBS_DEMO", "1") == "0":
         raise ErroNegocio(403, "base-teste-desligada", "Base de teste desativada", "AGENDAUBS_DEMO=0")
     from .seed import popular
@@ -897,7 +920,7 @@ def demo_seed(con=Depends(get_db), agora=Depends(relogio)):
     return popular(con, agora)
 
 
-from .fhir import router as fhir_router  # noqa: E402  (precisa de get_db e relogio definidos acima)
+from .fhir import router as fhir_router  # noqa: E402  (precisa de BANCO e relogio definidos acima)
 
 from .portal import router as portal_router
 app.include_router(portal_router)

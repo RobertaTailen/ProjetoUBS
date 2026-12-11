@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 from . import regras as R
 from .auth import Usuario, exige
-from .main import (ErroNegocio, get_db, relogio, CONSULTA_SQL, consulta_json, ler_consulta,
+from .main import (ErroNegocio, BANCO, relogio, CONSULTA_SQL, consulta_json, ler_consulta,
                    obter, criar_consulta, cancelar_consulta, confirmar_consulta, fechar_tarefas_da_consulta,
                    auditar, dt, listar_vagas, entrar_lista, aceitar_oferta, recusar_oferta)
 from .schemas import TipoProfissional, ListaEsperaIn
@@ -60,22 +60,22 @@ def remarcar_consulta(con, cid, vaga_id, agora, ator):
     return nova,oferta
 
 @router.get('/portal/consultas')
-def minhas(con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def minhas(con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     rows=con.execute(CONSULTA_SQL+' WHERE c.paciente_id=? ORDER BY v.inicio DESC',(vinculo(con,u,'paciente_id'),)).fetchall()
     return [publico(c,agora) for c in rows]
 
 @router.get('/portal/vagas')
-def vagas(data:str=Query(...,pattern=r'^\d{4}-\d{2}-\d{2}$'),tipo:TipoProfissional|None=None,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def vagas(data:str=Query(...,pattern=r'^\d{4}-\d{2}-\d{2}$'),tipo:TipoProfissional|None=None,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     vinculo(con,u,'paciente_id')
     return listar_vagas(data,tipo,True,con,agora,u)
 
 @router.post('/portal/consultas',status_code=201)
-def agendar(d:VagaIn,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def agendar(d:VagaIn,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     cid,_=criar_consulta(con,vaga_id=d.vaga_id,paciente_id=vinculo(con,u,'paciente_id'),canal_origem='remoto',agora=agora,ator=u.ator)
     return publico(ler_consulta(con,cid),agora)
 
 @router.post('/portal/consultas/{cid}/acao')
-def acao(cid:int,d:AcaoIn,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def acao(cid:int,d:AcaoIn,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     c=propria(con,u,cid)
     if dt(c['inicio'])<=agora or d.acao not in ('confirmar','cancelar'):
         raise ErroNegocio(422,'acao-invalida','Ação indisponível','Escolha uma consulta futura e uma ação válida.')
@@ -87,29 +87,29 @@ def acao(cid:int,d:AcaoIn,con=Depends(get_db),agora=Depends(relogio),u:Usuario=D
     return publico(ler_consulta(con,cid),agora)
 
 @router.post('/portal/consultas/{cid}/remarcacao')
-def remarcar(cid:int,d:VagaIn,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def remarcar(cid:int,d:VagaIn,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     propria(con,u,cid)
     nova,_=remarcar_consulta(con,cid,d.vaga_id,agora,u.ator)
     return publico(ler_consulta(con,nova),agora)
 
 @router.post('/consultas/{cid}/remarcacao')
-def remarcar_equipe(cid:int,d:VagaIn,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(equipe)):
+def remarcar_equipe(cid:int,d:VagaIn,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(equipe)):
     nova,_=remarcar_consulta(con,cid,d.vaga_id,agora,u.ator)
     return publico(ler_consulta(con,nova),agora)
 
 @router.get('/portal/lista-espera')
-def lista(con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def lista(con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     pid=vinculo(con,u,'paciente_id')
     return [dict(r) for r in con.execute('''SELECT le.id,le.tipo_profissional,le.status,o.id AS oferta_id,o.expira_em,v.inicio
         FROM lista_espera le LEFT JOIN ofertas o ON o.lista_espera_id=le.id AND o.status='PENDENTE' AND o.expira_em>?
         LEFT JOIN vagas v ON v.id=o.vaga_id WHERE le.paciente_id=? AND le.status IN ('AGUARDANDO','OFERTADO')''',(agora.isoformat(),pid))]
 
 @router.post('/portal/lista-espera',status_code=201)
-def entrar(d:TipoIn,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def entrar(d:TipoIn,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     return entrar_lista(ListaEsperaIn(paciente_id=vinculo(con,u,'paciente_id'),tipo_profissional=d.tipo_profissional,prioridade=3),con,agora,u.ator)
 
 @router.post('/portal/ofertas/{oid}/{acao}')
-def oferta(oid:int,acao:str,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def oferta(oid:int,acao:str,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     row=con.execute('SELECT le.paciente_id FROM ofertas o JOIN lista_espera le ON le.id=o.lista_espera_id WHERE o.id=?',(oid,)).fetchone()
     if not row or row['paciente_id']!=vinculo(con,u,'paciente_id'):
         raise ErroNegocio(404,'oferta-nao-encontrada','Oferta indisponível','Oferta não encontrada.')
@@ -120,12 +120,12 @@ def oferta(oid:int,acao:str,con=Depends(get_db),agora=Depends(relogio),u:Usuario
     raise ErroNegocio(422,'acao-invalida','Ação inválida','Use aceite ou recusa.')
 
 @router.get('/profissional/agenda')
-def agenda_prof(data:str=Query(...,pattern=r'^\d{4}-\d{2}-\d{2}$'),con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(profissional)):
+def agenda_prof(data:str=Query(...,pattern=r'^\d{4}-\d{2}-\d{2}$'),con=BANCO,agora=Depends(relogio),u:Usuario=Depends(profissional)):
     ident=vinculo(con,u,'profissional_id')
     return [publico(c,agora) for c in con.execute(CONSULTA_SQL+' WHERE v.profissional_id=? AND substr(v.inicio,1,10)=? ORDER BY v.inicio',(ident,data))]
 
 @router.post('/portal/assistente')
-def assistente(d:PerguntaIn,con=Depends(get_db),agora=Depends(relogio),u:Usuario=Depends(paciente)):
+def assistente(d:PerguntaIn,con=BANCO,agora=Depends(relogio),u:Usuario=Depends(paciente)):
     orientacao=orientar(d.texto)
     if orientacao['modo']=='seguranca':
         return orientacao
