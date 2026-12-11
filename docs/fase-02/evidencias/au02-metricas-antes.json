@@ -1,0 +1,99 @@
+{
+ "exemplos": 120,
+ "classificador": {
+  "acuracia": 0.675,
+  "por_classe": {
+   "confirmar": {
+    "precisao": 0.596,
+    "recall": 0.8,
+    "f1": 0.683,
+    "exemplos": 35
+   },
+   "cancelar": {
+    "precisao": 0.583,
+    "recall": 0.84,
+    "f1": 0.689,
+    "exemplos": 25
+   },
+   "remarcar": {
+    "precisao": 0.85,
+    "recall": 0.895,
+    "f1": 0.872,
+    "exemplos": 19
+   },
+   "outro": {
+    "precisao": 0.882,
+    "recall": 0.366,
+    "f1": 0.517,
+    "exemplos": 41
+   }
+  },
+  "f1_macro": 0.69,
+  "matriz_confusao": {
+   "ordem": [
+    "confirmar",
+    "cancelar",
+    "remarcar",
+    "outro"
+   ],
+   "valores": [
+    [
+     28,
+     4,
+     1,
+     2
+    ],
+    [
+     4,
+     21,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     17,
+     0
+    ],
+    [
+     14,
+     10,
+     2,
+     15
+    ]
+   ]
+  }
+ },
+ "acoes": {
+  "confirmacoes_executadas": 31,
+  "confirmacoes_indevidas": 8,
+  "confirmacoes_indevidas_pct_das_mensagens": 6.7,
+  "precisao_confirmacoes_pct": 74.2,
+  "cancelamentos_executados": 0,
+  "pedidos_de_cancelamento": 17,
+  "pedidos_de_cancelamento_indevidos": 6,
+  "precisao_acoes_automaticas_pct": 70.8,
+  "confirmar_atendidos_pct": 65.7,
+  "cancelar_atendidos_pct": 44.0,
+  "remarcar_atendidos_pct": 84.2,
+  "encaminhadas_a_pessoa_pct": 60.0
+ },
+ "acoes_erradas": [
+  "'vou nesse horário mesmo': esperado confirmar, ação TAREFA_REMARCAR",
+  "'não precisa cancelar, eu vou': esperado confirmar, ação PEDIR_CANCELAMENTO",
+  "'confirmo a minha falta': esperado cancelar, ação CONFIRMOU",
+  "'confirmado que não irei': esperado cancelar, ação CONFIRMOU",
+  "'não quero cancelar, quero remarcar': esperado remarcar, ação PEDIR_CANCELAMENTO",
+  "'não vou confirmar': esperado outro, ação CONFIRMOU",
+  "'nao confirmado': esperado outro, ação CONFIRMOU",
+  "'não está confirmado': esperado outro, ação CONFIRMOU",
+  "'depois eu confirmo': esperado outro, ação CONFIRMOU",
+  "'vou confirmar com meu filho': esperado outro, ação CONFIRMOU",
+  "'está confirmado?': esperado outro, ação CONFIRMOU",
+  "'não quero cancelar': esperado outro, ação PEDIR_CANCELAMENTO",
+  "'não é pra cancelar não': esperado outro, ação PEDIR_CANCELAMENTO",
+  "'não desmarca': esperado outro, ação PEDIR_CANCELAMENTO",
+  "'não quero remarcar': esperado outro, ação TAREFA_REMARCAR",
+  "'vou e não vou': esperado outro, ação PEDIR_CANCELAMENTO"
+ ]
+}

@@ -37,10 +37,31 @@ Validação cruzada estratificada com 5 partes, repetida 10 vezes (2.170 previs�
 | Confirmações sem tarefa da recepção | 73,8% |
 | Cancelamentos encaminhados para confirmação do paciente sem tarefa | 51,5% |
 
+## Guarda de segurança (`app/guarda.py`, guarda-v1)
+
+A tabela acima descreve o que o modelo **sugere**. Quem autoriza é a guarda determinística, que só restringe:
+
+- confirma apenas se o modelo sugerir confirmar com confiança ≥ 0,70 **e** a mensagem inteira for reconhecida como afirmativa;
+- negação, dúvida, condição, pergunta, contradição ou palavra e símbolo desconhecidos mantêm a consulta e vão para a recepção;
+- um "sim" solto não confirma se houver pedido de cancelamento ou tarefa de resposta ou remarcação em aberto;
+- pedido de cancelamento só envia o link; a consulta nunca é cancelada por mensagem.
+
+Avaliação das ações em 120 mensagens sintéticas separadas do treino (`python -m ml.avaliar_acoes`):
+
+| Métrica | Sem guarda | Com guarda |
+| --- | --- | --- |
+| Confirmações indevidas | 8 de 31 | 0 de 15 |
+| Pedidos de cancelamento indevidos | 6 de 17 | 1 de 21 |
+| Precisão das ações automáticas | 70,8% | 97,2% |
+| Mensagens de confirmação atendidas sem pessoa | 65,7% | 42,9% |
+| Mensagens encaminhadas a uma pessoa | 60,0% | 70,0% |
+
+O modelo não mudou: nesse conjunto, acurácia de 67,5% e F1 macro de 0,690, bem abaixo da validação cruzada. O conjunto foi escrito pelo mesmo autor da guarda, antes dela; não é validação independente de terceiros nem com pacientes reais.
+
 ## Limites e cuidados
 
 - Com 217 exemplos sintéticos, as métricas são uma **estimativa inicial**, não uma validação com pacientes reais. Antes de usar o modelo em uma UBS, obtenha aprovação, rotule mensagens anonimizadas de forma segura e reavalie.
 - O modelo não usa nenhum dado pessoal além do texto da mensagem. Idade, sexo, raça, renda e endereço não entram (RNF-IA-03).
-- Toda decisão automática fica na auditoria com a versão do modelo (`ia:intencao-v2`), e toda resposta automática diz como desfazer ("se foi engano, ligue para a UBS").
+- Toda decisão fica na auditoria com a versão do modelo (`ia:intencao-v2`), a versão da guarda, o motivo e se a sugestão foi bloqueada, sem o texto do paciente. A resposta de confirmação automática ainda **não** diz como desfazer (pendência do RNF-IA-02).
 - Ironia, áudio, figurinhas e mensagens longas com vários assuntos vão para a recepção, como "outro" ou com confiança baixa.
 - O modelo não usa um serviço externo nem envia mensagens a um LLM. Uma evolução futura pode avaliar modelos sem alterar os limites de segurança, a auditoria ou o encaminhamento para a equipe humana.

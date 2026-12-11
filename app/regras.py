@@ -116,5 +116,7 @@ def resposta_automatica(acao: str, nome: str, inicio: datetime | None) -> str:
                     f"Se foi engano, ligue para a {NOME_UNIDADE}.",
         "TAREFA_REMARCAR": f"Recebemos seu pedido, {n}. A recepção vai entrar em contato para remarcar.",
         "TAREFA_RESPONDER": f"Recebemos sua mensagem, {n}. A recepção vai responder em breve.",
+        "ESCLARECER": f"Não ficou claro, {n}. Sua consulta{quando} não foi alterada. Responda \"vou comparecer\", "
+                      f"\"não vou\" ou \"remarcar\". A recepção também foi avisada.",
         "SEM_CONSULTA": f"Olá, {n}. Não encontramos consulta futura no seu nome. A recepção vai entrar em contato.",
     }[acao]

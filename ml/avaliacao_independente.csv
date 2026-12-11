@@ -1,0 +1,121 @@
+texto,intencao,grupo
+"vou sim, pode marcar presença",confirmar,afirmacao
+simm,confirmar,erro-digitacao
+"sim, irei sim!!!",confirmar,pontuacao
+"SIM, EU VOU!",confirmar,pontuacao
+s,confirmar,abreviacao
+ss vou,confirmar,abreviacao
+confirmadoo,confirmar,erro-digitacao
+comfirmo,confirmar,erro-digitacao
+confirmo sim,confirmar,afirmacao
+"Confirmado, obrigada.",confirmar,afirmacao
+eu vou sim,confirmar,afirmacao
+vou ir sim,confirmar,informal
+vou sim viu,confirmar,informal
+pode confirmar sim,confirmar,afirmacao
+estarei aí,confirmar,informal
+"tô confirmando, vou sim",confirmar,informal
+irei comparecer,confirmar,afirmacao
+com certeza vou estar lá,confirmar,afirmacao
+"claro que sim",confirmar,afirmacao
+"claro, vou",confirmar,afirmacao
+"Boa noite! Vou comparecer.",confirmar,afirmacao
+pode esperar que vou,confirmar,informal
+"vou nesse horário mesmo",confirmar,informal
+"pode deixar, não vou faltar",confirmar,negacao-de-ausencia
+"não vou desmarcar, estarei lá",confirmar,negacao-de-ausencia
+"não precisa cancelar, eu vou",confirmar,negacao-de-ausencia
+"nao quero mudar nada, confirmado",confirmar,negacao-de-ausencia
+"sem problemas, estarei presente",confirmar,afirmacao
+combinado então,confirmar,afirmacao
+vou comparecer sim senhora,confirmar,informal
+"vou sim, meu marido vai me levar",confirmar,com-contexto
+"blz, to dentro",confirmar,giria
+vou sim se Deus quiser,confirmar,informal
+"ok, até lá",confirmar,afirmacao
+👍👍,confirmar,emoji
+infelizmente não poderei comparecer,cancelar,ausencia
+num vou dar conta de ir não,cancelar,informal
+"não vai dar pra mim ir",cancelar,informal
+n vo conseguir,cancelar,abreviacao
+nao vou mais,cancelar,sem-acento
+Não irei comparecer.,cancelar,ausencia
+"pode desmarcar a minha, por favor",cancelar,ausencia
+cancela a consulta pfv,cancelar,abreviacao
+canselar,cancelar,erro-digitacao
+desmarque por gentileza,cancelar,ausencia
+quero desistir do atendimento,cancelar,ausencia
+"surgiu um imprevisto e não vou",cancelar,com-contexto
+"estou viajando, não tem como ir",cancelar,com-contexto
+vou não,cancelar,informal
+"não, não vou",cancelar,pontuacao
+"confirmo a minha falta",cancelar,contradicao
+"confirmado que não irei",cancelar,contradicao
+"ok, pode cancelar",cancelar,contradicao
+"sim, não vou poder",cancelar,contradicao
+"tá certo que eu não vou",cancelar,contradicao
+"obrigado mas não vou",cancelar,contradicao
+"não vou comparecer, pode passar a vaga",cancelar,ausencia
+"nao estarei na cidade",cancelar,com-contexto
+"não poderei estar presente",cancelar,ausencia
+"não consigo comparecer",cancelar,ausencia
+dá pra marcar pra outro dia?,remarcar,pergunta
+"consigo remarcar?",remarcar,pergunta
+"remarca por favor, hoje não dá",remarcar,informal
+remarcaa,remarcar,erro-digitacao
+remacar,remarcar,erro-digitacao
+"teria outro horário disponível?",remarcar,pergunta
+"queria passar pra tarde",remarcar,informal
+"muda pra semana que vem",remarcar,informal
+"nesse dia não consigo, tem na sexta?",remarcar,negacao
+"não vou poder nesse horário, remarca",remarcar,negacao
+"confirmo, mas em outro horário",remarcar,contradicao
+"sim, só que mais tarde",remarcar,contradicao
+"vou sim, mas pode ser às 10h?",remarcar,contradicao
+"ok, porém preciso de outra data",remarcar,contradicao
+"não quero cancelar, quero remarcar",remarcar,negacao
+pode adiar pra mês que vem,remarcar,informal
+"vou ter que mudar o dia",remarcar,informal
+"dá pra antecipar?",remarcar,pergunta
+reagendamento,remarcar,afirmacao
+"não confirmo ainda",outro,negacao
+"não vou confirmar",outro,negacao
+"ainda não confirmei",outro,negacao
+nao confirmado,outro,negacao
+"não posso confirmar agora",outro,negacao
+"não está confirmado",outro,negacao
+"talvez eu vá",outro,incerteza
+"acho que vou",outro,incerteza
+"vou tentar ir",outro,incerteza
+"se eu sair cedo do trabalho eu vou",outro,condicional
+"vou se não chover",outro,condicional
+"depois eu confirmo",outro,adiamento
+"amanhã te falo se vou",outro,adiamento
+"vou confirmar com meu filho",outro,adiamento
+"não tenho certeza",outro,incerteza
+"sei não",outro,informal
+"vou ou não?",outro,pergunta
+"precisa confirmar?",outro,pergunta
+"confirmado pra que dia?",outro,pergunta
+"sim, qual o horário mesmo?",outro,pergunta
+"está confirmado?",outro,pergunta
+"posso confirmar depois?",outro,pergunta
+"vocês confirmaram minha consulta?",outro,pergunta
+"não quero cancelar",outro,negacao
+"não é pra cancelar não",outro,negacao
+"não desmarca",outro,negacao
+"não quero remarcar",outro,negacao
+"sim e não",outro,contradicao
+"vou e não vou",outro,contradicao
+"quem marcou essa consulta?",outro,pergunta
+"ok mas o que preciso levar?",outro,pergunta
+"bom dia, tudo bem?",outro,saudacao
+"valeu",outro,saudacao
+"estou com febre desde ontem",outro,clinico
+"meu exame saiu?",outro,pergunta
+"a consulta é com quem?",outro,pergunta
+"não recebi o endereço",outro,negacao
+"certo, mas não entendi o local",outro,contradicao
+"minha mãe que vai responder",outro,terceiro
+"kkkk",outro,ruido
+"...",outro,ruido

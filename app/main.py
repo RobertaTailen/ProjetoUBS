@@ -18,7 +18,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import db, ia, regras as R
+from . import db, guarda, ia, regras as R
 from .auth import Usuario, confere_senha, emitir_token, exige, usuario_atual
 from .schemas import (AgendaIn, ConclusaoTarefaIn, ConsultaIn, ListaEsperaIn, LoginIn, MensagemRecebidaIn,
                       PacienteIn, PresencaIn, ProfissionalIn, RespostaLembreteIn)
@@ -371,6 +371,16 @@ def criar_tarefa(con, agora, *, consulta_id, paciente_id, tipo, motivo) -> int:
                       (consulta_id, paciente_id, tipo, motivo, iso(agora)))
     auditar(con, agora, "sistema", "ABRIR_TAREFA", "tarefa", cur.lastrowid, tipo)
     return cur.lastrowid
+
+
+def aguardando_resposta(con, consulta_id) -> bool:
+    """Há um pedido ou uma pergunta em aberto? Então um "sim" solto não identifica o que se aceita."""
+    if con.execute("SELECT 1 FROM tarefas WHERE consulta_id = ? AND status = 'ABERTA' "
+                   "AND tipo IN ('REMARCAR','RESPONDER')", (consulta_id,)).fetchone():
+        return True
+    ultima = con.execute("SELECT acao FROM mensagens WHERE consulta_id = ? AND direcao = 'ENTRADA' "
+                         "ORDER BY id DESC LIMIT 1", (consulta_id,)).fetchone()
+    return bool(ultima) and ultima["acao"] == "PEDIR_CANCELAMENTO"
 
 
 def fechar_tarefas_da_consulta(con, consulta_id, agora, ator, resultado):
@@ -744,6 +754,7 @@ def mensagem_recebida(dados: MensagemRecebidaIn, con=BANCO, agora=Depends(relogi
         alvo = None
     leitura = ia.interpretar(dados.texto)
     tarefa_id, oferta = None, None
+    motivo_guarda, esclarecer = "consulta-nao-identificada", False
     if alvo is None:
         pacientes_tel = con.execute("SELECT id,nome FROM pacientes WHERE telefone=?", (dados.telefone,)).fetchall()
         pac = pacientes_tel[0] if len(pacientes_tel) == 1 else None
@@ -753,17 +764,19 @@ def mensagem_recebida(dados: MensagemRecebidaIn, con=BANCO, agora=Depends(relogi
         nome, inicio = (pac["nome"] if pac else ""), None
     else:
         consulta_id, paciente_id, nome, inicio = alvo["id"], alvo["paciente_id"], alvo["nome"], dt(alvo["inicio"])
-        intencao = leitura["intencao"]
-        if intencao == "confirmar" and confirmar_consulta(con, consulta_id, agora, "ia:" + ia.VERSAO):
+        # AU-02: o modelo sugere; só a guarda determinística autoriza alterar a consulta.
+        decisao = guarda.decidir(dados.texto, leitura, ia.interpretar, aguardando_resposta(con, consulta_id))
+        motivo_guarda, esclarecer = decisao.motivo, decisao.esclarecer
+        if decisao.acao == guarda.CONFIRMAR and confirmar_consulta(con, consulta_id, agora, "ia:" + ia.VERSAO):
             acao = "CONFIRMOU"
             fechar_tarefas_da_consulta(con, consulta_id, agora, "ia:" + ia.VERSAO, "confirmou")
-        elif intencao == "cancelar":
+        elif decisao.acao == guarda.PEDIR_CANCELAMENTO:
             acao = "PEDIR_CANCELAMENTO"
-        elif intencao == "remarcar":
+        elif decisao.acao == guarda.REMARCAR:
             acao = "TAREFA_REMARCAR"
             tarefa_id = criar_tarefa(con, agora, consulta_id=consulta_id, paciente_id=paciente_id, tipo="REMARCAR",
                                      motivo=f"Pediu para remarcar: \"{dados.texto[:200]}\"")
-        else:  # "outro" ou "incerta": a IA não age sozinha (ADR-07)
+        else:  # dúvida, contradição, pergunta ou baixa confiança: a consulta não muda (ADR-07)
             acao = "TAREFA_RESPONDER"
             provavel = leitura["intencao_provavel"]
             tarefa_id = criar_tarefa(con, agora, consulta_id=consulta_id, paciente_id=paciente_id, tipo="RESPONDER",
@@ -776,14 +789,19 @@ def mensagem_recebida(dados: MensagemRecebidaIn, con=BANCO, agora=Depends(relogi
     elif acao == "AMBIGUA":
         resposta = "Não foi possível identificar a consulta com segurança. A recepção vai ajudar."
     else:
-        resposta = R.resposta_automatica(acao, nome, inicio)
+        resposta = R.resposta_automatica("ESCLARECER" if esclarecer else acao, nome, inicio)
+    # O modelo queria confirmar ou cancelar e a ação não aconteceu como sugerida.
+    bloqueio = (leitura["intencao"], acao) not in (("confirmar", "CONFIRMOU"), ("cancelar", "PEDIR_CANCELAMENTO")) \
+        and leitura["intencao"] in ("confirmar", "cancelar")
     con.execute("INSERT INTO mensagens (paciente_id, consulta_id, direcao, texto, intencao, confianca, acao, criada_em) "
                 "VALUES (?,?,?,?,?,?,?,?)", (paciente_id, consulta_id, "ENTRADA", dados.texto, leitura["intencao_provavel"],
                                             leitura["confianca"], acao, iso(agora)))
     con.execute("INSERT INTO mensagens (paciente_id, consulta_id, direcao, texto, acao, criada_em) VALUES (?,?,?,?,?,?)",
                 (paciente_id, consulta_id, "SAIDA", resposta, acao, iso(agora)))
     auditar(con, agora, ator, "MENSAGEM_RECEBIDA", "consulta", consulta_id,
-            f"modelo={ia.VERSAO} intencao={leitura['intencao_provavel']} conf={leitura['confianca']} acao={acao}")
+            f"modelo={ia.VERSAO} intencao={leitura['intencao_provavel']} conf={leitura['confianca']} acao={acao} "
+            f"guarda={guarda.VERSAO} motivo={motivo_guarda} bloqueio={'sim' if bloqueio else 'nao'} "
+            f"encaminhado={'sim' if tarefa_id else 'nao'}")
     return {"consulta_id": consulta_id, "interpretacao": leitura, "acao": acao, "resposta_automatica": resposta,
             "tarefa_id": tarefa_id, "vaga_oferecida_a_lista_espera": oferta is not None}
 

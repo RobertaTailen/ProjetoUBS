@@ -1,0 +1,4 @@
+Conjunto de avaliacao congelado ANTES de escrever a guarda
+exemplos: 120 {'confirmar': 35, 'cancelar': 25, 'remarcar': 19, 'outro': 41}
+frases iguais a alguma do treino (normalizadas): []
+sha256: 3dcd50b22206fda559cbf3dacccc0081a05983f61951b0199cd58392a69cc6cd
