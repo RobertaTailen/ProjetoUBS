@@ -4,7 +4,7 @@ O sistema utiliza uma API REST modular e SQLite. Este documento registra funcion
 
 | Funcionalidade | Implementação |
 |---|---|
-| Portal autenticado | Consultas próprias, agendamento, confirmação, cancelamento e lista de espera (`app/portal.py`) |
+| Portal autenticado | Consultas próprias, agendamento, confirmação, cancelamento e lista de espera (`app/rotas/portal.py`) |
 | Remarcação | Atualização atômica; a consulta original é preservada se a operação falhar |
 | Acesso profissional | O perfil profissional consulta apenas a agenda vinculada ao usuário |
 | Assistente administrativo | Navegação guiada, FAQ com fonte e recuperação TF-IDF |
@@ -13,7 +13,9 @@ O sistema utiliza uma API REST modular e SQLite. Este documento registra funcion
 
 ## IA
 
-Classificador TF-IDF + regressão logística original preservado. A FAQ utiliza similaridade lexical TF-IDF e devolve o texto e a fonte do trecho recuperado, sem inventar disponibilidade ou autorizar operações. A geração opcional local apenas reescreve o trecho institucional em separado (`sugestao_ia` na API), não recebe a mensagem bruta e não é exibida ao paciente automaticamente. O assistente oferece navegação para os formulários; não é um agente autônomo de agendamento. O filtro clínico é uma proteção simples, não uma garantia de segurança clínica. As métricas do modelo v1 medem o classificador, não o fluxo de cancelamento revisado nem a FAQ. Reavaliar com dados independentes antes de uso real.
+Classificador TF-IDF + regressão logística original preservado. A FAQ utiliza similaridade lexical TF-IDF e devolve texto e fonte, sem inventar disponibilidade ou autorizar operações. Desde a Fase 03, o AI Core opcional usa prompts versionados, interpretação estruturada, guardrails e fallback. A antiga reescrita livre foi substituída; geração é desligada por padrão e o modo sombra preserva a resposta tradicional. No modo assistido, o modelo orienta para formulários ou recepção e não escreve na agenda. Perguntas e resultados do histórico pessoal são respondidos pelos serviços antes de qualquer envio ao modelo.
+
+O servidor LM Studio foi encontrado, mas os modelos estavam descarregados; geração real permanece pendente. Simulador valida infraestrutura, sem métricas de inteligência atribuídas ao modelo. Emergência precede modelos e não representa triagem clínica. A avaliação é interna e sintética; revisão clínica e avaliação independente continuam necessárias. [Relatório da Fase 03](fase-03/17-relatorio-final.md).
 
 ## Limites
 

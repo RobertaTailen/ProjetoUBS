@@ -2,6 +2,29 @@
 
 O pacote existente `app/ia/` continua sendo a fronteira de IA. O AI Core interpreta e orienta; somente os serviços existentes executam operações convencionais autorizadas. Não há agente, Function Calling ou ferramenta de escrita nesta fase.
 
+## C4 nível 1 — contexto
+
+```mermaid
+flowchart LR
+  P[Paciente] --> S[EloSaúde]
+  R[Recepção, gerente, profissional e ACS] --> S
+  I[Integrador] -- FHIR somente leitura --> S
+  S -. texto sintético, opcional e local .-> L[LM Studio]
+  S -. futuro, não integrado .-> M[Provedor de mensagens e sistemas institucionais]
+```
+
+## C4 nível 2 — contêineres
+
+```mermaid
+flowchart LR
+  B[HTML e JavaScript no navegador] -- REST JSON --> A[FastAPI, um processo]
+  A --> D[(SQLite)]
+  W[Worker opcional no processo] --> D
+  A -. HTTP em loopback .-> L[Servidor LM Studio na mesma máquina]
+```
+
+## C4 nível 3 — componentes e fronteiras
+
 ```mermaid
 flowchart LR
   U[Paciente e equipe] --> T[Portais existentes]

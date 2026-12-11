@@ -1,0 +1,461 @@
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+........................................................................ [ 61%]
+........................................................................ [ 76%]
+.F...................................................................... [ 91%]
+......................................                                   [100%]
+================================== FAILURES ===================================
+__________ test_au04_cento_e_vinte_senhas_erradas_nao_geram_erro_500 __________
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+>           yield
+
+.venv\Lib\site-packages\httpx\_transports\default.py:101:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_transports\default.py:250: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpcore\_sync\connection_pool.py:256: in handle_request
+    raise exc from None
+.venv\Lib\site-packages\httpcore\_sync\connection_pool.py:236: in handle_request
+    response = connection.handle_request(
+.venv\Lib\site-packages\httpcore\_sync\connection.py:103: in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpcore\_sync\http11.py:136: in handle_request
+    raise exc
+.venv\Lib\site-packages\httpcore\_sync\http11.py:106: in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpcore\_sync\http11.py:177: in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpcore\_sync\http11.py:217: in _receive_event
+    data = self._network_stream.read(
+.venv\Lib\site-packages\httpcore\_backends\sync.py:126: in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py:162: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+map = {<class 'TimeoutError'>: <class 'httpcore.ReadTimeout'>, <class 'OSError'>: <class 'httpcore.ReadError'>}
+
+    @contextlib.contextmanager
+    def map_exceptions(map: ExceptionMapping) -> typing.Iterator[None]:
+        try:
+            yield
+        except Exception as exc:  # noqa: PIE786
+            for from_exc, to_exc in map.items():
+                if isinstance(exc, from_exc):
+>                   raise to_exc(exc) from exc
+E                   httpcore.ReadError: [WinError 10038] Foi tentada uma operação em algum item que não é um soquete
+
+.venv\Lib\site-packages\httpcore\_exceptions.py:14: ReadError
+
+The above exception was the direct cause of the following exception:
+
+cli = <httpx.Client object at 0x0000029AEA9AEE90>
+banco = WindowsPath('C:/Users/Usuario/AppData/Local/Temp/pytest-of-Usuario/pytest-67/test_au04_cento_e_vinte_senhas0/teste.db')
+
+    def test_au04_cento_e_vinte_senhas_erradas_nao_geram_erro_500(cli, banco):
+>       codigos = disparar(cli, 120, senha=lambda i: "errada-123", login=lambda i: f"pessoa{i}")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_login_concorrente.py:28:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_login_concorrente.py:11: in disparar
+    return list(pool.map(
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py:625: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py:318: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py:453: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py:402: in __get_result
+    raise self._exception
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_login_concorrente.py:12: in <lambda>
+    lambda i: cli.post(f"{API}/auth/login", json={"login": login(i), "senha": senha(i)}).status_code,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_transports\default.py:249: in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py:162: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+            yield
+        except Exception as exc:
+            mapped_exc = None
+
+            for from_exc, to_exc in HTTPCORE_EXC_MAP.items():
+                if not isinstance(exc, from_exc):
+                    continue
+                # We want to map to the most specific exception we can find.
+                # Eg if `exc` is an `httpcore.ReadTimeout`, we want to map to
+                # `httpx.ReadTimeout`, not just `httpx.TimeoutException`.
+                if mapped_exc is None or issubclass(to_exc, mapped_exc):
+                    mapped_exc = to_exc
+
+            if mapped_exc is None:  # pragma: no cover
+                raise
+
+            message = str(exc)
+>           raise mapped_exc(message) from exc
+E           httpx.ReadError: [WinError 10038] Foi tentada uma operação em algum item que não é um soquete
+
+.venv\Lib\site-packages\httpx\_transports\default.py:118: ReadError
+---------------------------- Captured stderr call -----------------------------
+2026-12-11 09:10:51,140 INFO agendaubs POST /api/v1/auth/login 401 rid=bf022ece58b94225801292970ca5d9d0
+2026-12-11 09:10:51,142 INFO agendaubs POST /api/v1/auth/login 401 rid=3a5257fd08e04fbaa673ff813c9624a3
+2026-12-11 09:10:51,145 INFO agendaubs POST /api/v1/auth/login 401 rid=2941bcf30dc44e4c8130cdea9de03cc8
+2026-12-11 09:10:51,149 INFO agendaubs POST /api/v1/auth/login 401 rid=7db7ac56e53c455c9a8be2ebd152e628
+2026-12-11 09:10:51,307 INFO agendaubs POST /api/v1/auth/login 401 rid=cab4c555d8fc4f3093a35785e0b1493b
+2026-12-11 09:10:51,323 INFO agendaubs POST /api/v1/auth/login 401 rid=0c5ba51068054054998a10933c975923
+2026-12-11 09:10:51,365 INFO agendaubs POST /api/v1/auth/login 401 rid=29520c5687454bf48516e24134cd61ad
+2026-12-11 09:10:51,412 INFO agendaubs POST /api/v1/auth/login 401 rid=bdee18062b524bd79e24a3a6e510ebb0
+2026-12-11 09:10:51,703 INFO agendaubs POST /api/v1/auth/login 401 rid=ea6f169fea4b4c4ebafd370127558c43
+2026-12-11 09:10:51,758 INFO agendaubs POST /api/v1/auth/login 401 rid=03aeefac81964557a1127605ba84c585
+2026-12-11 09:10:51,766 INFO agendaubs POST /api/v1/auth/login 401 rid=e26777f30f36490ab7691614cb8b81d1
+2026-12-11 09:10:51,768 INFO agendaubs POST /api/v1/auth/login 401 rid=f1015cf5008e4d5f8eccfbaee6988f4c
+2026-12-11 09:10:51,807 INFO agendaubs POST /api/v1/auth/login 401 rid=4afcc69bd42d4a1489db085c5cd3712d
+2026-12-11 09:10:51,862 INFO agendaubs POST /api/v1/auth/login 401 rid=e49d95bc2a9d4558b6716039eab3dac1
+2026-12-11 09:10:51,868 INFO agendaubs POST /api/v1/auth/login 401 rid=7ab7ff80ced147b481f2a10f39ce52a6
+2026-12-11 09:10:51,949 INFO agendaubs POST /api/v1/auth/login 401 rid=c71339b616e943748503b1a85af6d97c
+2026-12-11 09:10:51,994 INFO agendaubs POST /api/v1/auth/login 401 rid=e2e4a07ae37c4035aa3a7c18c08af6a9
+2026-12-11 09:10:52,049 INFO agendaubs POST /api/v1/auth/login 401 rid=d17b59162765477a91870f407d298b11
+2026-12-11 09:10:52,058 INFO agendaubs POST /api/v1/auth/login 401 rid=28d917d7893d4c21a3811493e6fa765b
+2026-12-11 09:10:52,062 INFO agendaubs POST /api/v1/auth/login 401 rid=c7a8c0cac027481fab758f06c93df213
+2026-12-11 09:10:52,184 INFO agendaubs POST /api/v1/auth/login 401 rid=1b950770258643879c2ad7760e503438
+2026-12-11 09:10:52,188 INFO agendaubs POST /api/v1/auth/login 401 rid=2d16274868bd4ae78db7d09b842fada1
+2026-12-11 09:10:52,192 INFO agendaubs POST /api/v1/auth/login 401 rid=f7739c5784434b22a6c4bce5df85ebd6
+2026-12-11 09:10:52,195 INFO agendaubs POST /api/v1/auth/login 401 rid=83b717afce234f32a71edf608156e648
+2026-12-11 09:10:52,250 INFO agendaubs POST /api/v1/auth/login 401 rid=bb56e3b86b6a4f79aa297284d1d5c591
+2026-12-11 09:10:52,299 INFO agendaubs POST /api/v1/auth/login 401 rid=cb402d70793541f1adbd1ac8247a9c6b
+2026-12-11 09:10:52,800 INFO agendaubs POST /api/v1/auth/login 401 rid=70adb282cb364646bbe45ee277386a85
+2026-12-11 09:10:53,102 INFO agendaubs POST /api/v1/auth/login 401 rid=34e42e4692f443fcb2455ce2b78c70d8
+2026-12-11 09:10:53,160 INFO agendaubs POST /api/v1/auth/login 401 rid=0e922a385a2b479496d102f5fd281f33
+2026-12-11 09:10:53,233 INFO agendaubs POST /api/v1/auth/login 401 rid=aac97723c02646ba8bacc036a610615b
+2026-12-11 09:10:53,923 INFO agendaubs POST /api/v1/auth/login 401 rid=f753150a8d7d4971b61a605610b3be94
+2026-12-11 09:10:54,000 INFO agendaubs POST /api/v1/auth/login 401 rid=32c8dc0266f449c0b5b0a7710f1a0f84
+2026-12-11 09:10:54,078 INFO agendaubs POST /api/v1/auth/login 401 rid=ad596ae6ac88460286dc58ef57e8f312
+2026-12-11 09:10:54,080 INFO agendaubs POST /api/v1/auth/login 401 rid=523b0ee5425741ddbe8d445d312e8432
+2026-12-11 09:10:54,425 INFO agendaubs POST /api/v1/auth/login 401 rid=71bdd19cb10d40ff8ed555335cc017d1
+2026-12-11 09:10:54,435 INFO agendaubs POST /api/v1/auth/login 401 rid=d5fdb8471c9148119841658e4c848105
+2026-12-11 09:10:54,450 INFO agendaubs POST /api/v1/auth/login 401 rid=118b58e25d274948b4b6bd77cf880554
+2026-12-11 09:10:54,759 INFO agendaubs POST /api/v1/auth/login 401 rid=8acce2dfffac46ce98d09956eb137905
+2026-12-11 09:10:54,772 INFO agendaubs POST /api/v1/auth/login 401 rid=195fc2df3de54ecdb2eab7f5078062b0
+2026-12-11 09:10:54,783 INFO agendaubs POST /api/v1/auth/login 401 rid=cbe3029b82464d7a87fe38bdbc79ee61
+2026-12-11 09:10:54,901 INFO agendaubs POST /api/v1/auth/login 401 rid=f52a137bf9794377a6197cd68dc50bd2
+2026-12-11 09:10:55,001 INFO agendaubs POST /api/v1/auth/login 401 rid=49e72cf580154d89be9e9856cdc027da
+2026-12-11 09:10:55,012 INFO agendaubs POST /api/v1/auth/login 401 rid=363593713b2a4b6a8a626003d9a2c576
+2026-12-11 09:10:55,213 INFO agendaubs POST /api/v1/auth/login 401 rid=502c8206687d4109be552330aacff289
+2026-12-11 09:10:55,222 INFO agendaubs POST /api/v1/auth/login 401 rid=a8b427d2780244bfa1876cfe90d1ccfc
+2026-12-11 09:10:55,316 INFO agendaubs POST /api/v1/auth/login 401 rid=45802f8557a945549c11538f932bc948
+2026-12-11 09:10:55,326 INFO agendaubs POST /api/v1/auth/login 401 rid=e79faaa19aef4601b177536b02e20220
+2026-12-11 09:10:55,620 INFO agendaubs POST /api/v1/auth/login 401 rid=711bea70b1674f2e9b9f50d8ce612eb7
+2026-12-11 09:10:55,621 INFO agendaubs POST /api/v1/auth/login 401 rid=9541ae4a9be441629f4ab45a368fd0f1
+2026-12-11 09:10:55,773 INFO agendaubs POST /api/v1/auth/login 401 rid=d21d39aded38445fae961f8f2238f2cb
+2026-12-11 09:10:55,783 INFO agendaubs POST /api/v1/auth/login 401 rid=f30dd2d14d3c44aba2c9f873dce2538c
+2026-12-11 09:10:55,794 INFO agendaubs POST /api/v1/auth/login 401 rid=81364772f5374dcfac4ed98393a15d9e
+2026-12-11 09:10:55,801 INFO agendaubs POST /api/v1/auth/login 401 rid=f019e790935c45b5a0470ebe250e3b13
+2026-12-11 09:10:56,250 INFO agendaubs POST /api/v1/auth/login 401 rid=8ddc63c8b730430781ba57fd79f70d0b
+2026-12-11 09:10:56,259 INFO agendaubs POST /api/v1/auth/login 401 rid=dd737da86f8747848882c12af6f40c05
+2026-12-11 09:10:56,324 INFO agendaubs POST /api/v1/auth/login 401 rid=0bf59915e4d14725a35326e604128852
+2026-12-11 09:10:56,337 INFO agendaubs POST /api/v1/auth/login 401 rid=cacfc28534e4454e9f11f10a64942477
+2026-12-11 09:10:56,350 INFO agendaubs POST /api/v1/auth/login 401 rid=070bbd75c26b4de3bf93eccf45abd549
+2026-12-11 09:10:56,367 INFO agendaubs POST /api/v1/auth/login 401 rid=2d3a016700604136897585b4179c5e78
+2026-12-11 09:10:56,375 INFO agendaubs POST /api/v1/auth/login 401 rid=3519fb0c47d842669b22bcadc740c0c9
+2026-12-11 09:10:56,384 INFO agendaubs POST /api/v1/auth/login 401 rid=67787749389a46f78423950404e84925
+2026-12-11 09:10:56,730 INFO agendaubs POST /api/v1/auth/login 401 rid=2e6cfbd2943041a5987b83b40b7d377f
+2026-12-11 09:10:56,732 INFO agendaubs POST /api/v1/auth/login 401 rid=cf5cb5b2692d49f8b1ca52e1654f3ceb
+2026-12-11 09:10:56,918 INFO agendaubs POST /api/v1/auth/login 401 rid=49a7e37a9ee4419e876c9c68963a6a1d
+2026-12-11 09:10:56,930 INFO agendaubs POST /api/v1/auth/login 401 rid=c29b6ae2d8874f4b89fe897b02fe8d1b
+2026-12-11 09:10:57,206 INFO agendaubs POST /api/v1/auth/login 401 rid=809176e523ee48d0b47f6b124f0ee784
+2026-12-11 09:10:57,362 INFO agendaubs POST /api/v1/auth/login 401 rid=edad7eabcc23478dafb048ab0fa405b8
+2026-12-11 09:10:57,369 INFO agendaubs POST /api/v1/auth/login 401 rid=cda5de8e358846dda4ee6776982f3fd2
+2026-12-11 09:10:57,703 INFO agendaubs POST /api/v1/auth/login 401 rid=8d9d6a14024447eea2daee59db2e10ce
+2026-12-11 09:10:58,082 INFO agendaubs POST /api/v1/auth/login 401 rid=74a84f7d4755450eaeb847815ad4c5fd
+2026-12-11 09:10:58,091 INFO agendaubs POST /api/v1/auth/login 401 rid=e0280728e2674a89940cf8b8a6268c67
+2026-12-11 09:10:58,171 INFO agendaubs POST /api/v1/auth/login 401 rid=ead084d2cb8a45d7a0d9ea188990f80f
+2026-12-11 09:10:58,245 INFO agendaubs POST /api/v1/auth/login 401 rid=ef6c195e58d5420988a7105602a15db1
+2026-12-11 09:10:58,310 INFO agendaubs POST /api/v1/auth/login 401 rid=4b7e9a72fb3f455d91825878dd78bbb8
+2026-12-11 09:10:58,425 INFO agendaubs POST /api/v1/auth/login 401 rid=684eea8095b2476ba8a0879769e2f166
+2026-12-11 09:10:58,574 INFO agendaubs POST /api/v1/auth/login 401 rid=cf1e9bdbe7a046edbca384925e2dfb37
+2026-12-11 09:10:58,584 INFO agendaubs POST /api/v1/auth/login 401 rid=d453dea8d3fe46ffad6cc3920e6e72f0
+2026-12-11 09:10:58,701 INFO agendaubs POST /api/v1/auth/login 401 rid=7f33d8440f6b40c685ff95b822090449
+2026-12-11 09:10:58,789 INFO agendaubs POST /api/v1/auth/login 401 rid=718ef1357df94355b20dc08d0ca2e20a
+2026-12-11 09:10:58,832 INFO agendaubs POST /api/v1/auth/login 401 rid=2355349f42f64283a9e4c1a5fbdf796c
+2026-12-11 09:10:58,894 INFO agendaubs POST /api/v1/auth/login 401 rid=41c2eb71647b4efbacbfdd4cdd4d2504
+2026-12-11 09:10:59,012 INFO agendaubs POST /api/v1/auth/login 401 rid=b688c73eb99d452e801688ec7474468b
+2026-12-11 09:10:59,020 INFO agendaubs POST /api/v1/auth/login 401 rid=3be35a650e104bc2b8e3da4aae41f6e6
+2026-12-11 09:10:59,028 INFO agendaubs POST /api/v1/auth/login 401 rid=e5a4ba0d0c4f4e60a09c4e7faa17957a
+2026-12-11 09:10:59,050 INFO agendaubs POST /api/v1/auth/login 401 rid=70896be233014a5f83d859cd1315ed80
+2026-12-11 09:10:59,216 INFO agendaubs POST /api/v1/auth/login 401 rid=daeb598678064f1bbf4c02405ca56817
+2026-12-11 09:10:59,355 INFO agendaubs POST /api/v1/auth/login 401 rid=09e799dc39a940b582fe470da6e42ff3
+2026-12-11 09:10:59,535 INFO agendaubs POST /api/v1/auth/login 401 rid=143849e2d85a4769ad6727f94a92419c
+2026-12-11 09:10:59,542 INFO agendaubs POST /api/v1/auth/login 401 rid=73252a9a595d41f59580a9dfbe36341f
+2026-12-11 09:10:59,549 INFO agendaubs POST /api/v1/auth/login 401 rid=2e73dc80c198416dab96b09a6743beb2
+2026-12-11 09:10:59,767 INFO agendaubs POST /api/v1/auth/login 401 rid=f80630290fb24bdcb73f463298b66697
+2026-12-11 09:10:59,804 INFO agendaubs POST /api/v1/auth/login 401 rid=759f252b60744e0ab6af70f39b49cd5f
+2026-12-11 09:10:59,814 INFO agendaubs POST /api/v1/auth/login 401 rid=176c345c0b7e45e199d06e20c4eae943
+2026-12-11 09:10:59,893 INFO agendaubs POST /api/v1/auth/login 401 rid=7faf4740f25547cca9a9635dc0a0b8a1
+2026-12-11 09:10:59,994 INFO agendaubs POST /api/v1/auth/login 401 rid=14682257fde94a71856fcd4ebc52843f
+2026-12-11 09:10:59,995 INFO agendaubs POST /api/v1/auth/login 401 rid=1bec8512a30744fea8331b1d1855d148
+2026-12-11 09:11:00,095 INFO agendaubs POST /api/v1/auth/login 401 rid=c5ba044a6aeb4be8985d7f9d968d56c9
+2026-12-11 09:11:00,179 INFO agendaubs POST /api/v1/auth/login 401 rid=a777f6b5eb1844acbf14a79a7f064837
+2026-12-11 09:11:00,184 INFO agendaubs POST /api/v1/auth/login 401 rid=d968bad3beae4b4b83e38ad88940f8ba
+2026-12-11 09:11:00,247 INFO agendaubs POST /api/v1/auth/login 401 rid=8142dd5242914a25990a48f7797c6a7c
+2026-12-11 09:11:00,255 INFO agendaubs POST /api/v1/auth/login 401 rid=9a4976f91ecc40df958e917a3d108d14
+2026-12-11 09:11:00,297 INFO agendaubs POST /api/v1/auth/login 401 rid=ab61b813206e4d73abd216542edea54e
+2026-12-11 09:11:00,352 INFO agendaubs POST /api/v1/auth/login 401 rid=1e50da62d32b4432acafa39d329090a6
+2026-12-11 09:11:00,399 INFO agendaubs POST /api/v1/auth/login 401 rid=e54f8939a43743dd8e2d150de3ab0c38
+2026-12-11 09:11:00,415 INFO agendaubs POST /api/v1/auth/login 401 rid=c3f8f66c55b043b48fcd21e574fb9649
+2026-12-11 09:11:00,458 INFO agendaubs POST /api/v1/auth/login 401 rid=f25a61154acc490995517f81cadb31ec
+2026-12-11 09:11:00,470 INFO agendaubs POST /api/v1/auth/login 401 rid=3cd64697faf54ee3832b664a187e8986
+2026-12-11 09:11:00,552 INFO agendaubs POST /api/v1/auth/login 401 rid=cef6e3316e214e0da3d9a2b2c342dde6
+2026-12-11 09:11:00,564 INFO agendaubs POST /api/v1/auth/login 401 rid=9213a520f66c45bba2b429e7e4b30abb
+2026-12-11 09:11:00,575 INFO agendaubs POST /api/v1/auth/login 401 rid=4cc0ccd5d9664a6cbe10c2d5dbe8b6eb
+2026-12-11 09:11:00,588 INFO agendaubs POST /api/v1/auth/login 401 rid=c972a17c9e22475b99e9011b84ab104b
+2026-12-11 09:11:00,594 INFO agendaubs POST /api/v1/auth/login 401 rid=f3b99746035b476699222d915b1c7a07
+2026-12-11 09:11:00,601 INFO agendaubs POST /api/v1/auth/login 401 rid=f8b8020723cf4dd3b42aa9ff67f5c5b7
+2026-12-11 09:11:00,607 INFO agendaubs POST /api/v1/auth/login 401 rid=9b9f629dd5074c20a250a41201b1cc03
+2026-12-11 09:11:00,644 INFO agendaubs POST /api/v1/auth/login 401 rid=c1c121d8db8d4af9828d3a5580492e86
+2026-12-11 09:11:00,666 INFO agendaubs POST /api/v1/auth/login 401 rid=f17630b7e11c499e9f270b2963df51d6
+2026-12-11 09:11:00,695 INFO agendaubs POST /api/v1/auth/login 401 rid=ff37a78e57d7477a9f7acb25fc70ae32
+2026-12-11 09:11:00,755 INFO agendaubs POST /api/v1/auth/login 401 rid=85daba8d71b14b3c82c74a770abcae71
+2026-12-11 09:11:00,787 INFO agendaubs POST /api/v1/auth/login 401 rid=524e443d9e7e4eb6ad1918acff498b2b
+------------------------------ Captured log call ------------------------------
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=bf022ece58b94225801292970ca5d9d0
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=3a5257fd08e04fbaa673ff813c9624a3
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=2941bcf30dc44e4c8130cdea9de03cc8
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=7db7ac56e53c455c9a8be2ebd152e628
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cab4c555d8fc4f3093a35785e0b1493b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=0c5ba51068054054998a10933c975923
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=29520c5687454bf48516e24134cd61ad
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=bdee18062b524bd79e24a3a6e510ebb0
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=ea6f169fea4b4c4ebafd370127558c43
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=03aeefac81964557a1127605ba84c585
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=e26777f30f36490ab7691614cb8b81d1
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f1015cf5008e4d5f8eccfbaee6988f4c
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=4afcc69bd42d4a1489db085c5cd3712d
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=e49d95bc2a9d4558b6716039eab3dac1
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=7ab7ff80ced147b481f2a10f39ce52a6
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=c71339b616e943748503b1a85af6d97c
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=e2e4a07ae37c4035aa3a7c18c08af6a9
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=d17b59162765477a91870f407d298b11
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=28d917d7893d4c21a3811493e6fa765b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=c7a8c0cac027481fab758f06c93df213
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=1b950770258643879c2ad7760e503438
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=2d16274868bd4ae78db7d09b842fada1
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f7739c5784434b22a6c4bce5df85ebd6
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=83b717afce234f32a71edf608156e648
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=bb56e3b86b6a4f79aa297284d1d5c591
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cb402d70793541f1adbd1ac8247a9c6b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=70adb282cb364646bbe45ee277386a85
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=34e42e4692f443fcb2455ce2b78c70d8
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=0e922a385a2b479496d102f5fd281f33
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=aac97723c02646ba8bacc036a610615b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f753150a8d7d4971b61a605610b3be94
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=32c8dc0266f449c0b5b0a7710f1a0f84
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=ad596ae6ac88460286dc58ef57e8f312
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=523b0ee5425741ddbe8d445d312e8432
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=71bdd19cb10d40ff8ed555335cc017d1
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=d5fdb8471c9148119841658e4c848105
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=118b58e25d274948b4b6bd77cf880554
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=8acce2dfffac46ce98d09956eb137905
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=195fc2df3de54ecdb2eab7f5078062b0
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cbe3029b82464d7a87fe38bdbc79ee61
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f52a137bf9794377a6197cd68dc50bd2
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=49e72cf580154d89be9e9856cdc027da
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=363593713b2a4b6a8a626003d9a2c576
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=502c8206687d4109be552330aacff289
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=a8b427d2780244bfa1876cfe90d1ccfc
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=45802f8557a945549c11538f932bc948
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=e79faaa19aef4601b177536b02e20220
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=711bea70b1674f2e9b9f50d8ce612eb7
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=9541ae4a9be441629f4ab45a368fd0f1
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=d21d39aded38445fae961f8f2238f2cb
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f30dd2d14d3c44aba2c9f873dce2538c
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=81364772f5374dcfac4ed98393a15d9e
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f019e790935c45b5a0470ebe250e3b13
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=8ddc63c8b730430781ba57fd79f70d0b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=dd737da86f8747848882c12af6f40c05
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=0bf59915e4d14725a35326e604128852
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cacfc28534e4454e9f11f10a64942477
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=070bbd75c26b4de3bf93eccf45abd549
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=2d3a016700604136897585b4179c5e78
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=3519fb0c47d842669b22bcadc740c0c9
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=67787749389a46f78423950404e84925
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=2e6cfbd2943041a5987b83b40b7d377f
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cf5cb5b2692d49f8b1ca52e1654f3ceb
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=49a7e37a9ee4419e876c9c68963a6a1d
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=c29b6ae2d8874f4b89fe897b02fe8d1b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=809176e523ee48d0b47f6b124f0ee784
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=edad7eabcc23478dafb048ab0fa405b8
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cda5de8e358846dda4ee6776982f3fd2
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=8d9d6a14024447eea2daee59db2e10ce
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=74a84f7d4755450eaeb847815ad4c5fd
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=e0280728e2674a89940cf8b8a6268c67
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=ead084d2cb8a45d7a0d9ea188990f80f
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=ef6c195e58d5420988a7105602a15db1
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=4b7e9a72fb3f455d91825878dd78bbb8
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=684eea8095b2476ba8a0879769e2f166
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cf1e9bdbe7a046edbca384925e2dfb37
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=d453dea8d3fe46ffad6cc3920e6e72f0
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=7f33d8440f6b40c685ff95b822090449
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=718ef1357df94355b20dc08d0ca2e20a
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=2355349f42f64283a9e4c1a5fbdf796c
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=41c2eb71647b4efbacbfdd4cdd4d2504
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=b688c73eb99d452e801688ec7474468b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=3be35a650e104bc2b8e3da4aae41f6e6
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=e5a4ba0d0c4f4e60a09c4e7faa17957a
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=70896be233014a5f83d859cd1315ed80
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=daeb598678064f1bbf4c02405ca56817
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=09e799dc39a940b582fe470da6e42ff3
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=143849e2d85a4769ad6727f94a92419c
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=73252a9a595d41f59580a9dfbe36341f
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=2e73dc80c198416dab96b09a6743beb2
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f80630290fb24bdcb73f463298b66697
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=759f252b60744e0ab6af70f39b49cd5f
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=176c345c0b7e45e199d06e20c4eae943
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=7faf4740f25547cca9a9635dc0a0b8a1
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=14682257fde94a71856fcd4ebc52843f
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=1bec8512a30744fea8331b1d1855d148
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=c5ba044a6aeb4be8985d7f9d968d56c9
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=a777f6b5eb1844acbf14a79a7f064837
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=d968bad3beae4b4b83e38ad88940f8ba
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=8142dd5242914a25990a48f7797c6a7c
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=9a4976f91ecc40df958e917a3d108d14
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=ab61b813206e4d73abd216542edea54e
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=1e50da62d32b4432acafa39d329090a6
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=e54f8939a43743dd8e2d150de3ab0c38
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=c3f8f66c55b043b48fcd21e574fb9649
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f25a61154acc490995517f81cadb31ec
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=3cd64697faf54ee3832b664a187e8986
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=cef6e3316e214e0da3d9a2b2c342dde6
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=9213a520f66c45bba2b429e7e4b30abb
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=4cc0ccd5d9664a6cbe10c2d5dbe8b6eb
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=c972a17c9e22475b99e9011b84ab104b
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f3b99746035b476699222d915b1c7a07
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f8b8020723cf4dd3b42aa9ff67f5c5b7
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=9b9f629dd5074c20a250a41201b1cc03
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=c1c121d8db8d4af9828d3a5580492e86
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=f17630b7e11c499e9f270b2963df51d6
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=ff37a78e57d7477a9f7acb25fc70ae32
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=85daba8d71b14b3c82c74a770abcae71
+INFO     agendaubs:main.py:147 POST /api/v1/auth/login 401 rid=524e443d9e7e4eb6ad1918acff498b2b
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_ai_integracao.py: 1 warning
+tests/test_api.py: 10 warnings
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+app\__init__.py                    0      0   100%
+app\assistente.py                  2      0   100%
+app\auth.py                       87      2    98%   102-103
+app\comum.py                      48      0   100%
+app\db.py                         18      0   100%
+app\erros.py                       4      0   100%
+app\ia\__init__.py                 2      0   100%
+app\ia\assistente.py              60      5    92%   44-45, 63, 79, 82
+app\ia\classificador.py           32      0   100%
+app\ia\config.py                  45      0   100%
+app\ia\contratos.py               47      0   100%
+app\ia\emergencia.py              38      1    97%   76
+app\ia\excecoes.py                 4      0   100%
+app\ia\guarda.py                  71      2    97%   132, 147
+app\ia\guardrails.py              29      0   100%
+app\ia\prompting.py               14      0   100%
+app\ia\provedor.py                11      0   100%
+app\ia\providers\__init__.py       0      0   100%
+app\ia\providers\base.py          18      0   100%
+app\ia\providers\fallback.py       2      0   100%
+app\ia\providers\lmstudio.py      87      4    95%   35, 43, 79-80
+app\ia\providers\simulado.py      14      0   100%
+app\ia\service.py                 99      0   100%
+app\ia\telemetria.py              42      0   100%
+app\integracoes\__init__.py        0      0   100%
+app\integracoes\fhir.py           52      0   100%
+app\main.py                      127     14    89%   41-43, 47-52, 71-75
+app\privacidade.py                16      0   100%
+app\regras.py                     53      0   100%
+app\rotas\__init__.py              0      0   100%
+app\rotas\agendamento.py          38      0   100%
+app\rotas\autenticacao.py         12      1    92%   19
+app\rotas\cadastro.py             23      0   100%
+app\rotas\comunicacao.py          21      0   100%
+app\rotas\dependencias.py         12      0   100%
+app\rotas\fhir.py                 55      3    95%   65, 76, 79
+app\rotas\gestao.py               17      0   100%
+app\rotas\ia.py                   15      0   100%
+app\rotas\lista_espera.py         21      0   100%
+app\rotas\portal.py               63      0   100%
+app\schemas.py                    59      0   100%
+app\schemas_ia.py                 43      0   100%
+app\seed.py                       91      0   100%
+app\servicos\__init__.py           0      0   100%
+app\servicos\acesso.py            34      1    97%   52
+app\servicos\agendamento.py      172     16    91%   36, 48, 93-94, 108, 127, 137, 141, 154-155, 157, 224, 228, 263, 266-268
+app\servicos\cadastro.py          24      0   100%
+app\servicos\comunicacao.py      155     12    92%   40-41, 97, 181, 185, 187-189, 191-193, 238
+app\servicos\gestao.py            57      0   100%
+app\servicos\gestao_ia.py         17      0   100%
+app\servicos\lista_espera.py      75      6    92%   40, 113, 115-117, 121
+app\servicos\ofertas.py           28      1    96%   19
+app\servicos\tarefas.py           15      0   100%
+ml\__init__.py                     0      0   100%
+ml\avaliar.py                     27      3    89%   56-58
+ml\avaliar_acoes.py               66     66     0%   7-118
+ml\avaliar_ai_core.py            104    104     0%   6-156
+ml\avaliar_seguranca.py           72     72     0%   8-145
+------------------------------------------------------------
+TOTAL                           2338    313    87%
+Coverage JSON written to file docs/fase-03/evidencias/cobertura-final-revisada.json
+Required test coverage of 80% reached. Total coverage: 86.61%
+=========================== short test summary info ===========================
+FAILED tests/test_login_concorrente.py::test_au04_cento_e_vinte_senhas_erradas_nao_geram_erro_500
+1 failed, 469 passed, 12 warnings in 1127.52s (0:18:47)

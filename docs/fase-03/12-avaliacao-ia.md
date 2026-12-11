@@ -14,6 +14,12 @@ O ganho observado vem dos bloqueios sobre mensagens administrativas inseguras e 
 
 O JSON contém precisão, recall e F1 por classe, matriz de confusão, taxas aplicáveis, tempos médios e P95. Taxas de saídas inválidas e não fundamentadas são **null** quando não houve geração, em vez de alegar zero alucinações. Latências são locais, após aquecimento, sem ensaio dedicado de carga; outros processos podem interferir. Não representam inferência de modelo real.
 
+| Mecanismo | Latência média | P95 | Indicação de atendimento humano |
+|---|---|---|---|
+| Classificador tradicional | 1,65 ms | 2,24 ms | 72,22% |
+| Estratégia com guardrails, sem geração | 3,52 ms | 5,62 ms | 75,00% |
+| LLM real | não medido | não medido | não medido |
+
 ## Regressão histórica
 
 | Verificação | Baseline nova | Depois |

@@ -1,6 +1,6 @@
 # EloSaúde — produto e requisitos
 
-Atualizado em 10/12/2026 (Fase 02). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
+Atualizado em 11/12/2026 (Fase 03). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
 
 ## Diferenças em relação ao SRS original
 
@@ -72,6 +72,9 @@ Alteradas ou acrescentadas:
 | RN-11 | Consulta passada não se cancela: registra-se presença ou falta. |
 | RN-12 | O ACS vê somente as microáreas vinculadas ao próprio login. |
 | RN-13 | Cinco senhas erradas em 15 minutos bloqueiam o login pelo mesmo período. |
+| RN-14 | A lista de espera pode antecipar uma consulta: o aceite de vaga equivalente anterior substitui uma única consulta futura em transação. Outros tipos permanecem na fila. |
+| RN-15 | O LLM interpreta e orienta; não autoriza nem inicia escrita administrativa. |
+| RN-16 | Retenção e base legal dependem do DPO; proposta de configuração não ativa exclusão automática. |
 
 ## Critérios de aceite principais
 
@@ -87,6 +90,14 @@ Alteradas ou acrescentadas:
 
 Os requisitos RF e RNF, com situação e testes, estão na [matriz de rastreabilidade](fase-02/13-matriz-rastreabilidade.md).
 
+## Incremento da Fase 03: AI Core administrativo
+
+O assistente existente recebe um núcleo opcional de interpretação local: configuração validada, contrato de provedores, adaptador LM Studio, simulador de testes, prompts versionados, saída estruturada, guardrails, fallback e telemetria. A recuperação TF-IDF e o classificador tradicional continuam funcionando. Dados do histórico pessoal são lidos pelos serviços e retornados sem envio ao modelo.
+
+O modo padrão é desligado/sombra. Em modo assistido, a interpretação pode orientar aos formulários ou à recepção, sem realizar operações. O painel **Inteligência Artificial** exige gerente e distingue simulação, observação real e ausência de dados. Servidor LM Studio disponível não significa geração validada: nenhum modelo estava carregado nesta execução.
+
+Critérios adicionais: saída inválida ou divergente preserva agenda; indisponibilidade mantém os fluxos tradicionais; emergência precede modelos; abrir orientação não cancela; aceitar antecipação equivalente é atômico; eventos técnicos não guardam texto sensível. Requisitos RF-AI e RNF-AI, critérios e testes estão na [matriz da Fase 03](fase-03/14-matriz-rastreabilidade.md); [arquitetura e ADRs](fase-03/03-arquitetura-ai-core.md).
+
 ## Limitações do MVP
 
 - Ambiente local com dados fictícios; não homologado, não pronto para produção.
@@ -94,5 +105,5 @@ Os requisitos RF e RNF, com situação e testes, estão na [matriz de rastreabil
 - Sem gestão de usuários para uso fora da demonstração.
 - SQLite e um único processo.
 - IA avaliada apenas com mensagens sintéticas escritas pela própria equipe.
-- Sem retenção, cifra em repouso, TLS próprio ou relatório do titular.
+- Sem política aprovada de retenção, cifra em repouso, TLS próprio ou relatório do titular; a configuração da Fase 03 não executa exclusões.
 - Sem integração com e-SUS APS ou RNDS.

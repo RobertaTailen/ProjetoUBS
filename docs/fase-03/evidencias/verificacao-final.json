@@ -1,0 +1,16 @@
+{
+  "data": "2026-12-11",
+  "testes_aprovados": 470,
+  "testes_anteriores": 324,
+  "testes_novos": 146,
+  "avisos": 12,
+  "duracao_segundos": 1265.93,
+  "cobertura_app": {
+    "linhas_cobertas": 2001,
+    "instrucoes": 2069,
+    "percentual": 96.71338811019817
+  },
+  "cobertura_app_ml_percentual": 86.61248930710009,
+  "originais_preservados": 12,
+  "geracao_llm_real": "pendente; nenhum modelo carregado"
+}

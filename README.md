@@ -23,6 +23,7 @@ A demonstração **precisa ser pedida** com `AGENDAUBS_DEMO=1`. Sem isso não h�
 - API documentada (OpenAPI 3.1): http://localhost:8000/docs
 - Testes: `pytest -q --cov=app --cov=ml`
 - Avaliações da IA: `python -m ml.avaliar`, `python -m ml.avaliar_acoes`, `python -m ml.avaliar_seguranca`
+- Avaliação do AI Core: `python -m ml.avaliar_ai_core` (sem LLM); `--modelo-real` somente com modelo local já carregado.
 - Teste de carga: instruções em `tests/carga/locustfile.py`
 - Business case: `python -m negocio.business_case`
 
@@ -67,7 +68,8 @@ app/
   rotas/         HTTP e autorização (sem SQL)
   servicos/      casos de uso: acesso, cadastro, agendamento, lista de espera, comunicação, gestão
   regras.py      regras de negócio puras
-  ia/            classificador, guarda, emergência, assistente (sem acesso ao banco)
+  ia/            AI Core: classificador, guarda, emergência, assistente, provedores,
+                 prompts versionados, contratos, guardrails e telemetria (sem banco)
   integracoes/   tradução para FHIR (somente leitura)
   auth.py  db.py  schemas.py  seed.py  erros.py
   static/        telas em HTML e JavaScript puro
@@ -76,7 +78,7 @@ tests/           testes automatizados (inclui test_arquitetura.py) e carga
 docs/            produto, manual e relatórios das fases
 ```
 
-Documentos: [produto e requisitos](docs/PRODUTO.md) · [manual](docs/MANUAL.md) · [arquitetura](docs/fase-02/07-arquitetura.md) · [relatório da Fase 02](docs/fase-02/16-relatorio-final.md)
+Documentos: [produto e requisitos](docs/PRODUTO.md) · [manual](docs/MANUAL.md) · [AI Core e ADRs](docs/fase-03/03-arquitetura-ai-core.md) · [Fase 03](docs/fase-03/17-relatorio-final.md) · [histórico da Fase 02](docs/fase-02/16-relatorio-final.md)
 
 ## Limites antes de uso real
 
@@ -95,11 +97,14 @@ Não houve implantação pública, homologação institucional, auditoria indepe
 - Abra o portal pelo login `paciente` após carregar a base de teste. Para testar remarcação, escolha um horário futuro do mesmo tipo.
 - No login `profissional`, veja somente a agenda vinculada.
 - O cancelamento via mensagem da IA agora pede confirmação explícita pelo link; não cancela sozinho.
-- A FAQ com recuperação TF-IDF funciona sem chave, internet ou LLM. O assistente do portal tem interface de chat, sugestões rápidas e envio por Enter; a conversa é temporária e não fica salva após sair. Ele responde perguntas sobre a próxima consulta, comparecimentos e faltas usando apenas o histórico da conta autenticada; essas consultas usam o banco local e não enviam dados pessoais ao modelo generativo. Para experimentar geração local, execute o servidor LM Studio na porta 1234, configure `AGENDAUBS_LLM=1` e `AGENDAUBS_LLM_MODEL` com o identificador do modelo carregado. A API retorna um rascunho separado do texto institucional, que não é mostrado automaticamente ao paciente. Teste opcional não validado nesta entrega.
+- A FAQ com recuperação TF-IDF funciona sem chave, internet ou LLM. O assistente usa serviços de leitura do próprio histórico e não envia esses resultados ao modelo. O AI Core opcional interpreta solicitações administrativas com JSON validado, guardrails e fallback. Configure as variáveis `AGENDAUBS_AI_*` de `.env.example`; o padrão é geração desligada e modo sombra. O modo assistido orienta para os formulários e nunca escreve na agenda. [Configuração do LM Studio](docs/fase-03/05-integracao-lmstudio.md). A geração real permanece pendente: o servidor respondeu, mas nenhum modelo estava carregado; testes de infraestrutura usam simulador, identificado como tal.
+- O gerente dispõe da aba **Inteligência Artificial**, com status, modelo, métricas do processo, versões dos prompts e avaliações internas sintéticas. Os canais 192/188 ficam visíveis nos portais; a fila não é monitorada continuamente e não aciona socorro.
+- Quem já agendou pode permanecer na lista para antecipar consulta equivalente. Aceitar uma oferta anterior substitui uma única consulta futura do mesmo tipo de profissional em transação; falha preserva a original e solicitações de outros tipos permanecem.
+- Retenção e base legal continuam pendentes do DPO. `AGENDAUBS_ARMAZENAR_TEXTO=0` evita guardar novos textos de entrada; a proposta de prazo não ativa exclusões nem altera registros anteriores. Somente dados sintéticos.
 - Para processar lembretes de teste a cada cinco minutos, configure `AGENDAUBS_WORKER=1` antes de iniciar. Use apenas um processo.
 - Use uma base nova (por exemplo, `AGENDAUBS_DB=agendaubs_v2.db`) para garantir os vínculos de teste. Não sobrescreva dados existentes.
 - Acesse somente localmente com dados fictícios. No Windows, use `py -m venv .venv`, `.venv\Scripts\python.exe -m pip install -r requirements.txt` e `.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`.
 
 ## Verificação automatizada
 
-O resultado da última execução está em [docs/fase-02/11-testes-regressao.md](docs/fase-02/11-testes-regressao.md). Docker, CI e a validação oficial HL7 FHIR não foram executados.
+O resultado da execução atual está em [testes da Fase 03](docs/fase-03/13-testes-regressao.md). Docker, CI e a validação oficial HL7 FHIR não foram executados. Agentes, Function Calling, MCP, memória e RAG vetorial não foram implementados.

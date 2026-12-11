@@ -1,0 +1,62 @@
+[
+  {
+    "arquivo": "agendaubs_v2.db",
+    "sha256": "922C250F83DB8D5DE4A5F40EF539358C0435E28541608B8C0D077F19599741D4",
+    "preservado": true
+  },
+  {
+    "arquivo": "agendaubs_v2.db.backup-20261210-192005",
+    "sha256": "707BEE67AC77FF1F646306BD9A4E02AFECACDA2DAA3A6B37414F290836CD68F1",
+    "preservado": true
+  },
+  {
+    "arquivo": "AgendaUBS — app do paciente.html",
+    "sha256": "36CDD5E084F51ADE4E95C0799C5C15141DA9A0A33B0C9CA99C132ABE05CE2890",
+    "preservado": true
+  },
+  {
+    "arquivo": "AgendaUBS — app do paciente.pdf",
+    "sha256": "CBFE89AF8B82E29301E2433817C086CC6C9D3061758E677FD2086ABD3039749D",
+    "preservado": true
+  },
+  {
+    "arquivo": "AgendaUBS — Desafio de Férias M2.pptx",
+    "sha256": "041096B540091BBF566D86CBCACF596DAD420717C4859D58429F41756122CF8D",
+    "preservado": true
+  },
+  {
+    "arquivo": "AgendaUBS-prototipo-paciente.html",
+    "sha256": "A37A94017ECAAE17D2CD7C7014E8F6B291C2ABC58222BE70A7BE7F41A5C8DEDC",
+    "preservado": true
+  },
+  {
+    "arquivo": "SRS — AgendaUBS (Desafio de Férias M2).pdf",
+    "sha256": "DA0F471E0B518F2FFF3059336CC5A9AC54FAC5E3465467473BD91A919ECE1B9D",
+    "preservado": true
+  },
+  {
+    "arquivo": "M2_Aula_01.pptx",
+    "sha256": "143BA4A4FDD11DB4D755E061587CFE6859823DE6BF1B5F7056CBFB2AF3199E9C",
+    "preservado": true
+  },
+  {
+    "arquivo": "M2_Aula_02.pptx",
+    "sha256": "884763EA2CC8C5BFDEB3F512935C30B3D5C31B3692526200EF305C3010CDD633",
+    "preservado": true
+  },
+  {
+    "arquivo": "M2_Aula_03.pptx",
+    "sha256": "78DC19AEE9AAD45A998D10187CC5FB79796AAAD57ED8B46A89C03767AB48E5F4",
+    "preservado": true
+  },
+  {
+    "arquivo": "M2_Aula_04.pptx",
+    "sha256": "16DEC570C2EF516AD7FB830E3E694480A4BF9ED3784DD593AB13D64073529E3E",
+    "preservado": true
+  },
+  {
+    "arquivo": "M2_Aula_05.pptx",
+    "sha256": "B235B2EDECE350533466D419C6A7504893F20835BDBEFD4CCF5737D5032A2E32",
+    "preservado": true
+  }
+]

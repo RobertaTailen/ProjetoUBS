@@ -8,4 +8,4 @@ Há no máximo duas operações simultâneas de geração por processo; sem vaga
 
 O corpo HTTP fica limitado a 65.536 bytes e o conteúdo do modelo a 8.000 caracteres. Proxies do ambiente e redirecionamentos são desabilitados. Autenticação, portais, FHIR e operações convencionais não dependem do LLM. O status gerencial distingue geração desligada, modelo não configurado, modelo não carregado e indisponibilidade.
 
-O timeout de socket e a verificação de prazo não equivalem a um limite rígido de CPU do processo. Uma implantação real requer monitoramento e infraestrutura apropriada. O simulador e o servidor HTTP local dos testes validam a degradação; não representam velocidade de um modelo real.
+O timeout de socket e a verificação de prazo não equivalem a um limite rígido de CPU do processo. O limite de concorrência vale para chamadas ativas do cliente; desconectar não garante que o servidor interrompa imediatamente uma inferência em andamento. Uma implantação real requer monitoramento e infraestrutura apropriada. O simulador e o servidor HTTP local dos testes validam a degradação; não representam velocidade de um modelo real.

@@ -1,0 +1,20 @@
+{
+  "operacoes_antes": 49,
+  "operacoes_depois": 52,
+  "removidas": [],
+  "novas": [
+    [
+      "get",
+      "/api/v1/ia/avaliacoes"
+    ],
+    [
+      "get",
+      "/api/v1/ia/metricas"
+    ],
+    [
+      "get",
+      "/api/v1/ia/status"
+    ]
+  ],
+  "fhir_identico": true
+}
