@@ -37,7 +37,8 @@ class Telemetria:
         with self._trava:
             self._eventos.append(evento)
             erros = {"timeout", "erro-http", "indisponivel", "resposta-excessiva", "resposta-invalida",
-                     "saida-invalida", "resposta-nao-fundamentada", "falha-provedor", "estado-do-modelo-indisponivel"}
+                     "saida-invalida", "resposta-nao-fundamentada", "falha-provedor", "estado-do-modelo-indisponivel",
+                     "modelo-nao-carregado", "modelo-nao-configurado", "limite-concorrencia", "configuracao-invalida"}
             self._contagem.update(solicitacoes=1, falhas=int(evento.resultado in erros),
                                   fallbacks=int(evento.fallback), bloqueios=int(evento.bloqueio),
                                   encaminhamentos=int(evento.humano), simuladas=int(evento.simulado),

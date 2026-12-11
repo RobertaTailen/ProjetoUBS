@@ -11,7 +11,7 @@ from .config import ConfigIA, carregar_config
 from .contratos import InterpretacaoLLM, validar_saida
 from .excecoes import FalhaProvedor
 from .guardrails import fontes_seguras, saida_fundamentada, verificar_entrada
-from .prompting import catalogo, construir
+from .prompting import TEXTOS, catalogo, construir
 from .provedor import criar_provedor
 from .providers.fallback import responder
 from .telemetria import EventoIA, metricas
@@ -42,6 +42,13 @@ def perfil_da_mensagem(texto: str, leitura: dict, fontes: list[dict]) -> str:
 def interpretar(texto: str, tradicional: dict, leitura: dict, *, config=None, provedor=None) -> ResultadoIA:
     """Usado no assistente e na avaliação; config e provedor podem ser injetados por testes."""
     inicio = time.monotonic()
+    fontes = ([{"id": "faq-1", "texto": tradicional["resposta"], "fonte": tradicional["fontes"][0]}]
+              if tradicional.get("modo") == "recuperacao" and tradicional.get("fontes") else [])
+    if not fontes_seguras(fontes):
+        evento = EventoIA("tradicional", "intencao-v2", "", 0, "outro", "documento-inseguro", True, True, True, False)
+        metricas.registrar(evento)
+        return ResultadoIA({"resposta": TEXTOS["recepcao"], "acao": None,
+                            "fontes": [], "modo": "fallback"}, evento)
     try:
         config = config or carregar_config()
     except (ValueError, ValidationError):
@@ -50,8 +57,6 @@ def interpretar(texto: str, tradicional: dict, leitura: dict, *, config=None, pr
         return ResultadoIA(responder(tradicional), evento)
     if not config.habilitada:
         return ResultadoIA(responder(tradicional))
-    fontes = ([{"id": "faq-1", "texto": tradicional["resposta"], "fonte": tradicional["fontes"][0]}]
-              if tradicional.get("modo") == "recuperacao" and tradicional.get("fontes") else [])
     perfil = perfil_da_mensagem(texto, leitura, fontes)
     versao = catalogo()[perfil]["versao"]
     bloqueio = verificar_entrada(texto)
@@ -60,8 +65,6 @@ def interpretar(texto: str, tradicional: dict, leitura: dict, *, config=None, pr
         bloqueio = "emergencia"
     if os.getenv("AGENDAUBS_DEMO", "0") != "1":
         bloqueio = "somente-dados-sinteticos"
-    if not fontes_seguras(fontes):
-        bloqueio = "documento-inseguro"
     p = provedor or criar_provedor(config)
     saida, geracao, falha = None, None, bloqueio
     ocupou = False
@@ -103,7 +106,8 @@ def interpretar(texto: str, tradicional: dict, leitura: dict, *, config=None, pr
     evento = EventoIA(p.nome, p.modelo, "sistema-v1/" + versao,
                       round((time.monotonic() - inicio) * 1000, 2), saida.intent if saida else "outro",
                       falha or ("sombra" if config.modo == "sombra" else "validada"), bool(falha), bool(bloqueio),
-                      bool(falha) or bool(saida and saida.requires_human), p.nome == "simulado",
+                      resposta.get("modo") in ("fallback", "seguranca", "emergencia") or
+                      bool(not falha and config.modo == "assistido" and saida and saida.requires_human), p.nome == "simulado",
                       geracao.tokens_entrada if geracao else None, geracao.tokens_saida if geracao else None)
     metricas.registrar(evento)
     return ResultadoIA(resposta, evento, saida)
