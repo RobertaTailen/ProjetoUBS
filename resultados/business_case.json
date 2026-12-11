@@ -1,0 +1,47 @@
+{
+  "faltas_hoje_mes": 504,
+  "faltas_meta_mes": 324,
+  "consultas_recuperadas_mes": {
+    "conservador": 162,
+    "otimista": 234
+  },
+  "consultas_recuperadas_ano": {
+    "conservador": 1944,
+    "otimista": 2808
+  },
+  "capacidade_recuperada_mes_reais": {
+    "conservador": 18958.86,
+    "otimista": 27385.02
+  },
+  "capacidade_recuperada_ano_reais": {
+    "conservador": 227506.32,
+    "otimista": 328620.24
+  },
+  "custo_operacao_mes": {
+    "whatsapp_lembretes": 100.8,
+    "whatsapp_respostas": 0.0,
+    "sms": 57.6,
+    "hospedagem": 150.0,
+    "total": 308.4
+  },
+  "retorno_por_real": {
+    "conservador": 61,
+    "otimista": 89
+  },
+  "premissas": {
+    "consultas_agendadas_mes": 1800,
+    "absenteismo_atual": 0.28,
+    "absenteismo_meta": 0.18,
+    "cancelamentos_avisados": 0.05,
+    "reaproveitamento": 0.6,
+    "custo_por_consulta": 117.03,
+    "lembretes_por_consulta": 2,
+    "preco_whatsapp_utility": 0.035,
+    "preco_whatsapp_service": 0.035,
+    "respostas_gratuitas_mes": 1000,
+    "taxa_resposta": 0.6,
+    "sem_whatsapp": 0.2,
+    "preco_sms": 0.08,
+    "hospedagem_mes": 150.0
+  }
+}

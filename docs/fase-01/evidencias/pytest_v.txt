@@ -1,0 +1,92 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Scripts\python.exe
+rootdir: C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs
+plugins: anyio-4.16.0, locust-2.48.0, cov-7.1.0
+collecting ... collected 65 items
+
+tests/test_api.py::test_ct001_cadastro_paciente_e_duplicado PASSED       [  1%]
+tests/test_api.py::test_ct001b_exige_cns_ou_cpf PASSED                   [  3%]
+tests/test_api.py::test_ct001c_cadastro_aceita_nome_completo_do_bairro PASSED [  4%]
+tests/test_api.py::test_ct002_abrir_agenda_gera_vagas PASSED             [  6%]
+tests/test_api.py::test_ct003_lista_so_vagas_livres_por_tipo PASSED      [  7%]
+tests/test_api.py::test_ct010_agendar_e_vaga_ocupada PASSED              [  9%]
+tests/test_api.py::test_ct010b_indice_unico_protege_rn01_no_banco PASSED [ 10%]
+tests/test_api.py::test_ct011_idempotencia PASSED                        [ 12%]
+tests/test_api.py::test_ct012_duplicada_no_mesmo_dia PASSED              [ 13%]
+tests/test_api.py::test_ct013_vaga_no_passado PASSED                     [ 15%]
+tests/test_api.py::test_ct020_lembretes_48h_e_24h_sem_dado_clinico PASSED [ 16%]
+tests/test_api.py::test_ct021_so_lembretes_que_cabem_no_prazo PASSED     [ 18%]
+tests/test_api.py::test_ct022_confirmar_pelo_link PASSED                 [ 20%]
+tests/test_api.py::test_ct023_pendente_confirmacao PASSED                [ 21%]
+tests/test_api.py::test_ct030_cancelar_oferece_ao_mais_prioritario PASSED [ 23%]
+tests/test_api.py::test_ct031_aceite_cria_consulta_vinda_da_lista PASSED [ 24%]
+tests/test_api.py::test_ct032_recusa_e_expiracao_passam_ao_proximo PASSED [ 26%]
+tests/test_api.py::test_ct033_cancelamento_com_menos_de_24h_nao_oferece PASSED [ 27%]
+tests/test_api.py::test_ct034_paciente_cancela_pelo_link_e_libera_vaga PASSED [ 29%]
+tests/test_api.py::test_ct035_nao_entra_duas_vezes_na_lista PASSED       [ 30%]
+tests/test_api.py::test_ct040_presenca_falta_e_horarios PASSED           [ 32%]
+tests/test_api.py::test_ct041_faltosos_por_microarea PASSED              [ 33%]
+tests/test_api.py::test_ct050_indicadores PASSED                         [ 35%]
+tests/test_api.py::test_ct060_auditoria_registra_e_e_somente_inclusao PASSED [ 36%]
+tests/test_api.py::test_ct070_request_id_e_sem_cache PASSED              [ 38%]
+tests/test_api.py::test_ct071_contrato_openapi PASSED                    [ 40%]
+tests/test_api.py::test_ct072_demo_seed PASSED                           [ 41%]
+tests/test_api.py::test_base_teste_carregada_automaticamente_em_banco_vazio PASSED [ 43%]
+tests/test_api.py::test_maquina_de_estados PASSED                        [ 44%]
+tests/test_api.py::test_absenteismo_sem_base PASSED                      [ 46%]
+tests/test_api.py::test_ct080_sem_token_401_e_token_falso PASSED         [ 47%]
+tests/test_api.py::test_ct081_senha_errada PASSED                        [ 49%]
+tests/test_api.py::test_ct082_perfis PASSED                              [ 50%]
+tests/test_api.py::test_ct083_link_do_paciente_nao_exige_login PASSED    [ 52%]
+tests/test_api.py::test_ct084_senha_guardada_como_hash PASSED            [ 53%]
+tests/test_api.py::test_ct090_recursos_fhir_validos PASSED               [ 55%]
+tests/test_api.py::test_ct091_status_fhir_acompanham_a_consulta PASSED   [ 56%]
+tests/test_api.py::test_ct092_lista_de_espera_como_waitlist PASSED       [ 58%]
+tests/test_api.py::test_ct100_classificador_entende_intencoes[sim, vou sim-confirmar] PASSED [ 60%]
+tests/test_api.py::test_ct100_classificador_entende_intencoes[Confirmo!-confirmar] PASSED [ 61%]
+tests/test_api.py::test_ct100_classificador_entende_intencoes[n\xe3o vou poder ir-cancelar] PASSED [ 63%]
+tests/test_api.py::test_ct100_classificador_entende_intencoes[pode cancelar-cancelar] PASSED [ 64%]
+tests/test_api.py::test_ct100_classificador_entende_intencoes[d\xe1 pra mudar pra quinta?-remarcar] PASSED [ 66%]
+tests/test_api.py::test_ct100_classificador_entende_intencoes[qual o endere\xe7o do posto?-outro] PASSED [ 67%]
+tests/test_api.py::test_pergunta_sobre_horario_nao_vira_pedido_de_remarcacao[s\xf3 quero saber que horas] PASSED [ 69%]
+tests/test_api.py::test_pergunta_sobre_horario_nao_vira_pedido_de_remarcacao[que horas est\xe1 marcada minha consulta?] PASSED [ 70%]
+tests/test_api.py::test_pergunta_sobre_horario_nao_vira_pedido_de_remarcacao[qual dia ficou minha consulta?] PASSED [ 72%]
+tests/test_api.py::test_pergunta_sobre_horario_nao_vira_pedido_de_remarcacao[voc\xea sabe me dizer o hor\xe1rio?] PASSED [ 73%]
+tests/test_api.py::test_ct101_ia_nao_age_sozinha_sem_confianca PASSED    [ 75%]
+tests/test_api.py::test_ct102_resposta_sim_confirma_sozinha PASSED       [ 76%]
+tests/test_api.py::test_ct103_resposta_nao_cancela_e_oferece_vaga PASSED [ 78%]
+tests/test_api.py::test_ct104_remarcar_vira_tarefa_e_mantem_consulta PASSED [ 80%]
+tests/test_api.py::test_ct105_duvida_vai_para_recepcao PASSED            [ 81%]
+tests/test_api.py::test_pergunta_sobre_horario_vai_para_recepcao PASSED  [ 83%]
+tests/test_api.py::test_ct106_sem_resposta_ate_12h_vira_ligacao PASSED   [ 84%]
+tests/test_api.py::test_ct107_telefone_sem_consulta_e_permissoes PASSED  [ 86%]
+tests/test_api.py::test_ct108_indicadores_da_ia PASSED                   [ 87%]
+tests/test_api.py::test_ct109_metricas_do_modelo PASSED                  [ 89%]
+tests/test_portal.py::test_portal_isolamento PASSED                      [ 90%]
+tests/test_portal.py::test_remarcacao_transacional PASSED                [ 92%]
+tests/test_portal.py::test_portal_agenda_e_lista PASSED                  [ 93%]
+tests/test_portal.py::test_assistente PASSED                             [ 95%]
+tests/test_portal.py::test_assistente_conta_apenas_consultas_comparecidas_do_paciente PASSED [ 96%]
+tests/test_portal.py::test_assistente_responde_proxima_consulta_do_paciente PASSED [ 98%]
+tests/test_portal.py::test_assistente_conta_faltas_apenas_do_paciente PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_api.py: 11 warnings
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 8 durations =============================
+2.44s setup    tests/test_portal.py::test_portal_isolamento
+2.42s setup    tests/test_portal.py::test_remarcacao_transacional
+2.42s call     tests/test_api.py::test_base_teste_carregada_automaticamente_em_banco_vazio
+2.38s setup    tests/test_portal.py::test_portal_agenda_e_lista
+2.38s setup    tests/test_portal.py::test_assistente_conta_apenas_consultas_comparecidas_do_paciente
+2.34s setup    tests/test_portal.py::test_assistente_responde_proxima_consulta_do_paciente
+2.33s setup    tests/test_portal.py::test_assistente_conta_faltas_apenas_do_paciente
+2.31s setup    tests/test_portal.py::test_assistente
+================= 65 passed, 12 warnings in 87.64s (0:01:27) ==================

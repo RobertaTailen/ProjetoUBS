@@ -1,0 +1,47 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Material de curso de terceiros (slides): referência local, fora do versionamento
+formacao/
+
+# Bancos de dados operacionais e seus arquivos auxiliares
+*.db
+*.db.*
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Segredos e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs e temporários
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Sistema operacional e editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

@@ -1,0 +1,9 @@
+C1 20 agendamentos simultâneos na mesma vaga: {409: 19, 201: 1}
+C2 20 repetições simultâneas com a mesma Idempotency-Key: {200: 19, 201: 1}
+C3 20 aceites simultâneos da mesma oferta: {201: 1, 409: 19}
+C4 20 logins errados simultâneos (sem autenticação): {401: 20} em 6.0s
+C4 60 logins errados simultâneos (sem autenticação): {401: 24, 500: 36} em 13.4s
+C4 120 logins errados simultâneos (sem autenticação): {500: 92, 401: 28} em 23.3s
+C5 durabilidade: leitor mantém o banco ocupado por 8s enquanto se cadastra um paciente
+   resposta ao cliente: 201 id=52 em 0.02s
+   registros persistidos após liberar o banco: 0

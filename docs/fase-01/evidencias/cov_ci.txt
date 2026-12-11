@@ -1,0 +1,33 @@
+.................................................................        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_api.py: 11 warnings
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                Stmts   Miss  Cover
+---------------------------------------
+app\__init__.py         0      0   100%
+app\assistente.py      66     10    85%
+app\auth.py            76      6    92%
+app\db.py              18      0   100%
+app\fhir.py            83      5    94%
+app\ia.py              32      0   100%
+app\main.py           501     49    90%
+app\portal.py         106     21    80%
+app\regras.py          53      0   100%
+app\schemas.py         47      0   100%
+app\seed.py            87      0   100%
+ml\__init__.py          0      0   100%
+ml\avaliar.py          27      3    89%
+---------------------------------------
+TOTAL                1096     94    91%
+Required test coverage of 80% reached. Total coverage: 91.42%
+65 passed, 12 warnings in 83.86s (0:01:23)

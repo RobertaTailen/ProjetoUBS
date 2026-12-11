@@ -1,0 +1,2 @@
+operações=48 sem schema de resposta 2xx=48 que documentam 401/403/404/409=0 securitySchemes=False
+captura: True

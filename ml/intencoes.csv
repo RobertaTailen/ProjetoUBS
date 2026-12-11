@@ -1,0 +1,218 @@
+texto,intencao
+sim,confirmar
+Sim,confirmar
+sim vou,confirmar
+vou sim,confirmar
+confirmo,confirmar
+confirmado,confirmar
+pode confirmar,confirmar
+confirmo minha presença,confirmar
+estarei lá,confirmar
+estarei la sim,confirmar
+vou estar lá,confirmar
+ok,confirmar
+ok obrigado,confirmar
+ok vou,confirmar
+blz vou sim,confirmar
+beleza estarei la,confirmar
+certo vou comparecer,confirmar
+vou comparecer,confirmar
+irei,confirmar
+irei sim obrigada,confirmar
+pode contar comigo,confirmar
+tô indo sim,confirmar
+to indo,confirmar
+vo sim,confirmar
+vou siim,confirmar
+sim sim,confirmar
+sim confirmo,confirmar
+confirma,confirmar
+1,confirmar
+SIM,confirmar
+👍,confirmar
+👍 vou,confirmar
+combinado,confirmar
+combinado estarei la,confirmar
+tudo certo vou sim,confirmar
+obrigada vou estar la no horário,confirmar
+vou sim pode deixar,confirmar
+pode deixar que eu vou,confirmar
+sim estarei presente,confirmar
+presente,confirmar
+confirmadíssimo,confirmar
+vou levar meu filho no horário,confirmar
+sim vou levar minha mãe,confirmar
+ta confirmado,confirmar
+tá certo vou,confirmar
+eu vou,confirmar
+vou com certeza,confirmar
+com certeza,confirmar
+certeza que vou,confirmar
+estou confirmando,confirmar
+confirmando a consulta,confirmar
+sim obrigado pelo lembrete,confirmar
+oi sim vou,confirmar
+bom dia confirmo,confirmar
+boa tarde vou comparecer sim,confirmar
+não vou,cancelar
+nao vou,cancelar
+não vou poder ir,cancelar
+nao vou conseguir ir,cancelar
+não posso ir,cancelar
+nao posso,cancelar
+cancela,cancelar
+cancelar,cancelar
+pode cancelar,cancelar
+quero cancelar,cancelar
+cancela por favor,cancelar
+pode cancelar a consulta,cancelar
+desmarca,cancelar
+pode desmarcar,cancelar
+desmarcar,cancelar
+não preciso mais,cancelar
+nao preciso mais da consulta,cancelar
+já melhorei não preciso ir,cancelar
+ja fui atendido em outro lugar,cancelar
+não vou comparecer,cancelar
+infelizmente não vou poder,cancelar
+infelizmente nao consigo ir,cancelar
+2,cancelar
+NÃO,cancelar
+nao,cancelar
+não,cancelar
+vou viajar não vou,cancelar
+estou viajando cancela,cancelar
+mudei de cidade pode cancelar,cancelar
+não vou conseguir pode dar a vaga pra outra pessoa,cancelar
+pode passar minha vaga,cancelar
+pode dar minha vaga pra outro,cancelar
+nao vo,cancelar
+n vou,cancelar
+n posso ir,cancelar
+não irei,cancelar
+nao irei,cancelar
+estou internado não vou,cancelar
+to trabalhando nao vou conseguir,cancelar
+não tenho como ir,cancelar
+cancelem por favor,cancelar
+não quero mais,cancelar
+desisto da consulta,cancelar
+pode tirar meu nome,cancelar
+boa tarde não vou poder comparecer,cancelar
+oi não vou conseguir ir,cancelar
+quero remarcar,remarcar
+pode remarcar,remarcar
+remarcar,remarcar
+remarca pra mim,remarcar
+dá pra remarcar,remarcar
+da pra mudar o dia,remarcar
+posso mudar o horário,remarcar
+tem como mudar pra outro dia,remarcar
+preciso trocar o horário,remarcar
+pode ser na quinta,remarcar
+pode ser outro dia,remarcar
+consigo ir só a tarde,remarcar
+só posso de manhã,remarcar
+só consigo depois das 17h,remarcar
+tem horário semana que vem,remarcar
+pode passar para semana que vem,remarcar
+quero trocar o dia,remarcar
+não posso nesse dia mas posso outro,remarcar
+nesse horário não dá tem outro,remarcar
+tem vaga mais tarde,remarcar
+gostaria de reagendar,remarcar
+reagendar,remarcar
+reagenda por favor,remarcar
+pode adiar,remarcar
+dá pra adiantar,remarcar
+tem como ser mais cedo,remarcar
+quero mudar a data,remarcar
+mudar data,remarcar
+trocar horário,remarcar
+pode ser sexta feira,remarcar
+consegue me encaixar outro dia,remarcar
+nesse dia trabalho pode ser sábado,remarcar
+tem algum horário na segunda,remarcar
+remarcação,remarcar
+preciso remarcar minha consulta,remarcar
+não vou nesse dia queria outro,remarcar
+dá pra trocar pra amanhã,remarcar
+podemos mudar pra outra semana,remarcar
+outro horário por favor,remarcar
+queria ver outra data,remarcar
+qual o endereço,outro
+onde fica o posto,outro
+preciso levar algum exame,outro
+tenho que levar o cartão do sus,outro
+preciso levar documento,outro
+precisa estar em jejum,outro
+qual médico vai me atender,outro
+quem é o médico,outro
+quanto tempo demora,outro
+posso levar acompanhante,outro
+meu filho pode ir comigo,outro
+que consulta é essa,outro
+não marquei nenhuma consulta,outro
+acho que é engano,outro
+número errado,outro
+quem é,outro
+oi,outro
+olá,outro
+bom dia,outro
+boa noite,outro
+obrigado,outro
+?,outro
+??,outro
+hã,outro
+não entendi,outro
+o que é isso,outro
+tenho dúvida sobre o remédio,outro
+estou com dor posso ir antes,outro
+preciso de atestado,outro
+a receita venceu,outro
+quero falar com a enfermeira,outro
+quero falar com alguém,outro
+posso ligar,outro
+qual o telefone do posto,outro
+estou sem o cartão,outro
+meu nome está errado,outro
+mudei de telefone,outro
+esse número não é mais dela,outro
+ela faleceu,outro
+não sou eu é minha mãe,outro
+talvez,outro
+não sei ainda,outro
+vou ver e te aviso,outro
+depende do trabalho,outro
+acho que sim,outro
+acho que não,outro
+vou comparecer na data marcada,confirmar
+confirmo que estarei presente,confirmar
+"sim, pode contar comigo",confirmar
+"está tudo certo, estarei lá",confirmar
+estarei presente no horário marcado,confirmar
+vou estar lá para a consulta,confirmar
+infelizmente não vou conseguir comparecer,cancelar
+não poderei ir à consulta marcada,cancelar
+preciso desmarcar meu atendimento,cancelar
+quero cancelar o horário que marquei,cancelar
+não vou conseguir chegar para a consulta,cancelar
+"por favor, cancele minha consulta",cancelar
+gostaria de mudar para outro horário,remarcar
+quero transferir minha consulta para sexta,remarcar
+"não consigo nesse horário, pode ser mais tarde?",remarcar
+tem vaga em outro dia?,remarcar
+preciso trocar minha consulta para semana que vem,remarcar
+é possível antecipar para a manhã?,remarcar
+que horas está marcada minha consulta?,outro
+só quero saber o horário,outro
+qual dia ficou minha consulta?,outro
+me lembra a data da consulta,outro
+minha consulta está marcada para qual horário?,outro
+vocês podem informar o horário?,outro
+quero saber onde será o atendimento,outro
+qual é o endereço da unidade?,outro
+qual profissional vai me atender?,outro
+"oi, preciso tirar uma dúvida",outro
+"não estou pedindo para mudar, só quero saber a hora",outro
+você sabe me dizer o horário?,outro

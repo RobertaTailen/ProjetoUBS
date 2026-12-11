@@ -1,0 +1,30 @@
+.................................................................        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_api.py: 11 warnings
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+app\__init__.py         0      0   100%
+app\assistente.py      66     10    85%   49-50, 76, 92-97, 100, 103
+app\auth.py            76      6    92%   38, 72-73, 79-80, 82
+app\db.py              18      0   100%
+app\fhir.py            83      5    94%   149-151, 153, 166, 171
+app\ia.py              32      0   100%
+app\main.py           501     49    90%   106-116, 122-126, 214, 228, 271-272, 319, 335, 346, 399, 431, 453-454, 456, 555, 559, 574, 617, 675-676, 721, 754, 789, 793-802, 892, 910
+app\portal.py         106     21    80%   30, 51, 55, 80-87, 97-98, 113-120
+app\regras.py          53      0   100%
+app\schemas.py         47      0   100%
+app\seed.py            87      0   100%
+-------------------------------------------------
+TOTAL                1069     91    91%
+65 passed, 12 warnings in 84.35s (0:01:24)

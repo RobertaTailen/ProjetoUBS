@@ -1,0 +1,22 @@
+.................................s.s...................                  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name                Stmts   Miss  Cover
+---------------------------------------
+app/__init__.py         0      0   100%
+app/assistente.py      34      7    79%
+app/auth.py            76      6    92%
+app/db.py              18      0   100%
+app/fhir.py            83     27    67%
+app/ia.py              32      0   100%
+app/main.py           492     50    90%
+app/portal.py         102     21    79%
+app/regras.py          53      0   100%
+app/schemas.py         47      0   100%
+app/seed.py            62      0   100%
+ml/__init__.py          0      0   100%
+ml/avaliar.py          27      3    89%
+---------------------------------------
+TOTAL                1026    114    89%
+53 passed, 2 skipped in 20.91s

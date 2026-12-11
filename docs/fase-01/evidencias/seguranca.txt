@@ -1,0 +1,33 @@
+== S1 /demo/seed sem autenticação (banco vazio, AUTO_SEED=0)
+status 200 {'pacientes': 30, 'profissionais': 3}
+login paciente/paciente123 criado pelo anônimo: 200
+== S2 tokens previsíveis do seed no link público
+tokens previsíveis: 362
+token: hoje-362 | GET sem login: {'paciente': 'Sebastião', 'inicio': '2027-01-11T11:00:00', 'status': 'AGENDADA', 'unidade': 'UBS Fátima'}
+POST cancelar sem login: 200 CANCELADA
+== S3 segredo padrão permite forjar token de gerente
+GET /auditoria: 200 | GET /pacientes: 200
+== S4 força bruta no login
+25 tentativas erradas: {401: 25} | depois, senha certa: 200
+== S5 limit negativo
+/pacientes?limit=-1 -> 30 | /auditoria?limit=-1 -> 39 registros (teto declarado 500)
+== S6 X-Request-ID do cliente
+tamanho refletido: 5010
+== S7 cabeçalhos de segurança
+{'content-security-policy': None, 'x-frame-options': None, 'x-content-type-options': None, 'strict-transport-security': None, 'referrer-policy': None}
+== S8 validação de entrada
+nome só com espaços / CPF 000... -> 201
+datas impossíveis em /indicadores -> 200
+== S9 contas demo persistem com AGENDAUBS_DEMO=0
+login gerente/gerente123 com DEMO=0: 200
+DEMO=0 sem segredo -> Defina AGENDAUBS_SECRET fora da demonstração
+DEMO=0 em banco novo: usuários = 0 (não há rota para criar usuário)
+== S10 oferta vencida continua reservando a vaga sem o job
+10h depois (validade 2h): vaga listada livre? False | agendar: 409 Vaga reservada | aceite: 409
+== S11 quem agenda direto continua na lista de espera
+ainda na fila: True
+== S12 equipe cancela consulta que já passou
+cancelar consulta de 6 dias atrás: 200
+== S13 caminho LLM com resposta simulada (sem chamar o LM Studio)
+modo rag_local | chaves ['acao', 'fontes', 'modo', 'resposta', 'sugestao_ia'] | enviado ao modelo: No portal, selecione o tipo de atendimento, a data e um horá
+LLM indisponível -> modo recuperacao

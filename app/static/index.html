@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EloSaúde — UBS Fátima</title>
+<link rel="icon" type="image/svg+xml" href="/static/elosaude.svg">
+<style>
+  :root {
+    --verde: #0b6e4f;
+    --verde-escuro: #084b39;
+    --verde-claro: #e8f4ef;
+    --texto: #1d2b25;
+    --cinza: #65736d;
+    --borda: #e0e8e4;
+    --alerta: #a45a08;
+    --erro: #b42318;
+    --fundo: #f4f7f5;
+    --sombra: 0 12px 32px rgba(20, 54, 40, .07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(ellipse at top, #edf5f1 0, var(--fundo) 48rem);
+    color: var(--texto);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 13px max(20px, calc((100vw - 1180px) / 2));
+    color: #fff;
+    background: linear-gradient(110deg, var(--verde-escuro), var(--verde));
+    box-shadow: 0 3px 14px rgba(7, 52, 37, .16);
+  }
+  header h1 { display: flex; align-items: center; gap: 12px; flex: 1; margin: 0; font-size: 19px; letter-spacing: -.025em; }
+  .brand-logo { display: block; width: 38px; height: 38px; flex: 0 0 38px; }
+  header small { opacity: .84; font-size: 13px; font-weight: 400; letter-spacing: 0; }
+  header a { color: #fff; font-size: 13px; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 3px; }
+  header a:hover { text-decoration-color: #fff; }
+  nav {
+    display: flex;
+    gap: 6px;
+    padding: 8px max(12px, calc((100vw - 1180px) / 2));
+    overflow-x: auto;
+    border-bottom: 1px solid var(--borda);
+    background: rgba(255,255,255,.94);
+    scrollbar-width: thin;
+  }
+  nav button {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--cinza);
+    font-size: 14px;
+    font-weight: 550;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .16s ease, color .16s ease;
+  }
+  nav button:hover { background: #f1f6f3; color: var(--verde-escuro); }
+  nav button.ativo { background: var(--verde-claro); color: var(--verde-escuro); font-weight: 700; }
+  main { width: min(1180px, 100%); margin: 0 auto; padding: 28px 24px 64px; }
+  section { display: none; }
+  section.ativo { display: block; }
+  .card {
+    margin-bottom: 18px;
+    padding: 22px;
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: var(--sombra);
+  }
+  .card h2 { margin: 0 0 16px; font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
+  .linha { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+  label { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: #47574f; font-size: 13px; font-weight: 600; }
+  .linha > label { flex: 1 1 150px; }
+  input, select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #d5e0da;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus, select:focus { border-color: var(--verde); outline: 0; box-shadow: 0 0 0 3px rgba(11,110,79,.12); }
+  button.btn {
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid var(--verde);
+    border-radius: 9px;
+    background: var(--verde);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  button.btn:hover { transform: translateY(-1px); border-color: var(--verde-escuro); background: var(--verde-escuro); box-shadow: 0 4px 12px rgba(11,110,79,.16); }
+  button.btn:focus-visible, nav button:focus-visible, a:focus-visible { outline: 3px solid #d69a24; outline-offset: 2px; }
+  button.sec { border-color: #cbd9d1; background: #fff; color: var(--verde-escuro); }
+  button.sec:hover { border-color: #9eb8aa; background: #f6faf8; }
+  button.perigo { border-color: #edc7c3; background: #fff; color: var(--erro); }
+  button.perigo:hover { border-color: var(--erro); background: #fff7f6; }
+  button.pequeno { min-height: 32px; padding: 5px 10px; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 10px; border-bottom: 1px solid #edf1ee; text-align: left; vertical-align: middle; }
+  th { background: #f8faf9; color: var(--cinza); font-size: 11px; font-weight: 700; letter-spacing: .055em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: 0; }
+  .badge { display: inline-block; padding: 4px 9px; border-radius: 99px; background: #eef1f3; color: var(--cinza); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .AGENDADA { background: #f0f3f2; color: #59665f; }
+  .CONFIRMADA { background: var(--verde-claro); color: var(--verde-escuro); }
+  .COMPARECEU { background: #eaf1ff; color: #2454a6; }
+  .FALTOU { background: #fff0ee; color: var(--erro); }
+  .CANCELADA { background: #f3f4f6; color: #858d89; text-decoration: line-through; }
+  tr.pendente td { background: #fff9eb; }
+  .aviso { color: var(--alerta); font-size: 12px; font-weight: 650; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .kpi { padding: 18px; border: 1px solid var(--borda); border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgba(20,54,40,.045); }
+  .kpi b { display: block; color: var(--verde); font-size: 30px; letter-spacing: -.04em; }
+  .kpi span { color: var(--cinza); font-size: 13px; }
+  .msg { margin: 10px 0; padding: 14px; border: 1px solid #d9eae1; border-left: 4px solid var(--verde); border-radius: 10px; background: #f4faf7; font-size: 14px; }
+  .msg a { word-break: break-all; }
+  #toast {
+    position: fixed;
+    z-index: 10;
+    bottom: 22px;
+    left: 50%;
+    display: none;
+    max-width: min(560px, 90vw);
+    padding: 12px 18px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 11px;
+    background: #20352b;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    color: #fff;
+    font-size: 14px;
+  }
+  #toast.erro { background: var(--erro); }
+  .vazio { padding: 5px 0; color: var(--cinza); font-size: 14px; line-height: 1.55; }
+  .paciente-tela { max-width: 460px; margin: clamp(30px, 7vh, 68px) auto 40px; text-align: center; }
+  .paciente-tela .card { padding: clamp(24px, 5vw, 40px); }
+  .paciente-tela h2 { margin-bottom: 24px; font-size: 23px; letter-spacing: -.025em; }
+  .paciente-tela .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+  .paciente-tela button.btn { min-height: 46px; padding: 12px 20px; font-size: 15px; }
+  .paciente-tela .vazio { margin-top: 20px; }
+  .rodape { margin-top: 26px; color: var(--cinza); font-size: 12px; line-height: 1.5; text-align: center; }
+  dialog { width: min(520px, calc(100vw - 28px)); padding: 24px; border: 1px solid var(--borda); border-radius: 15px; box-shadow: 0 24px 70px rgba(0,0,0,.2); }
+  dialog::backdrop { background: rgba(13,35,26,.42); backdrop-filter: blur(2px); }
+  body.modo-paciente nav, body.modo-paciente header label, body.modo-paciente header button,
+  body.modo-paciente header a, body.modo-paciente header small { display: none; }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
+    header h1 { flex-basis: 100%; font-size: 17px; }
+    header small { display: none; }
+    header #quem { flex: 1; }
+    main { padding: 20px 14px 44px; }
+    .card { padding: 17px; border-radius: 12px; }
+    .linha > label { flex-basis: 100%; }
+    .linha > button { flex: 1 1 auto; }
+    table { min-width: 600px; }
+    th, td { padding: 9px 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><img class="brand-logo" src="/static/elosaude.svg" alt="" aria-hidden="true"><span>EloSaúde</span><small>· UBS Fátima · Viçosa/MG · ambiente local de testes</small></h1>
+  <span id="quem" style="font-size:14px"></span>
+  <button class="btn sec pequeno" id="btnSair" onclick="sair()" style="display:none">Sair</button>
+  <a href="/docs" target="_blank" style="color:#fff;font-size:13px">API (OpenAPI)</a>
+</header>
+<nav id="abas">
+  <button data-aba="recepcao" class="ativo">Recepção</button>
+  <button data-aba="tarefas">Tarefas <span id="contTarefas" class="badge" style="display:none"></span></button>
+  <button data-aba="lembretes">Lembretes e IA</button>
+  <button data-aba="espera">Lista de espera</button>
+  <button data-aba="painel">Painel</button>
+  <button data-aba="cadastros">Cadastros</button>
+  <button data-aba="busca">Busca ativa</button>
+</nav>
+
+<main><dialog id="dlgRemarca"><h2>Remarcar consulta</h2><label>Nova data<input id="rData" type="date"></label><button class="btn" onclick="buscarRemarcaEquipe()">Buscar horários</button><div id="rVagas"></div><button class="btn sec" onclick="$('dlgRemarca').close()">Voltar</button></dialog>
+  <!-- ===== Login ===== -->
+  <section id="login">
+    <div class="paciente-tela"><div class="card">
+      <h2>Entrar no EloSaúde</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;text-align:left">
+        <label>Usuário <input id="lUser" autocomplete="username"></label>
+        <label>Senha <input id="lSenha" type="password" autocomplete="current-password"
+               onkeydown="if(event.key==='Enter')entrar()"></label>
+        <button class="btn" onclick="entrar()">Entrar</button>
+      </div>
+      <p class="vazio" style="margin-top:16px">Credenciais de teste: gerente/gerente123, recepcao/recepcao123, acs/acs123, paciente/paciente123, profissional/profissional123</p>
+    </div></div>
+  </section>
+
+  <!-- ===== Tarefas da recepção ===== -->
+  <section id="tarefas">
+    <div class="card">
+      <h2>Fila da recepção</h2>
+      <div id="listaTarefas"></div>
+    </div>
+  </section>
+
+  <!-- ===== Busca ativa (ACS) ===== -->
+  <section id="busca">
+    <div class="card">
+      <div class="linha"><label>De <input type="date" id="bIni"></label><label>Até <input type="date" id="bFim"></label>
+        <button class="btn" onclick="carregarBusca()">Atualizar</button></div>
+    </div>
+    <div class="card"><h2>Faltosos por região/bairro</h2><div id="buscaFaltosos"></div></div>
+  </section>
+
+  <!-- ===== Recepção ===== -->
+  <section id="recepcao" class="ativo">
+    <div class="card">
+      <h2>Agendar consulta</h2>
+      <div class="linha">
+        <label>Data <input type="date" id="vData"></label>
+        <label>Profissional
+          <select id="vTipo"><option value="">Todos</option><option value="medico">Médico</option>
+            <option value="enfermeiro">Enfermeiro</option><option value="dentista">Dentista</option></select>
+        </label>
+        <label>Paciente <select id="vPaciente"></select></label>
+        <label>Canal <select id="vCanal"><option value="recepcao">Recepção</option><option value="remoto">Remoto (app/WhatsApp)</option></select></label>
+        <button class="btn" onclick="buscarVagas()">Ver vagas livres</button>
+      </div>
+      <div id="vagas" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>Consultas do dia</h2>
+      <div class="linha"><label>Data <input type="date" id="cData"></label>
+        <button class="btn sec" onclick="carregarConsultas()">Atualizar</button></div>
+      <p class="vazio">Linhas em destaque: consulta sem confirmação nas próximas 12 horas. Entre em contato com o paciente.</p>
+      <div id="consultas"></div>
+    </div>
+  </section>
+
+  <!-- ===== Lembretes ===== -->
+  <section id="lembretes">
+    <div class="card">
+      <h2>Prévia de lembretes (48h e 24h antes)</h2>
+      <p class="vazio">As mensagens não são enviadas a pacientes. Gere uma prévia e use respostas fictícias para testar a interpretação e o fluxo de atendimento.</p>
+      <button class="btn" onclick="processarLembretes()">Gerar prévias</button>
+      <div id="enviados" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ===== Lista de espera ===== -->
+  <section id="espera">
+    <div class="card">
+      <h2>Entrar na lista de espera</h2>
+      <div class="linha">
+        <label>Paciente <select id="lPaciente"></select></label>
+        <label>Profissional <select id="lTipo"><option value="medico">Médico</option><option value="enfermeiro">Enfermeiro</option><option value="dentista">Dentista</option></select></label>
+        <label>Prioridade <select id="lPrio"><option value="1">1 — alta</option><option value="2">2 — média</option><option value="3" selected>3 — normal</option></select></label>
+        <button class="btn" onclick="entrarLista()">Adicionar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Fila (ordem de atendimento)</h2>
+      <p class="vazio">Quando uma consulta é cancelada com 24h ou mais de antecedência, a vaga é oferecida ao primeiro da fila, que tem 2h para aceitar.</p>
+      <div id="lista"></div>
+    </div>
+  </section>
+
+  <!-- ===== Painel ===== -->
+  <section id="painel">
+    <div class="card">
+      <div class="linha">
+        <label>De <input type="date" id="pIni"></label>
+        <label>Até <input type="date" id="pFim"></label>
+        <button class="btn" onclick="carregarPainel()">Atualizar</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card" style="margin-top:16px"><h2>Absenteísmo por profissional</h2><div id="porProf"></div></div>
+    <div class="card"><h2>Faltosos por região/bairro (busca ativa dos ACS)</h2><div id="faltosos"></div></div>
+  </section>
+
+  <!-- ===== Cadastros ===== -->
+  <section id="cadastros">
+    <div class="card">
+      <h2>Novo paciente</h2>
+      <div class="linha">
+        <label>Nome <input id="nNome"></label>
+        <label>CNS (15 dígitos) <input id="nCns" inputmode="numeric"></label>
+        <label>Telefone (DDD+número) <input id="nTel" inputmode="numeric"></label>
+        <label>Canal <select id="nCanal"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option></select></label>
+        <label>Região / bairro <input id="nMicro" style="min-width:140px"></label>
+        <button class="btn" onclick="novoPaciente()">Cadastrar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Abrir agenda</h2>
+      <div class="linha">
+        <label>Profissional <select id="aProf"></select></label>
+        <label>Data <input type="date" id="aData"></label>
+        <label>Início <input type="time" id="aIni" value="08:00"></label>
+        <label>Fim <input type="time" id="aFim" value="12:00"></label>
+        <label>Duração (min) <input type="number" id="aDur" value="20" min="10" max="120" style="min-width:80px"></label>
+        <button class="btn" onclick="abrirAgenda()">Gerar vagas</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Novo profissional</h2>
+      <div class="linha">
+        <label>Nome <input id="fNome"></label>
+        <label>Tipo <select id="fTipo"><option value="medico">Médico</option><option value="enfermeiro">Enfermeiro</option><option value="dentista">Dentista</option></select></label>
+        <button class="btn" onclick="novoProfissional()">Cadastrar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tela do paciente (link do lembrete) ===== -->
+  <section id="confirmar">
+    <div class="paciente-tela"><div class="card" id="telaPaciente"></div>
+      <p class="rodape">Ambiente local de testes · não homologado para atendimento real · dados fictícios</p></div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const API = "/api/v1";
+const $ = id => document.getElementById(id);
+const hoje = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const somaDias = (d, n) => { const x = new Date(d + "T12:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const fmtHora = s => s.slice(11, 16);
+const fmtDataHora = s => `${s.slice(8, 10)}/${s.slice(5, 7)} ${s.slice(11, 16)}`;
+const nomeTipo = { medico: "Médico", enfermeiro: "Enfermeiro", dentista: "Dentista" };
+const pct = v => v === null || v === undefined ? "—" : `${String(v).replace(".", ",")}%`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function toast(texto, erro = false) {
+  const t = $("toast"); t.textContent = texto; t.className = erro ? "erro" : ""; t.style.display = "block";
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 4500);
+}
+
+let sessao = null;
+try { sessao = JSON.parse(sessionStorage.getItem("agendaubs") || "null"); } catch { sessao = null; }
+const ABAS = { recepcao: ["recepcao", "tarefas", "espera"], gerente: ["recepcao", "tarefas", "lembretes", "espera", "painel", "cadastros"],
+               acs: ["busca"], integracao: ["lembretes"] };
+
+async function entrar() {
+  const r = await fetch(API + "/auth/login", { method: "POST", headers: { "Content-Type": "application/json" },
+                                              body: JSON.stringify({ login: $("lUser").value.trim(), senha: $("lSenha").value }) });
+  const d = await r.json();
+  if (!r.ok) return toast(d.detail ? `${d.title}: ${d.detail}` : "Não foi possível entrar", true);
+  sessao = d;
+  try { sessionStorage.setItem("agendaubs", JSON.stringify(d)); } catch {}
+  $("lSenha").value = "";
+  iniciar();
+}
+function sair() { sessao = null; try { sessionStorage.removeItem("agendaubs"); } catch {} iniciar(); }
+
+async function api(metodo, caminho, corpo, extras = {}) {
+  const headers = { ...(sessao ? { Authorization: "Bearer " + sessao.token } : {}), ...extras };
+  if (corpo) headers["Content-Type"] = "application/json";
+  const r = await fetch(API + caminho, { method: metodo, headers, body: corpo ? JSON.stringify(corpo) : undefined });
+  const dados = await r.json().catch(() => ({}));
+  if (r.status === 401 && sessao) { sair(); toast("Sessão expirada. Entre de novo.", true); throw dados; }
+  if (!r.ok) { toast(`${dados.title || "Erro"}: ${dados.detail || r.status}`, true); throw dados; }
+  return dados;
+}
+
+// ---- navegação
+document.querySelectorAll("#abas button").forEach(b => b.onclick = () => mostrar(b.dataset.aba));
+function mostrar(aba) {
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("ativo", s.id === aba));
+  document.querySelectorAll("#abas button").forEach(b => b.classList.toggle("ativo", b.dataset.aba === aba));
+  document.body.classList.toggle("modo-paciente", aba === "confirmar" || aba === "login");
+  ({ recepcao: carregarConsultas, espera: carregarLista, painel: carregarPainel, tarefas: carregarTarefas,
+     busca: carregarBusca }[aba] || (() => {}))();
+}
+
+// ---- dados de apoio
+async function carregarPacientes() {
+  const ps = await api("GET", "/pacientes?limit=200");
+  const opts = ps.map(p => `<option value="${p.id}">${esc(p.nome)} · CNS ${esc(p.cns || p.cpf)}</option>`).join("");
+  $("vPaciente").innerHTML = opts; $("lPaciente").innerHTML = opts;
+}
+async function carregarProfissionais() {
+  const ps = await api("GET", "/profissionais");
+  $("aProf").innerHTML = ps.map(p => `<option value="${p.id}">${esc(p.nome)} (${nomeTipo[p.tipo]})</option>`).join("");
+}
+
+// ---- recepção
+async function buscarVagas() {
+  const tipo = $("vTipo").value;
+  const vagas = await api("GET", `/vagas?data=${$("vData").value}${tipo ? "&tipo=" + tipo : ""}`);
+  $("vagas").innerHTML = vagas.length ? `<table><tr><th>Hora</th><th>Profissional</th><th></th></tr>${vagas.map(v =>
+    `<tr><td>${fmtHora(v.inicio)}</td><td>${esc(v.profissional)} · ${nomeTipo[v.tipo]}</td>
+     <td><button class="btn pequeno" onclick="agendar(${v.id})">Agendar</button></td></tr>`).join("")}</table>`
+    : `<p class="vazio">Nenhuma vaga livre nesta data.</p>`;
+}
+async function agendar(vagaId) {
+  const c = await api("POST", "/consultas",
+    { vaga_id: vagaId, paciente_id: Number($("vPaciente").value), canal_origem: $("vCanal").value },
+    { "Idempotency-Key": crypto.randomUUID() });
+  toast(`Consulta agendada para ${fmtDataHora(c.inicio)}. Lembretes programados.`);
+  $("cData").value = c.inicio.slice(0, 10);
+  buscarVagas(); carregarConsultas();
+}
+async function carregarConsultas() {
+  const cs = await api("GET", `/consultas?data=${$("cData").value}`);
+  $("consultas").innerHTML = cs.length ? `<table><tr><th>Hora</th><th>Paciente</th><th>Profissional</th><th>Status</th><th>Ações</th></tr>${cs.map(c => `
+    <tr class="${c.pendente_confirmacao ? "pendente" : ""}">
+      <td>${fmtHora(c.inicio)}</td>
+      <td>${esc(c.paciente)}${c.origem_lista_espera ? ' <span class="badge">lista de espera</span>' : ""}
+        ${c.pendente_confirmacao ? '<br><span class="aviso">Sem confirmação: ligar</span>' : ""}</td>
+      <td>${esc(c.profissional)}</td>
+      <td><span class="badge ${c.status}">${c.status}</span></td>
+      <td>${["AGENDADA", "CONFIRMADA"].includes(c.status) ? `
+        <button class="btn pequeno" onclick="presenca(${c.id}, true)">Compareceu</button>
+        <button class="btn sec pequeno" onclick="presenca(${c.id}, false)">Faltou</button>
+        <button class="btn perigo pequeno" onclick="cancelar(${c.id})">Cancelar</button>
+        <button class="btn sec pequeno" onclick="remarcaEquipe(${c.id},0)">Remarcar</button>
+        <a href="#confirmar/${c.token}" style="font-size:12px">link do paciente</a>` : ""}</td>
+    </tr>`).join("")}</table>` : `<p class="vazio">Nenhuma consulta nesta data.</p>`;
+}
+async function presenca(id, compareceu) {
+  await api("POST", `/consultas/${id}/presenca`, { compareceu });
+  toast(compareceu ? "Presença registrada." : "Falta registrada."); carregarConsultas();
+}
+async function cancelar(id) {
+  if (!confirm("Cancelar esta consulta e liberar a vaga?")) return;
+  const r = await api("POST", `/consultas/${id}/cancelamento`);
+  toast(r.oferta_lista_espera ? `Vaga oferecida a ${r.oferta_lista_espera.paciente} (lista de espera).`
+                              : "Consulta cancelada; vaga liberada.");
+  carregarConsultas();
+}
+
+// ---- lembretes
+async function processarLembretes() {
+  const r = await api("POST", "/jobs/lembretes");
+  const partes = r.enviados.map(e => {
+    const link = e.mensagem.match(/https?:\/\/\S+/)[0];
+    const local = link.replace(/^https?:\/\/[^/]+/, "");
+    return `<div class="msg"><b>${e.canal.toUpperCase()} → ${e.telefone}</b> (lembrete ${e.tipo})<br>
+      ${esc(e.mensagem.replace(link, ""))}<a href="${esc(local)}">${esc(link)}</a>
+      <div class="linha" style="margin-top:10px"><label style="flex:1">Resposta do paciente (simulada)
+        <input id="resp-${e.lembrete_id}" placeholder="ex.: sim vou / não vou poder / dá pra mudar pra quinta?"></label>
+        <button class="btn pequeno" onclick="simularResposta(${e.lembrete_id}, '${e.telefone_completo}', ${e.consulta_id})">Enviar resposta</button></div>
+      <div id="ia-${e.lembrete_id}"></div></div>`;
+  });
+  $("enviados").innerHTML = (partes.join("") || `<p class="vazio">Nenhum lembrete vencido agora.</p>`) +
+    (r.ofertas_expiradas ? `<p class="vazio">${r.ofertas_expiradas} oferta(s) da lista de espera expiraram e passaram ao próximo.</p>` : "");
+}
+
+const nomeAcao = { CONFIRMOU: "confirmou a consulta sozinha", CANCELOU: "cancelou e liberou a vaga sozinha",
+  TAREFA_REMARCAR: "abriu tarefa de remarcação para a recepção", TAREFA_RESPONDER: "não teve certeza e passou para a recepção",
+  PEDIR_CANCELAMENTO: "solicitou confirmação de cancelamento", AMBIGUA: "encaminhou à recepção por ambiguidade", SEM_CONSULTA: "não achou consulta e passou para a recepção" };
+async function simularResposta(id, telefone, consulta_id) {
+  const texto = $("resp-" + id).value.trim();
+  if (!texto) return toast("Escreva a resposta do paciente.", true);
+  const r = await api("POST", "/mensagens/recebidas", { telefone, texto, consulta_id });
+  const p = r.interpretacao.probabilidades;
+  const barras = Object.entries(p).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(" · ");
+  $("ia-" + id).innerHTML = `<div class="msg" style="background:#fff;border-left-color:#B5530F;margin-top:10px">
+    <b>IA:</b> entendeu <b>${esc(r.interpretacao.intencao_provavel)}</b> (${Math.round(r.interpretacao.confianca * 100)}% de confiança)
+    e ${nomeAcao[r.acao]}.<br><span class="vazio">${barras}</span><br>
+    <b>Resposta automática ao paciente:</b> ${esc(r.resposta_automatica)} ${r.acao === "PEDIR_CANCELAMENTO" ? `<a href="${esc(r.resposta_automatica.match(/#confirmar\/[\w-]+/)?.[0] || "#")}">Abrir confirmação</a>` : ""}</div>`;
+}
+
+// ---- tarefas da recepção
+const nomeTarefa = { LIGAR: "Ligar: sem resposta", REMARCAR: "Remarcar", RESPONDER: "Responder mensagem" };
+async function carregarTarefas() {
+  const ts = await api("GET", "/tarefas");
+  const c = $("contTarefas"); c.textContent = ts.length; c.style.display = ts.length ? "inline-block" : "none";
+  $("listaTarefas").innerHTML = ts.length ? `<table><tr><th>Tarefa</th><th>Paciente</th><th>Consulta</th><th>Motivo</th><th>Resultado do contato</th></tr>${ts.map(t => `
+    <tr><td><span class="badge ${t.tipo === "LIGAR" ? "FALTOU" : "AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
+      <td>${esc(t.paciente || "—")}<br><span class="vazio">${esc(t.telefone || "")}</span></td>
+      <td>${t.inicio ? fmtDataHora(t.inicio) : "—"}</td>
+      <td style="max-width:320px">${esc(t.motivo)}</td>
+      <td>${t.consulta_id ? `<button class="btn pequeno" onclick="concluirTarefa(${t.id},'confirmou')">Confirmou</button>
+        <button class="btn perigo pequeno" onclick="concluirTarefa(${t.id},'cancelou')">Cancelou</button>` : ""}
+        <button class="btn sec pequeno" onclick="${t.tipo === "REMARCAR" && t.consulta_id ? `remarcaEquipe(${t.consulta_id},${t.id})` : `concluirTarefa(${t.id},'${t.tipo === "LIGAR" ? "nao_atendeu" : "respondido"}')`}">
+          ${t.tipo === "REMARCAR" ? "Remarcado" : t.tipo === "LIGAR" ? "Não atendeu" : "Respondido"}</button></td></tr>`).join("")}</table>`
+    : `<p class="vazio">Nenhuma tarefa aberta. A IA e os lembretes estão dando conta.</p>`;
+}
+async function concluirTarefa(id, resultado) {
+  const r = await api("POST", `/tarefas/${id}/conclusao`, { resultado });
+  toast(r.oferta_lista_espera ? `Tarefa concluída. Vaga oferecida a ${r.oferta_lista_espera.paciente}.` : "Tarefa concluída.");
+  carregarTarefas();
+}
+
+// ---- busca ativa (ACS)
+async function carregarBusca() {
+  const f = await api("GET", `/faltosos?inicio=${$("bIni").value}&fim=${$("bFim").value}`);
+  $("buscaFaltosos").innerHTML = f.length ? f.map(g => `<p><b>Região/bairro: ${esc(g.microarea)}</b> · ${g.faltosos.length} falta(s)</p>
+    <table>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
+    : `<p class="vazio">Nenhuma falta no período.</p>`;
+}
+
+// ---- lista de espera
+async function entrarLista() {
+  await api("POST", "/lista-espera", { paciente_id: Number($("lPaciente").value), tipo_profissional: $("lTipo").value,
+                                       prioridade: Number($("lPrio").value) });
+  toast("Paciente incluído na lista de espera."); carregarLista();
+}
+async function carregarLista() {
+  const ls = await api("GET", "/lista-espera");
+  const ofertas = await Promise.all(ls.filter(l => l.oferta_id).map(l => api("GET", `/ofertas/${l.oferta_id}`)));
+  const porId = Object.fromEntries(ofertas.map(o => [o.id, o]));
+  $("lista").innerHTML = ls.length ? `<table><tr><th>Profissional</th><th>Prioridade</th><th>Paciente</th><th>Na fila desde</th><th>Situação</th></tr>${ls.map(l => {
+    const o = porId[l.oferta_id];
+    return `<tr><td>${nomeTipo[l.tipo_profissional]}</td><td>${l.prioridade}</td><td>${esc(l.paciente)}</td>
+      <td>${fmtDataHora(l.entrou_em)}</td>
+      <td>${o ? `Vaga oferecida: <b>${fmtDataHora(o.inicio)}</b> (expira ${fmtHora(o.expira_em)})<br>
+        <button class="btn pequeno" onclick="responderOferta(${o.id}, 'aceite')">Aceitar</button>
+        <button class="btn sec pequeno" onclick="responderOferta(${o.id}, 'recusa')">Recusar</button>`
+        : '<span class="badge">aguardando</span>'}</td></tr>`;
+  }).join("")}</table>` : `<p class="vazio">Ninguém na lista de espera.</p>`;
+}
+async function responderOferta(id, acao) {
+  const r = await api("POST", `/ofertas/${id}/${acao}`);
+  toast(acao === "aceite" ? `Consulta marcada para ${fmtDataHora(r.inicio)}.`
+       : r.proxima_oferta ? `Recusada. Vaga oferecida a ${r.proxima_oferta.paciente}.` : "Recusada. Ninguém mais na fila: vaga livre.");
+  carregarLista();
+}
+
+// ---- painel
+async function carregarPainel() {
+  const q = `inicio=${$("pIni").value}&fim=${$("pFim").value}`;
+  const [k, f] = await Promise.all([api("GET", `/indicadores?${q}`), api("GET", `/faltosos?${q}`)]);
+  $("kpis").innerHTML = [
+    [pct(k.absenteismo_pct), "Absenteísmo (meta: 18%)"],
+    [pct(k.confirmacao_pct), "Consultas confirmadas"],
+    [pct(k.reaproveitamento_pct), `Vagas reaproveitadas (${k.vagas_reaproveitadas} de ${k.canceladas_com_24h})`],
+    [pct(k.agendamento_remoto_pct), "Agendamento remoto (meta: 40%)"],
+    [k.consultas, `Consultas · ${k.presencas} presenças, ${k.faltas} faltas`],
+    [pct(k.resolvidas_pela_ia_pct), `Respostas resolvidas pela IA (${k.mensagens_recebidas} recebidas)`],
+    [k.tarefas_abertas, "Tarefas abertas na recepção"],
+  ].map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${esc(t)}</span></div>`).join("");
+  $("porProf").innerHTML = k.por_profissional.length ? `<table><tr><th>Profissional</th><th>Presenças</th><th>Faltas</th><th>Absenteísmo</th></tr>${
+    k.por_profissional.map(p => `<tr><td>${esc(p.profissional)}</td><td>${p.presencas}</td><td>${p.faltas}</td><td>${pct(p.absenteismo_pct)}</td></tr>`).join("")}</table>`
+    : `<p class="vazio">Sem dados no período.</p>`;
+  $("faltosos").innerHTML = f.length ? f.map(g => `<p><b>Região/bairro: ${esc(g.microarea)}</b> · ${g.faltosos.length} falta(s)</p>
+    <table>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
+    : `<p class="vazio">Nenhuma falta no período.</p>`;
+}
+
+// ---- cadastros
+async function novoPaciente() {
+  await api("POST", "/pacientes", { nome: $("nNome").value, cns: $("nCns").value || null, telefone: $("nTel").value,
+                                    canal: $("nCanal").value, microarea: $("nMicro").value || null });
+  toast("Paciente cadastrado."); carregarPacientes();
+}
+async function novoProfissional() {
+  await api("POST", "/profissionais", { nome: $("fNome").value, tipo: $("fTipo").value });
+  toast("Profissional cadastrado."); carregarProfissionais();
+}
+async function abrirAgenda() {
+  const r = await api("POST", "/agendas", { profissional_id: Number($("aProf").value), data: $("aData").value,
+                                            inicio: $("aIni").value, fim: $("aFim").value, duracao_min: Number($("aDur").value) });
+  toast(`${r.vagas_criadas} vagas criadas.`);
+}
+
+// ---- tela do paciente (link do lembrete)
+async function telaPaciente(token) {
+  const el = $("telaPaciente");
+  try {
+    const c = await (await fetch(`${API}/confirmacoes/${token}`)).json();
+    if (!c.inicio) throw c;
+    const ativa = ["AGENDADA", "CONFIRMADA"].includes(c.status);
+    el.innerHTML = `<h2>Olá, ${esc(c.paciente)}!</h2>
+      <p>Sua consulta na <b>${esc(c.unidade)}</b> é em</p><p style="font-size:24px;font-weight:700">${fmtDataHora(c.inicio)}</p>
+      <p><span class="badge ${c.status}">${c.status}</span></p>
+      ${ativa ? `<div class="botoes">
+        ${c.status === "AGENDADA" ? `<button class="btn" onclick="responder('${token}','confirmar')">Vou comparecer</button>` : ""}
+        <button class="btn perigo" onclick="responder('${token}','cancelar')">Não poderei ir</button></div>
+        <p class="vazio" style="margin-top:14px">Se não puder ir, cancele: a vaga vai para outra pessoa que está esperando.</p>` : ""}`;
+  } catch { el.innerHTML = `<h2>Link inválido</h2><p>Procure a recepção da UBS.</p>`; }
+}
+async function responder(token, acao) {
+  if (acao === "cancelar" && !confirm("Confirmar o cancelamento?")) return;
+  const r = await fetch(`${API}/confirmacoes/${token}`, { method: "POST", headers: { "Content-Type": "application/json" },
+                                                          body: JSON.stringify({ acao }) });
+  const d = await r.json();
+  if (!r.ok) return toast(d.detail || "Erro", true);
+  toast(acao === "confirmar" ? "Obrigado! Presença confirmada." : "Consulta cancelada. Obrigado por avisar!");
+  telaPaciente(token);
+}
+
+let remarcaEquipeAtual=null;
+async function remarcaEquipe(cid,tid){const c=await api("GET",`/consultas/${cid}`);remarcaEquipeAtual={cid,tid,tipo:c.tipo_profissional};$("rData").value=c.inicio.slice(0,10);$("rVagas").textContent="";$("dlgRemarca").showModal();buscarRemarcaEquipe();}
+async function buscarRemarcaEquipe(){const vs=await api("GET",`/vagas?data=${$("rData").value}&tipo=${remarcaEquipeAtual.tipo}`);$("rVagas").innerHTML=vs.length?vs.map(v=>`<button class="btn sec" onclick="salvarRemarcaEquipe(${v.id})">${fmtHora(v.inicio)} · ${esc(v.profissional)}</button>`).join(" "):"<p>Sem vagas livres.</p>";}
+async function salvarRemarcaEquipe(vaga_id){if(!confirm("Confirmar novo horário?"))return;const {cid,tid}=remarcaEquipeAtual;await api("POST",tid?`/tarefas/${tid}/conclusao`:`/consultas/${cid}/remarcacao`,tid?{resultado:"remarcou",vaga_id}:{vaga_id});$("dlgRemarca").close();toast("Consulta remarcada.");if(tid)carregarTarefas();else carregarConsultas();}
+// ---- início
+async function iniciar() {
+  const m = location.hash.match(/^#confirmar\/(.+)$/);
+  if (m) { mostrar("confirmar"); return telaPaciente(m[1]); }
+  if (!sessao) { $("quem").textContent = ""; $("btnSair").style.display = "none"; return mostrar("login"); }
+  if (["paciente","profissional"].includes(sessao.perfil)) { location.href="/static/portal.html"; return; }
+  $("quem").textContent = `${sessao.nome}`; $("btnSair").style.display = "inline-block";
+  const minhas = ABAS[sessao.perfil] || [];
+  document.querySelectorAll("#abas button").forEach(b => b.style.display = minhas.includes(b.dataset.aba) ? "" : "none");
+  for (const id of ["vData", "cData", "aData"]) $(id).value ||= hoje();
+  $("pIni").value ||= somaDias(hoje(), -30); $("pFim").value ||= somaDias(hoje(), 7);
+  $("bIni").value ||= somaDias(hoje(), -30); $("bFim").value ||= hoje();
+  if (minhas.includes("recepcao")) await Promise.all([carregarPacientes(), carregarProfissionais()]).catch(() => {});
+  if (minhas.includes("tarefas")) carregarTarefas().catch(() => {});
+  const atual = document.querySelector("#abas button.ativo")?.dataset.aba;
+  mostrar(minhas.includes(atual) ? atual : minhas[0]);
+}
+window.addEventListener("hashchange", iniciar);
+iniciar();
+</script>
+</body>
+</html>

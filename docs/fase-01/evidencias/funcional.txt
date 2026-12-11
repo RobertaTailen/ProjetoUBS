@@ -1,0 +1,135 @@
+[OK ] infra | GET / | 200 text/html; charset=utf-8 35301B
+[OK ] infra | GET /docs | 200 text/html; charset=utf-8 1012B
+[OK ] infra | GET /redoc | 200 text/html; charset=utf-8 894B
+[OK ] infra | GET /openapi.json | 200 application/json 41388B
+[OK ] infra | GET /static/index.html | 200 text/html; charset=utf-8 35301B
+[OK ] infra | GET /static/portal.html | 200 text/html; charset=utf-8 13708B
+[OK ] infra | GET /static/elosaude.svg | 200 image/svg+xml 651B
+[OK ] infra | GET /fhir/metadata | 200 application/fhir+json 616B
+[OK ] infra | OpenAPI | openapi=3.1.0 caminhos=41 operacoes=48
+   ENDPOINT POST /api/v1/auth/login
+   ENDPOINT GET /api/v1/auth/eu
+   ENDPOINT POST /api/v1/pacientes
+   ENDPOINT GET /api/v1/pacientes
+   ENDPOINT GET /api/v1/pacientes/{paciente_id}
+   ENDPOINT POST /api/v1/profissionais
+   ENDPOINT GET /api/v1/profissionais
+   ENDPOINT POST /api/v1/agendas
+   ENDPOINT GET /api/v1/vagas
+   ENDPOINT POST /api/v1/consultas
+   ENDPOINT GET /api/v1/consultas
+   ENDPOINT GET /api/v1/consultas/{consulta_id}
+   ENDPOINT POST /api/v1/consultas/{consulta_id}/cancelamento
+   ENDPOINT POST /api/v1/consultas/{consulta_id}/presenca
+   ENDPOINT POST /api/v1/confirmacoes/{token}
+   ENDPOINT GET /api/v1/confirmacoes/{token}
+   ENDPOINT POST /api/v1/lista-espera
+   ENDPOINT GET /api/v1/lista-espera
+   ENDPOINT GET /api/v1/ofertas/{oferta_id}
+   ENDPOINT POST /api/v1/ofertas/{oferta_id}/aceite
+   ENDPOINT POST /api/v1/ofertas/{oferta_id}/recusa
+   ENDPOINT POST /api/v1/jobs/lembretes
+   ENDPOINT GET /api/v1/lembretes
+   ENDPOINT POST /api/v1/mensagens/recebidas
+   ENDPOINT GET /api/v1/tarefas
+   ENDPOINT POST /api/v1/tarefas/{tarefa_id}/conclusao
+   ENDPOINT GET /api/v1/indicadores
+   ENDPOINT GET /api/v1/faltosos
+   ENDPOINT GET /api/v1/auditoria
+   ENDPOINT POST /api/v1/demo/seed
+   ENDPOINT GET /api/v1/portal/consultas
+   ENDPOINT POST /api/v1/portal/consultas
+   ENDPOINT GET /api/v1/portal/vagas
+   ENDPOINT POST /api/v1/portal/consultas/{cid}/acao
+   ENDPOINT POST /api/v1/portal/consultas/{cid}/remarcacao
+   ENDPOINT POST /api/v1/consultas/{cid}/remarcacao
+   ENDPOINT GET /api/v1/portal/lista-espera
+   ENDPOINT POST /api/v1/portal/lista-espera
+   ENDPOINT POST /api/v1/portal/ofertas/{oid}/{acao}
+   ENDPOINT GET /api/v1/profissional/agenda
+   ENDPOINT POST /api/v1/portal/assistente
+   ENDPOINT GET /fhir/metadata
+   ENDPOINT GET /fhir/Patient/{pid}
+   ENDPOINT GET /fhir/Practitioner/{pid}
+   ENDPOINT GET /fhir/Schedule/{sid}
+   ENDPOINT GET /fhir/Slot
+   ENDPOINT GET /fhir/Appointment/{aid}
+   ENDPOINT GET /fhir/Appointment
+   securitySchemes: None
+   headers /: {'date': 'Fri, 11 Dec 2026 00:27:52 GMT', 'server': 'uvicorn', 'content-type': 'text/html; charset=utf-8', 'accept-ranges': 'bytes', 'content-length': '35301', 'last-modified': 'Thu, 10 Dec 2026 22:47:43 GMT', 'etag': '"669e9c3da7a3608fb9c8793595104c24"', 'x-request-id': '18befe0fd6ad4192a5fd7543e36f2986', 'cache-control': 'no-store'}
+[OK ] auth | login gerente | 200
+[OK ] auth | login recepcao | 200
+[OK ] auth | login acs | 200
+[OK ] auth | login integracao | 200
+[OK ] auth | login paciente | 200
+[OK ] auth | login paciente2 | 200
+[OK ] auth | login profissional | 200
+[OK ] auth | senha errada -> 401 | 
+[OK ] auth | sem token -> 401 | 
+[OK ] paciente | consultar próprios agendamentos | 4 itens
+[OK ] paciente | consultar vagas | 2026-12-14: 6
+[OK ] paciente | agendar | 201
+[OK ] paciente | confirmar presença | CONFIRMADA
+[OK ] paciente | remarcar | 200
+[OK ] paciente | cancelar | CANCELADA
+[OK ] paciente | entrar na lista de espera | 201
+[OK ] paciente | entrada duplicada -> 409 | 
+[OK ] paciente | aceitar vaga oferecida | 200
+[OK ] paciente | contrato: aceite pelo portal devolve 200 (equipe devolve 201) | 200
+[OK ] paciente | paciente não responde oferta de outro -> 404 | 
+[OK ] paciente | recusar vaga oferecida | {'status': 'RECUSADA'}
+[OK ] assistente | como agendar consulta? | modo=recuperacao acao=agendar :: No portal, selecione o tipo de atendimento, a data e um horário livre. Confirme a escolha.
+[OK ] assistente | qual é minha próxima consulta? | modo=dados_pessoais acao=consultas :: Sua próxima consulta está marcada para 12/12/2026 às 13:10 (clínica geral), com Dra. Ana S
+[OK ] assistente | quantas vezes faltei? | modo=dados_pessoais acao=consultas :: Não encontrei faltas registradas no seu histórico.
+[OK ] assistente | quantos agendamentos eu fui | modo=dados_pessoais acao=consultas :: No seu histórico, há 3 consultas registradas como comparecimento.
+[OK ] assistente | onde fica a unidade? | modo=recuperacao acao=None :: O CNES registra a UBS Fátima em Viçosa, código 4691008. Consulte o cadastro oficial e a pr
+[OK ] assistente | estou com febre | modo=seguranca acao=None :: Não faço avaliação clínica. Procure um profissional de saúde. Em emergência, ligue 192.
+[OK ] assistente | xyzqwp | modo=fallback acao=None :: Não encontrei uma orientação segura na base. Procure a recepção para esclarecer sua dúvida
+[OK ] isolamento | paciente não altera consulta de outro | 
+[OK ] isolamento | paciente não remarca consulta de outro | 
+[OK ] isolamento | paciente GET /pacientes -> 403 | 
+[OK ] isolamento | paciente GET /consultas?data=2026-12-10 -> 403 | 
+[OK ] isolamento | paciente GET /consultas/364 -> 403 | 
+[OK ] isolamento | paciente GET /tarefas -> 403 | 
+[OK ] isolamento | paciente GET /auditoria -> 403 | 
+[OK ] recepcao | cadastrar paciente | 201
+[OK ] recepcao | cadastro duplicado -> 409 | 
+[OK ] recepcao | buscar paciente | 
+[OK ] recepcao | consultar agenda do dia | 
+[OK ] recepcao | agendar + idempotência | 201/200
+[OK ] recepcao | remarcar | 200
+[OK ] recepcao | cancelar | 
+[OK ] recepcao | cancelar de novo -> 409 | 
+[OK ] recepcao | registrar falta | FALTOU
+[OK ] recepcao | registrar presença | {'id': 375, 'status': 'COMPARECEU', 'inicio': '2026-12-10T21:39:00', 'fim': '2026-12-10T21:49:00', 'vaga_id': 442, 'paciente_id': 31, 'paciente': 'Pessoa Ficticia Fase Um', 'profissional': 'Dra. Ana Souza', 'tipo_profissional': 'medico', 'canal_origem': 'recepcao', 'origem_lista_espera': False, 'token': '<redigido>', 'pendente_confirmacao': False}
+[OK ] recepcao | fila de tarefas | [(1, 'LIGAR'), (2, 'REMARCAR'), (3, 'RESPONDER')]
+[OK ] recepcao | tarefa LIGAR -> confirmou | 200 
+[OK ] recepcao | tarefa REMARCAR -> remarcou | 200
+[OK ] recepcao | tarefa RESPONDER -> respondido | 200
+[OK ] recepcao | recepção não vê indicadores -> 403 | 
+[OK ] recepcao | recepção não processa lembretes -> 403 | 
+[OK ] recepcao | ler lista de espera | 
+[OK ] profissional | só a própria agenda | {'Dra. Ana Souza'}
+[OK ] profissional | GET /pacientes -> 403 | 
+[OK ] profissional | GET /consultas?data=2026-12-10 -> 403 | 
+[OK ] profissional | GET /portal/consultas -> 403 | 
+[OK ] profissional | GET /faltosos?inicio=2026-12-10&fim=2026-12-10 -> 403 | 
+[OK ] profissional | FHIR negado -> 403 | 
+[OK ] gerente | indicadores | {'periodo': {'inicio': '2026-11-10', 'fim': '2026-12-25'}, 'consultas': 376, 'presencas': 217, 'faltas': 109, 'absenteismo_pct': 33.4, 'confirmacao_pct': 33.0, 'canceladas_com_24h': 42, 'vagas_reaproveitadas': 1, 'reaproveitamento_pct': 2.4, 'vagas_reaproveitadas_com_presenca': 0, 'agendamento_remoto_pct': 17.8, 'mensagens_recebidas': 3, 'resolvidas_pela_ia_pct': 33.3, 'tarefas_abertas': 0}
+[OK ] gerente | cadastrar profissional | 
+[OK ] gerente | abrir agenda | {'profissional_id': 4, 'data': '2027-01-19', 'vagas_criadas': 3, 'vagas_ja_existentes': 0}
+[OK ] gerente | auditoria | 
+[OK ] acs | faltosos por microárea | [('Bairro de Fátima', 24), ('Bom Jesus', 32), ('Estrelas', 38), ('Sagrada Família', 15)]
+[OK ] acs | telefone mascarado | 
+[OK ] acs | GET /pacientes -> 403 | 
+[OK ] acs | GET /consultas?data=2026-12-10 -> 403 | 
+[OK ] acs | GET /tarefas -> 403 | 
+[OK ] lembretes | processar prévias | enviados=1 tarefas=0
+[OK ] link | ver dados mínimos sem login | {'paciente': 'Maria', 'inicio': '2026-12-15T16:20:00', 'status': 'AGENDADA', 'unidade': 'UBS Fátima'}
+[OK ] link | confirmar sem login | 
+[OK ] fhir | /fhir/Patient/1 | 200
+[OK ] fhir | /fhir/Practitioner/1 | 200
+[OK ] fhir | /fhir/Schedule/1 | 200
+[OK ] fhir | /fhir/Slot?date=2026-12-14 | 200
+[OK ] fhir | /fhir/Appointment?date=2026-12-14 | 200
+[OK ] fhir | /fhir/Appointment?status=waitlist | 200

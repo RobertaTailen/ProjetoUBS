@@ -1,0 +1,55 @@
+[OK ] login | tela de login | 
+   a11y login: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': 0}
+[OK ] login | senha errada mostra aviso | Login ou senha inválidos: Confira os dados e tente de novo.
+[OK ] recepcao | login e abas | ['recepcao', 'tarefas', 'espera']
+[FALHA] recepcao | aba Cadastros (cadastrar paciente) disponível | aba oculta para recepção
+[OK ] recepcao | listar vagas | 
+[OK ] recepcao | agendar | Consulta agendada para 11/12 08:00. Lembretes programados.
+[OK ] recepcao | agenda do dia | 
+   a11y recepcao: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 8, 'tabelasSemTh': 0, 'overflow': -15}
+[OK ] recepcao | diálogo de remarcação | 
+[OK ] recepcao | remarcar | Consulta remarcada.
+[OK ] recepcao | cancelar | Consulta cancelada; vaga liberada.
+[OK ] recepcao | registrar falta (consulta de hoje) | Falta registrada.
+[OK ] recepcao | fila de tarefas | TAREFA	PACIENTE	CONSULTA	MOTIVO	RESULTADO DO CONTATO Remarcar	Bruno Martins Carv
+[OK ] recepcao | concluir tarefa | Tarefa concluída.
+[OK ] recepcao | tarefa de remarcação | Consulta remarcada.
+[OK ] recepcao | lista de espera | 
+[OK ] recepcao | aceitar oferta | Consulta marcada para 14/12 11:00.
+[OK ] gerente | abas | ['recepcao', 'tarefas', 'lembretes', 'espera', 'painel', 'cadastros']
+[OK ] gerente | painel de indicadores | 33,5% Absenteísmo (meta: 18%) 32,8% Consultas confirmadas 2,8% Vagas reaproveitadas (1 de 36) 17,5% Agendamento remoto (meta: 40%) 371 Consultas · 216 presenças, 109 faltas 33,3% Respostas resolvidas pela IA (3 recebidas) 0 Tarefas abertas na recepção
+   a11y painel: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 4, 'tabelasSemTh': 4, 'overflow': -15}
+[OK ] gerente | prévia de lembretes | 
+[OK ] ia | simular resposta do paciente | IA: entendeu remarcar (86% de confiança) e abriu tarefa de remarcação para a recepção. remarcar 86% · outro 8% · cancelar 4% · confirmar 2% Resposta automática ao paciente: Recebemos seu pedido, Maria
+[OK ] gerente | cadastrar paciente | Paciente cadastrado.
+[OK ] gerente | abrir agenda | 12 vagas criadas.
+   a11y cadastros: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': 0}
+[OK ] acs | busca ativa de faltosos | Região/bairro: Bairro de Fátima · 24 falta(s)  Paulo Henrique Souza	(11) *****-0
+[OK ] integracao | somente Lembretes e IA | ['lembretes']
+[OK ] link | tela do paciente sem login | Olá, Bruno!  Sua consulta na UBS Fátima é em  11/12 08:00  AGENDADA  Vou comparecer Não poderei ir  Se não puder ir, can
+[OK ] link | confirmar | 
+[OK ] link | cancelar | 
+[OK ] link | link inválido tratado | 
+[OK ] paciente | redireciona ao portal | 
+   a11y portal: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': -15}
+[OK ] paciente | buscar horários | 
+[OK ] paciente | agendar | Consulta registrada.
+[OK ] paciente | confirmar | Consulta atualizada.
+[OK ] paciente | remarcar | Consulta registrada.
+[OK ] paciente | cancelar | Consulta atualizada.
+[OK ] paciente | lista de espera | Enfermagem · Aguardando
+[OK ] paciente | assistente (chat) | Sua próxima consulta está marcada para 11/12/2026 às 13:00 (odontologia), com Dr. Paulo Reis. Fonte: Histórico de consul
+[OK ] profissional | agenda própria | 
+[OK ] profissional | consultar dia | 11/12/2026, 00:00 · Sebastião Barbosa Cruz · CANCELADA 11/12/2026, 08:00 · Ana Clara Ferreira · CANC
+[OK ] responsivo | gerente/recepcao sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/tarefas sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/lembretes sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/espera sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/painel sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/cadastros sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | paciente/portal sem rolagem horizontal da página (375px) | excesso=0px
+
+TOTAL=45 OK=44 FALHA=1
+--- erros de console / HTTP >= 400 observados:
+   ('login', 'http-401', '/api/v1/auth/login')
+   ('link-publico', 'http-404', '/api/v1/confirmacoes/inexistente')
