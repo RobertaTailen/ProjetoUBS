@@ -274,6 +274,8 @@ def criar_consulta(con, *, vaga_id, paciente_id, canal_origem, agora, ator,
                 raise ErroNegocio(409, "chave-reutilizada", "Chave reutilizada", "Use uma nova chave para outra operação.")
             return existente["id"], False
 
+    if oferta_id is None:
+        expirar_ofertas(con, agora, "sistema")      # AU-10: não depender do job periódico
     vaga = obter(con, "vagas", vaga_id, "vaga")
     obter(con, "pacientes", paciente_id, "paciente")
     prof = obter(con, "profissionais", vaga["profissional_id"], "profissional")
@@ -333,6 +335,10 @@ def ofertar_vaga(con, vaga_id, agora, ator):
     ).fetchone()
     if not R.oferece_para_lista_espera(dt(vaga["inicio"]), agora):
         return None
+    if con.execute("SELECT 1 FROM consultas WHERE vaga_id = ? AND status IN ('AGENDADA','CONFIRMADA') "
+                   "UNION ALL SELECT 1 FROM ofertas WHERE vaga_id = ? AND status = 'PENDENTE'",
+                   (vaga_id, vaga_id)).fetchone():
+        return None          # AU-10: nunca ofertar vaga já ocupada ou já ofertada
     candidato = con.execute(
         """SELECT le.* FROM lista_espera le
             WHERE le.status = 'AGUARDANDO' AND le.tipo_profissional = ?
@@ -557,6 +563,7 @@ def abrir_agenda(dados: AgendaIn, con=BANCO, agora=Depends(relogio), ator=Depend
 def listar_vagas(data: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$"),
                  tipo: str | None = Query(None, pattern="^(medico|enfermeiro|dentista)$"),
                  livres: bool = True, con=BANCO, agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
+    expirar_ofertas(con, agora, "sistema")          # AU-10
     rows = con.execute(
         """SELECT v.*, pr.nome AS profissional, pr.tipo,
                   EXISTS (SELECT 1 FROM consultas c WHERE c.vaga_id = v.id
@@ -686,7 +693,8 @@ def entrar_lista(dados: ListaEsperaIn, con=BANCO, agora=Depends(relogio), ator=D
 
 
 @app.get(f"{API}/lista-espera", tags=["Lista de espera"], summary="Ver a lista, na ordem de atendimento (RN-06)")
-def ver_lista(tipo: str | None = None, con=BANCO, _u=Depends(SO_EQUIPE)):
+def ver_lista(tipo: str | None = None, con=BANCO, agora=Depends(relogio), _u=Depends(SO_EQUIPE)):
+    expirar_ofertas(con, agora, "sistema")          # AU-10
     rows = con.execute(
         """SELECT le.*, p.nome AS paciente,
                   (SELECT o.id FROM ofertas o WHERE o.lista_espera_id = le.id AND o.status = 'PENDENTE') AS oferta_id
