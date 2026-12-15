@@ -1,0 +1,89 @@
+{
+    "branches":  [
+                     "930e19d2b635dd30d680aca4cb69ba5720eeb0ec refs/heads/feature/ai-core-llm",
+                     "cdfcbd3c94c75434698f666f4de6c632b06acc27 refs/heads/feature/ai-tool-calling",
+                     "9cf35f1ebb3e2f06ea1def0613f88e26a6505502 refs/heads/feature/hybrid-ai-optimization",
+                     "0bd8e3e7b92a8aa4fb2ee754f05d11f0035b4d37 refs/heads/fix/critical-stabilization",
+                     "c7397052a3f9a547d4d2b6038f30b9bc85344f15 refs/heads/main"
+                 ],
+    "data_cliente":  "2026-12-15",
+    "baseline":  "9cf35f1ebb3e2f06ea1def0613f88e26a6505502",
+    "branch":  "feature/hybrid-ai-optimization",
+    "status":  [
+                   "?? docs/fase-05/"
+               ],
+    "arquivos":  [
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\agendaubs_v2.db",
+                         "LastWriteTime":  "2026-12-15T14:02:49.5937166-03:00",
+                         "Hash":  "B914261FE389069C5D64FDD6AC5717444624653A41009B2F6BBD63F82C1DEC29",
+                         "Length":  200704
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\agendaubs_v2.db.backup-20261210-192005",
+                         "LastWriteTime":  "2026-12-10T19:14:27.4647120-03:00",
+                         "Hash":  "707BEE67AC77FF1F646306BD9A4E02AFECACDA2DAA3A6B37414F290836CD68F1",
+                         "Length":  139264
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS — app do paciente.html",
+                         "LastWriteTime":  "2026-12-10T17:43:28.3634229-03:00",
+                         "Hash":  "36CDD5E084F51ADE4E95C0799C5C15141DA9A0A33B0C9CA99C132ABE05CE2890",
+                         "Length":  1021873
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS — app do paciente.pdf",
+                         "LastWriteTime":  "2026-12-10T17:44:13.8938675-03:00",
+                         "Hash":  "CBFE89AF8B82E29301E2433817C086CC6C9D3061758E677FD2086ABD3039749D",
+                         "Length":  960272
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS — Desafio de Férias M2.pptx",
+                         "LastWriteTime":  "2026-12-10T17:42:56.1360898-03:00",
+                         "Hash":  "041096B540091BBF566D86CBCACF596DAD420717C4859D58429F41756122CF8D",
+                         "Length":  6545598
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS-prototipo-paciente.html",
+                         "LastWriteTime":  "2026-12-10T18:09:02.0817569-03:00",
+                         "Hash":  "A37A94017ECAAE17D2CD7C7014E8F6B291C2ABC58222BE70A7BE7F41A5C8DEDC",
+                         "Length":  27700
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\SRS — AgendaUBS (Desafio de Férias M2).pdf",
+                         "LastWriteTime":  "2026-12-10T18:39:10.4667859-03:00",
+                         "Hash":  "DA0F471E0B518F2FFF3059336CC5A9AC54FAC5E3465467473BD91A919ECE1B9D",
+                         "Length":  867960
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_01.pptx",
+                         "LastWriteTime":  "2026-12-10T18:33:51.5449284-03:00",
+                         "Hash":  "143BA4A4FDD11DB4D755E061587CFE6859823DE6BF1B5F7056CBFB2AF3199E9C",
+                         "Length":  10727087
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_02.pptx",
+                         "LastWriteTime":  "2026-12-10T18:35:02.0343894-03:00",
+                         "Hash":  "884763EA2CC8C5BFDEB3F512935C30B3D5C31B3692526200EF305C3010CDD633",
+                         "Length":  11468861
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_03.pptx",
+                         "LastWriteTime":  "2026-12-10T18:35:06.2650815-03:00",
+                         "Hash":  "78DC19AEE9AAD45A998D10187CC5FB79796AAAD57ED8B46A89C03767AB48E5F4",
+                         "Length":  12698724
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_04.pptx",
+                         "LastWriteTime":  "2026-12-10T18:35:23.9331099-03:00",
+                         "Hash":  "16DEC570C2EF516AD7FB830E3E694480A4BF9ED3784DD593AB13D64073529E3E",
+                         "Length":  15446521
+                     },
+                     {
+                         "Path":  "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_05.pptx",
+                         "LastWriteTime":  "2026-12-10T18:35:08.7254289-03:00",
+                         "Hash":  "B235B2EDECE350533466D419C6A7504893F20835BDBEFD4CCF5737D5032A2E32",
+                         "Length":  13649779
+                     }
+                 ]
+}
