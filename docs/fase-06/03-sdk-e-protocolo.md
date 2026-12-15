@@ -1,0 +1,9 @@
+# SDK e protocolo
+
+Consulta oficial em 15/12/2026: selecionado **mcp 2.3.0**, release estável, com `mcp-types==2.3.0`. Metadados do wheel exigem Python >=3.10 e permitem o Python 3.13.14 existente. A API v2 usa `Client`, handlers explícitos de `Server` e campos Python em snake_case; exemplos v1 não foram copiados como se fossem compatíveis.
+
+Fontes primárias: [releases do SDK oficial](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0), [instalação oficial](https://github.com/modelcontextprotocol/python-sdk/blob/v2.3.0/docs/get-started/installation.md), [código do transporte stdio fixado na release](https://github.com/modelcontextprotocol/python-sdk/blob/v2.3.0/src/mcp/server/stdio.py), [metadados de distribuição](https://pypi.org/pypi/mcp/2.3.0/json). A versão efetivamente negociada será registrada pelo cliente; não é inferida apenas da versão do pacote.
+
+A resolução offline prévia prevê 14 pacotes novos, sem atualizar os instalados: MCP, mcp-types, httpx2, httpcore2, truststore, jsonschema, jsonschema-specifications, referencing, rpds-py, attrs, PyJWT, cryptography, python-multipart e sse-starlette. As dependências HTTP/OAuth pertencem à distribuição oficial mesmo quando a aplicação usa apenas stdio; não autorizam transporte remoto. O httpx tradicional permanece separado de httpx2. [Resolução](evidencias/sdk-resolucao-offline.txt), [versões, requisitos e hashes dos wheels](evidencias/sdk-wheels.json).
+
+O pip sofreu timeout no índice antes de modificar o ambiente. Um auxiliar PowerShell não assinado foi recusado pela política do computador; nenhuma política foi alterada ou relaxada. A aquisição utilizou urllib do Python e wheels oficiais com SHA-256 conferido, seguida da resolução offline normal do pip. A dependência será opcional e fixada em arquivo próprio; o backend convencional não importará o SDK.
