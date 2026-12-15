@@ -12,6 +12,7 @@ class Preparacao:
     argumentos: dict
     filtro: Periodo | None = None
     proxima: bool = False
+    fonte_permitida: bool = True
 
 
 DATAS = re.compile(r"\b(?:hoje|amanha|proxima semana|proximo mes|proxim[ao] (?:segunda|terca|quarta|quinta|sexta|sabado|domingo)(?:-feira)?)\b|\b\d{4}-\d{2}-\d{2}\b")

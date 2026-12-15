@@ -138,6 +138,15 @@ def test_t10_candidato_nao_e_execucao_e_t05_singular_tem_mesma_fonte():
     assert e["codigo"] == "sucesso" and singular["fontes"] == plural["fontes"]
 
 
+@pytest.mark.parametrize("texto", ["Como funciona o transporte espacial para exames?",
+    "Como funciona o reembolso do transporte?"])
+def test_palavras_genericas_nao_fundamentam_tema_ausente(texto):
+    r, e, _ = rodar(texto)
+    assert e["agentes"] == ["conhecimento"] and e["codigo"] == "esclarecimento"
+    assert e["ferramentas"] == ["buscar_conhecimento"] and not r["fontes"]
+    assert "Não encontrei essa informação" in r["resposta"]
+
+
 class Consultas:
     def __init__(self, mais=False):
         self.mais = mais

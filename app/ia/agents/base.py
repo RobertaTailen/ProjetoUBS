@@ -37,6 +37,8 @@ class Agente:
         p = self.preparar(pedido.ferramenta, pedido.texto, contexto.agora)
         resultado = executor.executar(Chamada(nome=pedido.ferramenta, argumentos=p.argumentos))
         resultado = recortar(resultado, p.filtro, p.proxima)
+        if not p.fonte_permitida:
+            resultado = {**resultado, "dados": {"trechos": []}}
         return Resultado(agente=self.nome, ferramenta=pedido.ferramenta,
             parametros={**p.argumentos, **({"recorte_local": p.filtro.model_dump()} if p.filtro else {}),
                         **({"proxima": True} if p.proxima else {})},
