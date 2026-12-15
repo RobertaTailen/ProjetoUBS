@@ -1,5 +1,7 @@
 # EloSaúde
 
+A [Fase 05 experimental](docs/fase-05/STATUS.md) acrescenta agentes de agendamento, conhecimento e gestão, coordenados sobre o router e as sete leituras existentes. `AGENDAUBS_AI_AGENTS_ENABLED=1` exige `AGENDAUBS_DEMO=1`, dados sintéticos e servidor em loopback. Padrão desligado; até duas responsabilidades distintas por interação, sem geração no aplicativo, escrita autônoma ou MCP. O funcionamento determinístico não aprova os Gates B do modelo ou C independente.
+
 A otimização complementar acrescenta [roteamento administrativo local](docs/fase-04-otimizacao/14-relatorio-final.md), com regras, ML, FAQ e respostas derivadas das sete leituras controladas. `AGENDAUBS_AI_ROUTER_ENABLED=1` exige demonstração com dados sintéticos; padrão desligado. Essa alternativa não chama o LLM no aplicativo. O seletor compacto do Llama fica no harness experimental; gates pendentes não liberam geração ou escrita autônoma.
 
 Agendamento com lembretes automáticos, **IA que entende a resposta do paciente**, fila de tarefas da recepção e lista de espera, para reduzir faltas numa UBS.

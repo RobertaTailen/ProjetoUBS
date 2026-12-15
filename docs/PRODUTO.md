@@ -1,6 +1,6 @@
 # EloSaúde — produto e requisitos
 
-Atualizado em 11/12/2026 (Fase 04 e otimização complementar). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
+Atualizado em 15/12/2026 (Fase 05 experimental). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
 
 ## Diferenças em relação ao SRS original
 
@@ -113,6 +113,14 @@ O mesmo assistente recebe uma alternativa determinística opcional, somente em d
 No harness experimental, um seletor JSON de opção enumerada pode interpretar linguagem menos direta, com candidatos autorizados do domínio. Python conserva parâmetros, autorização e execução. Não é Tool Calling nativo; não há geração ou escrita autônoma liberada no aplicativo. O padrão permanece desligado. Critérios, ADRs e C4 estão na [arquitetura complementar](fase-04-otimizacao/04-arquitetura-hibrida.md) e na [rastreabilidade](fase-04-otimizacao/11-testes-regressao.md).
 
 Regras RN-21 a RN-24: preservar estado em ambiguidade; rejeitar filtros não representáveis; nunca usar confiança do modelo como autorização; separar métricas de regras, ML, recuperação e LLM e suas origens. A avaliação interna não substitui revisão independente nem libera a Fase 05.
+
+## Incremento da Fase 05: agentes experimentais
+
+Três responsabilidades administrativas fixas (agendamento, conhecimento e gestão) são coordenadas no mesmo assistente, reutilizando router, extração, sete leituras, autorização e executor. Até dois agentes distintos colaboram sequencialmente com contexto efêmero, identidade do backend, prazo único e resposta canônica com fontes. Mais componentes não demonstram melhoria por si só; a comparação usa entradas equivalentes e conclusão integral.
+
+Desligados por padrão, agentes só são habilitados explicitamente em demonstração local sintética. Geração real permanece no harness; ferramentas de escrita e MCP não são implementados. Modelo inadequado não impede execução determinística. Gate B do modelo e Gate C independente continuam separados da validação da infraestrutura.
+
+Regras RN-25 a RN-28: autorizar todo o plano antes das leituras; limitar colaboração a dois agentes e ferramentas distintos, sem ciclos; contexto não persiste nem atravessa usuários; métricas técnicas distinguem origem e execução sem conteúdo pessoal. [Requisitos, critérios e rastreabilidade](fase-05/12-testes-regressao.md), [C4/ADRs 40–48](fase-05/02-arquitetura-agentes.md).
 
 ## Limitações do MVP
 

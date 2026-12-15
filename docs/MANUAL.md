@@ -2,6 +2,16 @@
 
 Ambiente local de testes. **Use somente dados fictícios.**
 
+## Agentes experimentais da Fase 05
+
+Use um banco sintético novo em pasta temporária, `AGENDAUBS_DEMO=1`, `AGENDAUBS_AI_AGENTS_ENABLED=1` e Uvicorn com `--host 127.0.0.1`. Não use o iniciador convencional para ensaios: ele aponta para o banco original. Não é necessário ativar IA generativa, ferramentas simuladas ou router. A orquestração tem precedência quando habilitada; ao desligá-la, os modos anteriores voltam a valer. `AGENDAUBS_AI_AGENTS_TIMEOUT_SECONDS` aceita 0,1 a 5 s, padrão 5.
+
+No mesmo assistente, pergunte “Quais consultas tenho? Quais documentos levar?”, “Minha agenda profissional hoje? Quais documentos levar?” (profissional) ou “Indicadores deste mês? Como funciona a lista de espera?” (gerente). Não escolha um agente manualmente. Até duas áreas distintas, sequenciais; perguntas maiores ou repetidas pedem esclarecimento. Uma parte sem resposta permanece explícita. Consultas próprias por data ou próxima consulta exigem resumo completo; listas truncadas orientam à tela. Indicadores não expostos pela ferramenta são declarados indisponíveis neste resumo. Alterações usam os formulários convencionais.
+
+O painel gerencial mostra registro, ativação, responsabilidades, perfis, leituras, média/P95 e contagens por agente/origem. O percurso da última interação contém somente códigos técnicos, sem pergunta, dados pessoais ou raciocínio privado. Chamadas de planejamento ao modelo são contadas mesmo quando nenhum agente executa; métricas de execução não incluem bloqueios e respostas legadas anteriores ao orquestrador. Avaliação do harness e tráfego local são separados.
+
+Avaliação interna: `python -m ml.avaliar_agentes --saida docs/fase-05/evidencias/avaliacao-agentes.json`. Para corpus externo realmente reservado, congele o código em commit e execute `python -m ml.avaliar_agentes --externo --codigo-congelado HASH --corpus caminho/externo.json --saida resultado.json`. O código verifica a árvore antes de ler rótulos. Um arquivo externo não comprova independência; Gate C exige avaliador e revisão próprios. `--modelo-real` realiza somente sondas sintéticas separadas, com Llama já carregado, uma geração por processo, até 128 tokens e temperatura zero. Não execute inferência, pytest e navegador em paralelo. [Arquitetura](fase-05/02-arquitetura-agentes.md), [avaliação](fase-05/11-avaliacao-multiagente.md).
+
 ## Roteamento administrativo opcional
 
 Para experimentar a alternativa determinística, use um banco sintético separado, `AGENDAUBS_DEMO=1` e `AGENDAUBS_AI_ROUTER_ENABLED=1`. Inicie Uvicorn somente com `--host 127.0.0.1`. O padrão é desligado; não é preciso habilitar IA generativa ou ferramentas simuladas. O prazo `AGENDAUBS_AI_ROUTER_TIMEOUT_SECONDS` aceita 0,1 a 5 segundos, padrão 5. O aplicativo não inicia geração para esse recurso.

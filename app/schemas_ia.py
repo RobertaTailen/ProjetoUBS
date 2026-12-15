@@ -62,6 +62,7 @@ class PainelFerramentas(BaseModel):
     metricas: MetricasFerramentas
     avaliacao: dict | None
     roteamento: dict | None = None
+    agentes: dict | None = None
 
 
 class StatusIA(BaseModel):

@@ -240,7 +240,8 @@ def perguntar_ao_assistente(con, texto: str, paciente_do_login, ator, agora, *, 
     pid = paciente_do_login()
     resposta = assistente.responder_historico(
         texto, lambda: proxima_consulta(con, pid, agora), lambda status: contar_no_historico(con, pid, status, agora))
-    if resposta is not None:
+    if resposta is not None and not (usuario is not None and ferramentas_ia.agentes_habilitados()
+                                    and ferramentas_ia.pedido_composto(texto)):
         return resposta
     if usuario is not None:
         resultado_ferramentas = ferramentas_ia.tentar(con, texto, usuario, agora)

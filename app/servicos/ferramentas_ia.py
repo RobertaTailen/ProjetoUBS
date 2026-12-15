@@ -11,6 +11,10 @@ from ..auth import modo_demo
 from ..comum import auditar
 from ..ia import assistente
 from ..ia import routing, routing_config, routing_metrics
+from ..ia.agents.registry import REGISTRO_AGENTES
+from ..ia.orchestration import config as agentes_config, metrics as agentes_metrics, orchestrator
+from ..ia.orchestration.context import ContextoExecucao
+from ..ia.orchestration.policies import partes as partes_agentes
 from ..ia.config import carregar_config
 from ..ia.providers.ferramentas import SimuladoFerramentas
 from ..ia.tools import config, flow, telemetry
@@ -21,6 +25,7 @@ from . import acesso, agendamento, gestao, lista_espera
 _VAGAS = threading.BoundedSemaphore(2)
 _VAGAS_ROUTER = threading.BoundedSemaphore(1)
 RELATORIO = Path(__file__).resolve().parents[2]/"ml"/"relatorio_ferramentas.json"
+RELATORIO_AGENTES = Path(__file__).resolve().parents[2]/"ml"/"relatorio_agentes.json"
 
 
 class LeiturasControladas:
@@ -86,6 +91,8 @@ def criar_provedor():
 
 
 def tentar(con, texto, usuario, agora):
+    if agentes_habilitados():
+        return _tentar_agentes(con, texto, usuario, agora)
     if router_habilitado():
         return _tentar_router(con, texto, usuario, agora)
     iniciou = time.monotonic()
@@ -152,7 +159,61 @@ def painel():
             "avaliacao": avaliacao,
             "roteamento": {"habilitado": router_habilitado(), "generativo": False,
                 "modo": "desenvolvimento-local-sintetico", "versao": routing.VERSAO,
-                "metricas": routing_metrics.metricas.resumo()}}
+                "metricas": routing_metrics.metricas.resumo()},
+            "agentes": {"habilitado": agentes_habilitados(), "generativo": False,
+                "modo": "experimental-local-sintetico", "versao": orchestrator.VERSAO,
+                "registro": [a.contrato() for a in REGISTRO_AGENTES.values()],
+                "metricas": agentes_metrics.metricas.resumo(), "avaliacao": avaliacao_agentes()}}
+
+
+def avaliacao_agentes():
+    try:
+        relatorio = json.loads(RELATORIO_AGENTES.read_text(encoding="utf-8"))
+        resultado = relatorio["orquestrado"]
+        if not isinstance(resultado, dict):
+            return None
+        return {k: resultado.get(k) for k in ("amostra", "conclusao_correta", "selecao_agentes",
+            "selecao_ferramentas", "fundamentacao_estrutural", "latencia", "chamadas_modelo")}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def agentes_habilitados():
+    try:
+        return agentes_config.carregar().habilitado and modo_demo()
+    except ValueError:
+        return False
+
+
+def pedido_composto(texto):
+    try:
+        return len(partes_agentes(texto)) > 1
+    except ValueError:
+        # Excesso de partes também precisa chegar à recusa do orquestrador.
+        return True
+
+
+def _tentar_agentes(con, texto, usuario, agora):
+    inicio = time.monotonic()
+    eventos = []
+    if not _VAGAS_ROUTER.acquire(blocking=False):
+        eventos.append({"versao": orchestrator.VERSAO, "origem": "uso_local",
+            "codigo": "limite-concorrencia", "agentes": [], "candidatas": [], "ferramentas": [],
+            "etapas": [], "chamadas_modelo": 0, "fallback": True, "bloqueio": False,
+            "humano": True, "colaboracao": False, "concluida": False, "estado": "interrompida",
+            "duracao_ms": (time.monotonic()-inicio)*1000})
+        resposta = dict(flow.FALLBACK)
+    else:
+        try:
+            contexto = ContextoExecucao(usuario.login, usuario.perfil, agora,
+                inicio+agentes_config.carregar().timeout_s)
+            resposta = orchestrator.executar(texto, contexto, LeiturasControladas(usuario, agora), eventos.append)
+        finally:
+            _VAGAS_ROUTER.release()
+    for evento in eventos:
+        auditar(con, agora, usuario.ator, "AI_AGENTES", "ia", None, json.dumps(evento, ensure_ascii=False))
+        agentes_metrics.metricas.registrar(evento)
+    return resposta
 
 
 def router_habilitado():
