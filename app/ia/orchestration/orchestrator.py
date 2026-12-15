@@ -107,7 +107,9 @@ def executar(texto, contexto, leituras, registrar, seletor=None, *, origem="uso_
                 passo["codigo"] = r.codigo
                 execucao.parametros_validados = r.parametros
                 execucao.resultados.append(r)
-                respostas.append(montar([{"nome": r.ferramenta, "dados": r.dados}]))
+                respostas.append(routing.orientar("esclarecimento",
+                    "Não encontrei essa informação na base institucional. Confirme com a recepção.")
+                    if r.codigo == "sem-fonte" else montar([{"nome": r.ferramenta, "dados": r.dados}]))
                 _prazo(contexto)
             except Limitacao as exc:
                 passo["codigo"] = "limitacao"

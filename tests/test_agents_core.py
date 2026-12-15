@@ -144,6 +144,7 @@ def test_palavras_genericas_nao_fundamentam_tema_ausente(texto):
     r, e, _ = rodar(texto)
     assert e["agentes"] == ["conhecimento"] and e["codigo"] == "esclarecimento"
     assert e["ferramentas"] == ["buscar_conhecimento"] and not r["fontes"]
+    assert r["modo"] == "orientacao"
     assert "Não encontrei essa informação" in r["resposta"]
 
 
