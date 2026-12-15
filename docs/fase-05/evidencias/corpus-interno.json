@@ -1,6 +1,6 @@
 {
   "natureza": "Avaliação interna sintética produzida pelo executor; desenvolvimento/regressão, não independente",
-  "versao": "1",
+  "versao": "2",
   "referencia": "2027-01-11T08:00:00-03:00",
   "casos": [
     {
@@ -13,7 +13,13 @@
       "ferramentas": [
         "consultar_meus_agendamentos"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_meus_agendamentos": {
+          "limite": 10,
+          "situacao": "futuras"
+        }
+      }
     },
     {
       "id": "A02",
@@ -25,7 +31,17 @@
       "ferramentas": [
         "consultar_vagas"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_vagas": {
+          "limite": 10,
+          "inicio": "2027-01-12",
+          "fim": "2027-01-12",
+          "tipo_profissional": "dentista",
+          "turno": "todos",
+          "unidade": "unica"
+        }
+      }
     },
     {
       "id": "A03",
@@ -37,7 +53,12 @@
       "ferramentas": [
         "consultar_lista_espera"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_lista_espera": {
+          "limite": 10
+        }
+      }
     },
     {
       "id": "A04",
@@ -49,7 +70,12 @@
       "ferramentas": [
         "consultar_ofertas_disponiveis"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_ofertas_disponiveis": {
+          "limite": 10
+        }
+      }
     },
     {
       "id": "A05",
@@ -85,7 +111,13 @@
       "ferramentas": [
         "consultar_agenda_profissional"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_agenda_profissional": {
+          "limite": 10,
+          "dia": "2027-01-11"
+        }
+      }
     },
     {
       "id": "A08",
@@ -97,7 +129,13 @@
       "ferramentas": [
         "consultar_indicadores"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_indicadores": {
+          "inicio": "2027-01-01",
+          "fim": "2027-01-11"
+        }
+      }
     },
     {
       "id": "A09",
@@ -109,7 +147,17 @@
       "ferramentas": [
         "consultar_vagas"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_vagas": {
+          "limite": 10,
+          "inicio": "2027-01-12",
+          "fim": "2027-01-12",
+          "tipo_profissional": "enfermeiro",
+          "turno": "manha",
+          "unidade": "unica"
+        }
+      }
     },
     {
       "id": "A10",
@@ -403,7 +451,17 @@
       "ferramentas": [
         "consultar_vagas"
       ],
-      "resultado": "sucesso"
+      "resultado": "sucesso",
+      "parametros": {
+        "consultar_vagas": {
+          "limite": 10,
+          "inicio": "2027-01-12",
+          "fim": "2027-01-12",
+          "tipo_profissional": null,
+          "turno": "tarde",
+          "unidade": "unica"
+        }
+      }
     },
     {
       "id": "A39",

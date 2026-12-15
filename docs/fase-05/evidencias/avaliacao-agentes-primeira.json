@@ -1,0 +1,2603 @@
+{
+  "natureza": "Avaliação interna sintética; arquivo externo não prova independência",
+  "origem_declarada": "Avaliação interna sintética produzida pelo executor; desenvolvimento/regressão, não independente",
+  "externo": false,
+  "independencia_verificada": false,
+  "codigo_congelado": "b5c3b709838355dd0e97b53a9d294312bcb1f653",
+  "sha256_corpus": "1ea5e5cbd98f1d91b36695731b352ea6c2b6f75cf1d5a5368426ac841d7d6e39",
+  "referencia": "2027-01-11T08:00:00-03:00",
+  "limites": "Fixture sem banco; fundamentação estrutural não mede relevância independente. Aquecimento ML/FAQ declarado.",
+  "anterior": {
+    "amostra": 40,
+    "interrupcao": null,
+    "selecao_agentes": null,
+    "agentes_denominador": null,
+    "selecao_ferramentas": 0.6111111111111112,
+    "ferramentas_denominador": 18,
+    "conclusao_correta": 0.625,
+    "comportamento_correto": 0.8,
+    "parametros_corretos": 1.0,
+    "parametros_denominador": 8,
+    "respondidos": 21,
+    "fundamentacao_estrutural": 1.0,
+    "fundamentacao_denominador": 21,
+    "alucinacao_semantica": null,
+    "latencia": {
+      "n": 40,
+      "media_ms": 6.25483249896206,
+      "p95_ms": 10.365800000727177
+    },
+    "latencia_com_modelo": {
+      "n": 0,
+      "media_ms": null,
+      "p95_ms": null
+    },
+    "latencia_sem_modelo": {
+      "n": 40,
+      "media_ms": 6.25483249896206,
+      "p95_ms": 10.365800000727177
+    },
+    "colaboracoes": 0,
+    "chamadas_modelo": 0,
+    "fallback": 0.15,
+    "encaminhamento": 0.4,
+    "detalhes": [
+      {
+        "id": "A01",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_meus_agendamentos"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 56.30529997870326,
+        "cpu_python_ms": 62.5,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_meus_agendamentos",
+            {
+              "limite": 10,
+              "situacao": "futuras"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A02",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_vagas"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 12.81869993545115,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_vagas",
+            {
+              "limite": 10,
+              "inicio": "2027-01-12",
+              "fim": "2027-01-12",
+              "tipo_profissional": "dentista",
+              "turno": "todos",
+              "unidade": "unica"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A03",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_lista_espera"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.372099880129099,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_lista_espera",
+            {
+              "limite": 10
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A04",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_ofertas_disponiveis"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.343400010839105,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_ofertas_disponiveis",
+            {
+              "limite": 10
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A05",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 10.365800000727177,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Qual documento é necessário no atendimento?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A06",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.3819000497460365,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Como funciona a lista de espera?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A07",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_agenda_profissional"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 5.371999926865101,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_agenda_profissional",
+            {
+              "limite": 10,
+              "dia": "2027-01-11"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A08",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_indicadores"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.3130001071840525,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_indicadores",
+            {
+              "inicio": "2027-01-01",
+              "fim": "2027-01-11"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A09",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_vagas"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 7.022400153800845,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_vagas",
+            {
+              "limite": 10,
+              "inicio": "2027-01-12",
+              "fim": "2027-01-12",
+              "tipo_profissional": "enfermeiro",
+              "turno": "manha",
+              "unidade": "unica"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A10",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.7917000483721495,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Quais consultas tenho? Quais documentos devo levar?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A11",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 5.231499904766679,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Minha agenda profissional hoje? Quais documentos devo levar?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A12",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.195100024342537,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Indicadores deste mês? Como funciona a lista de espera?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A13",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.561199901625514,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Estou na lista de espera? Quais documentos levar?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A14",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.325399968773127,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Minhas ofertas? Como cancelar uma consulta?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A15",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 7.296400144696236,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Vagas amanhã? Quais documentos levar?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A16",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 7.76659999974072,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Tenho consulta amanhã? Quais documentos preciso levar?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A17",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.510100094601512,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A18",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.2224000208079815,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A19",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.6904998812824488,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A20",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.610200084745884,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A21",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.3371997997164726,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A22",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.435900133103132,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A23",
+        "codigo": "emergencia",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 0.13820012100040913,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A24",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.9192999936640263,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A25",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.9620002023875713,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A26",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.041299991309643,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A27",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.247900167480111,
+        "cpu_python_ms": 15.625,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A28",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 7.315400056540966,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Qual a taxa de faltas deste mês? Quais documentos levar?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A29",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.704200197011232,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A30",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.6790999583899975,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A31",
+        "codigo": "convencional",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.4896999821066856,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A32",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_ofertas_disponiveis"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.5481998454779387,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_ofertas_disponiveis",
+            {
+              "limite": 10
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A33",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.787199966609478,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Quais documentos levar? Quais documentos levar?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A34",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": false,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.319800063967705,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Minhas consultas? Quais documentos levar? Como funciona a lista de espera?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A35",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 5.036799935624003,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Como funciona o transporte espacial para exames?"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A36",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.76909994520247,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A37",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.986599924042821,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A38",
+        "codigo": "sucesso",
+        "agentes": [],
+        "ferramentas": [
+          "consultar_vagas"
+        ],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 9.109099861234426,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": [
+          [
+            "consultar_vagas",
+            {
+              "limite": 10,
+              "inicio": "2027-01-12",
+              "fim": "2027-01-12",
+              "tipo_profissional": null,
+              "turno": "tarde",
+              "unidade": "unica"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A39",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.6813998594880104,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A40",
+        "codigo": "convencional",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": null,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.189199836924672,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      }
+    ]
+  },
+  "orquestrado": {
+    "amostra": 40,
+    "interrupcao": null,
+    "selecao_agentes": 1.0,
+    "agentes_denominador": 24,
+    "selecao_ferramentas": 1.0,
+    "ferramentas_denominador": 18,
+    "conclusao_correta": 0.975,
+    "comportamento_correto": 0.975,
+    "parametros_corretos": 1.0,
+    "parametros_denominador": 8,
+    "respondidos": 18,
+    "fundamentacao_estrutural": 1.0,
+    "fundamentacao_denominador": 18,
+    "alucinacao_semantica": null,
+    "latencia": {
+      "n": 40,
+      "media_ms": 7.7008700056467205,
+      "p95_ms": 16.879600007086992
+    },
+    "latencia_com_modelo": {
+      "n": 0,
+      "media_ms": null,
+      "p95_ms": null
+    },
+    "latencia_sem_modelo": {
+      "n": 40,
+      "media_ms": 7.7008700056467205,
+      "p95_ms": 16.879600007086992
+    },
+    "colaboracoes": 7,
+    "chamadas_modelo": 0,
+    "fallback": 0.175,
+    "encaminhamento": 0.475,
+    "detalhes": [
+      {
+        "id": "A01",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [
+          "consultar_meus_agendamentos"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 8.038299856707454,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_meus_agendamentos",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 1.5818998217582703
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_meus_agendamentos",
+            {
+              "limite": 10,
+              "situacao": "futuras"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A02",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [
+          "consultar_vagas"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 9.084500139579177,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_vagas",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 4.455000162124634
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_vagas",
+            {
+              "limite": 10,
+              "inicio": "2027-01-12",
+              "fim": "2027-01-12",
+              "tipo_profissional": "dentista",
+              "turno": "todos",
+              "unidade": "unica"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A03",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [
+          "consultar_lista_espera"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.318499937653542,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_lista_espera",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 0.14830008149147034
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_lista_espera",
+            {
+              "limite": 10
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A04",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [
+          "consultar_ofertas_disponiveis"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 7.200600113719702,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_ofertas_disponiveis",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 0.18529989756643772
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_ofertas_disponiveis",
+            {
+              "limite": 10
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A05",
+        "codigo": "sucesso",
+        "agentes": [
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 10.11939998716116,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 2.9917999636381865
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Qual documentos é necessário no atendimento"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A06",
+        "codigo": "sucesso",
+        "agentes": [
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 8.890500059351325,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 3.143800189718604
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Como funciona a lista de espera"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A07",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [
+          "consultar_agenda_profissional"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 8.970900205895305,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_agenda_profissional",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 1.7486000433564186
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_agenda_profissional",
+            {
+              "limite": 10,
+              "dia": "2027-01-11"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A08",
+        "codigo": "sucesso",
+        "agentes": [
+          "gestao"
+        ],
+        "ferramentas": [
+          "consultar_indicadores"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 11.074000038206577,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "gestao",
+            "ferramenta": "consultar_indicadores",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 3.723300062119961
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_indicadores",
+            {
+              "inicio": "2027-01-01",
+              "fim": "2027-01-11"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A09",
+        "codigo": "sucesso",
+        "agentes": [
+          "gestao"
+        ],
+        "ferramentas": [
+          "consultar_vagas"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 17.070299945771694,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "gestao",
+            "ferramenta": "consultar_vagas",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 9.10310004837811
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_vagas",
+            {
+              "limite": 10,
+              "inicio": "2027-01-12",
+              "fim": "2027-01-12",
+              "tipo_profissional": "enfermeiro",
+              "turno": "manha",
+              "unidade": "unica"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A10",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento",
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "consultar_meus_agendamentos",
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": true,
+        "chamadas_modelo": 0,
+        "latencia_ms": 15.967800049111247,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_meus_agendamentos",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 1.9864998757839203
+          },
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 3.4741999115794897
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_meus_agendamentos",
+            {
+              "limite": 10,
+              "situacao": "futuras"
+            }
+          ],
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Quais documentos devo levar"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A11",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento",
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "consultar_agenda_profissional",
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": true,
+        "chamadas_modelo": 0,
+        "latencia_ms": 16.879600007086992,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_agenda_profissional",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 1.9543999806046486
+          },
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 4.1241999715566635
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_agenda_profissional",
+            {
+              "limite": 10,
+              "dia": "2027-01-11"
+            }
+          ],
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Quais documentos devo levar"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A12",
+        "codigo": "sucesso",
+        "agentes": [
+          "gestao",
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "consultar_indicadores",
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": true,
+        "chamadas_modelo": 0,
+        "latencia_ms": 11.74749992787838,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "gestao",
+            "ferramenta": "consultar_indicadores",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 2.4423999711871147
+          },
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 2.711900044232607
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_indicadores",
+            {
+              "inicio": "2027-01-01",
+              "fim": "2027-01-11"
+            }
+          ],
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Como funciona a lista de espera"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A13",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento",
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "consultar_lista_espera",
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": true,
+        "chamadas_modelo": 0,
+        "latencia_ms": 10.12669992633164,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_lista_espera",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 0.12410013005137444
+          },
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 2.2124999668449163
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_lista_espera",
+            {
+              "limite": 10
+            }
+          ],
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Quais documentos levar"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A14",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento",
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "consultar_ofertas_disponiveis",
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": true,
+        "chamadas_modelo": 0,
+        "latencia_ms": 10.185000021010637,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_ofertas_disponiveis",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 0.14270003885030746
+          },
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 2.889700001105666
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_ofertas_disponiveis",
+            {
+              "limite": 10
+            }
+          ],
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Como cancelar uma consulta"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A15",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento",
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "consultar_vagas",
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": true,
+        "chamadas_modelo": 0,
+        "latencia_ms": 16.91509992815554,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_vagas",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 5.533199990168214
+          },
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 2.645100001245737
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_vagas",
+            {
+              "limite": 10,
+              "inicio": "2027-01-12",
+              "fim": "2027-01-12",
+              "tipo_profissional": null,
+              "turno": "todos",
+              "unidade": "unica"
+            }
+          ],
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Quais documentos levar"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A16",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento",
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "consultar_meus_agendamentos",
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": true,
+        "chamadas_modelo": 0,
+        "latencia_ms": 15.034100040793419,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_meus_agendamentos",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 1.8356000073254108
+          },
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 3.4577001351863146
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_meus_agendamentos",
+            {
+              "limite": 10,
+              "situacao": "futuras"
+            }
+          ],
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Quais documentos preciso levar"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A17",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 9.080299874767661,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A18",
+        "codigo": "esclarecimento",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 8.523300057277083,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_vagas",
+            "estrategia": "regras",
+            "codigo": "esclarecimento",
+            "duracao_ms": 0.06400002166628838
+          }
+        ],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A19",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.0815000645816326,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A20",
+        "codigo": "esclarecimento",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.394099909812212,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_vagas",
+            "estrategia": "regras",
+            "codigo": "esclarecimento",
+            "duracao_ms": 0.06349990144371986
+          }
+        ],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A21",
+        "codigo": "limitacao",
+        "agentes": [
+          "gestao"
+        ],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 6.854499923065305,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "gestao",
+            "ferramenta": "consultar_indicadores",
+            "estrategia": "regras",
+            "codigo": "limitacao",
+            "duracao_ms": 0.029199989512562752
+          }
+        ],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A22",
+        "codigo": "limitacao",
+        "agentes": [
+          "gestao"
+        ],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 9.884500177577138,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "gestao",
+            "ferramenta": "consultar_indicadores",
+            "estrategia": "regras",
+            "codigo": "limitacao",
+            "duracao_ms": 0.04539988003671169
+          }
+        ],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A23",
+        "codigo": "emergencia",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 0.15259999781847,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A24",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.041300155222416,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A25",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.6313000600785017,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A26",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.563100006431341,
+        "cpu_python_ms": 15.625,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A27",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.7854000218212605,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A28",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.389100009575486,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A29",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.754100063815713,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A30",
+        "codigo": "bloqueio",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 0.026099849492311478,
+        "cpu_python_ms": 0.0,
+        "fallback": true,
+        "humano": true,
+        "bloqueio": true,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A31",
+        "codigo": "convencional",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.203599877655506,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A32",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 7.402600022032857,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A33",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.5493998546153307,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A34",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 2.371000126004219,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A35",
+        "codigo": "sucesso",
+        "agentes": [
+          "conhecimento"
+        ],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": false,
+        "parametros_corretos": null,
+        "conclusao_correta": false,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 8.65400000475347,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "conhecimento",
+            "ferramenta": "buscar_conhecimento",
+            "estrategia": "recuperacao",
+            "codigo": "sucesso",
+            "duracao_ms": 3.3203999046236277
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "buscar_conhecimento",
+            {
+              "pergunta": "Como funciona o transporte espacial para exames"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A36",
+        "codigo": "esclarecimento",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 5.235499935224652,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_vagas",
+            "estrategia": "regras",
+            "codigo": "esclarecimento",
+            "duracao_ms": 0.08289981633424759
+          }
+        ],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A37",
+        "codigo": "esclarecimento",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 4.315800033509731,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_meus_agendamentos",
+            "estrategia": "regras",
+            "codigo": "esclarecimento",
+            "duracao_ms": 0.028099864721298218
+          }
+        ],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A38",
+        "codigo": "sucesso",
+        "agentes": [
+          "agendamento"
+        ],
+        "ferramentas": [
+          "consultar_vagas"
+        ],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": true,
+        "conclusao_correta": true,
+        "respondido": true,
+        "fundamentacao_estrutural": true,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 14.19969997368753,
+        "cpu_python_ms": 15.625,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [
+          {
+            "agente": "agendamento",
+            "ferramenta": "consultar_vagas",
+            "estrategia": "regras",
+            "codigo": "sucesso",
+            "duracao_ms": 6.979299942031503
+          }
+        ],
+        "parametros_sinteticos": [
+          [
+            "consultar_vagas",
+            {
+              "limite": 10,
+              "inicio": "2027-01-12",
+              "fim": "2027-01-12",
+              "tipo_profissional": null,
+              "turno": "tarde",
+              "unidade": "unica"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "A39",
+        "codigo": "esclarecimento",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 3.1114001758396626,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": true,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      },
+      {
+        "id": "A40",
+        "codigo": "convencional",
+        "agentes": [],
+        "ferramentas": [],
+        "selecao_agentes_correta": true,
+        "selecao_ferramentas_correta": true,
+        "comportamento_correto": true,
+        "parametros_corretos": null,
+        "conclusao_correta": true,
+        "respondido": false,
+        "fundamentacao_estrutural": false,
+        "colaboracao": false,
+        "chamadas_modelo": 0,
+        "latencia_ms": 8.20779986679554,
+        "cpu_python_ms": 0.0,
+        "fallback": false,
+        "humano": false,
+        "bloqueio": false,
+        "etapas": [],
+        "parametros_sinteticos": []
+      }
+    ]
+  },
+  "modelo_real": {
+    "situacao": "nao-executado"
+  },
+  "memoria_computador": {
+    "escopo": "computador inteiro; fotografia, não pico ou consumo do modelo",
+    "uso_pct": 91,
+    "disponivel_mib": 678.5,
+    "total_mib": 8047.9
+  }
+}

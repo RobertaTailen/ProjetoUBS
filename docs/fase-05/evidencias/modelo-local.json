@@ -1,0 +1,23 @@
+{
+  "url_local": "http://127.0.0.1:1234/api/v0/models",
+  "data": "2026-12-15T14:47:43.237565-03:00",
+  "somente_leitura": true,
+  "modelos": [
+    {
+      "id": "llama-3.2-1b-instruct",
+      "state": "loaded",
+      "type": "llm",
+      "quantization": "Q8_0",
+      "max_context_length": 131072,
+      "loaded_context_length": 8192
+    },
+    {
+      "id": "text-embedding-nomic-embed-text-v1.5",
+      "state": "not-loaded",
+      "type": "embeddings",
+      "quantization": "Q4_K_M",
+      "max_context_length": 2048,
+      "loaded_context_length": null
+    }
+  ]
+}

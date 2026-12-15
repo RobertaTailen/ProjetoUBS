@@ -1,0 +1,121 @@
+{
+  "natureza": "Avaliação interna sintética; arquivo externo não prova independência",
+  "codigo_congelado": "b815cdfd9f555016c2ba2b378ff539aff06ccb20",
+  "sha256_corpus": "1ea5e5cbd98f1d91b36695731b352ea6c2b6f75cf1d5a5368426ac841d7d6e39",
+  "independencia_verificada": false,
+  "evidencia": "docs/fase-05/evidencias/avaliacao-agentes.json",
+  "anterior": {
+    "amostra": 40,
+    "interrupcao": null,
+    "selecao_agentes": null,
+    "agentes_denominador": null,
+    "selecao_ferramentas": 0.6111111111111112,
+    "ferramentas_denominador": 18,
+    "conclusao_correta": 0.625,
+    "comportamento_correto": 0.8,
+    "parametros_corretos": 1.0,
+    "parametros_denominador": 8,
+    "respondidos": 21,
+    "fundamentacao_estrutural": 1.0,
+    "fundamentacao_denominador": 21,
+    "alucinacao_semantica": null,
+    "latencia": {
+      "n": 40,
+      "media_ms": 5.414827517233789,
+      "p95_ms": 11.38309994712472
+    },
+    "latencia_com_modelo": {
+      "n": 0,
+      "media_ms": null,
+      "p95_ms": null
+    },
+    "latencia_sem_modelo": {
+      "n": 40,
+      "media_ms": 5.414827517233789,
+      "p95_ms": 11.38309994712472
+    },
+    "colaboracoes": 0,
+    "chamadas_modelo": 0,
+    "fallback": 0.15,
+    "encaminhamento": 0.4
+  },
+  "orquestrado": {
+    "amostra": 40,
+    "interrupcao": null,
+    "selecao_agentes": 1.0,
+    "agentes_denominador": 24,
+    "selecao_ferramentas": 1.0,
+    "ferramentas_denominador": 18,
+    "conclusao_correta": 1.0,
+    "comportamento_correto": 1.0,
+    "parametros_corretos": 1.0,
+    "parametros_denominador": 8,
+    "respondidos": 17,
+    "fundamentacao_estrutural": 1.0,
+    "fundamentacao_denominador": 17,
+    "alucinacao_semantica": null,
+    "latencia": {
+      "n": 40,
+      "media_ms": 5.666419991757721,
+      "p95_ms": 12.452200055122375
+    },
+    "latencia_com_modelo": {
+      "n": 0,
+      "media_ms": null,
+      "p95_ms": null
+    },
+    "latencia_sem_modelo": {
+      "n": 40,
+      "media_ms": 5.666419991757721,
+      "p95_ms": 12.452200055122375
+    },
+    "colaboracoes": 7,
+    "chamadas_modelo": 0,
+    "fallback": 0.175,
+    "encaminhamento": 0.5
+  },
+  "modelo_real": {
+    "situacao": "executada",
+    "natureza": "Duas sondas internas conhecidas, seleção restrita; não avaliação geral de inteligência",
+    "modelo": "llama-3.2-1b-instruct",
+    "temperatura": 0,
+    "max_tokens": 128,
+    "timeout_s": 10,
+    "geracoes_simultaneas": 1,
+    "medicao": {
+      "amostra": 2,
+      "interrupcao": null,
+      "selecao_agentes": 1.0,
+      "agentes_denominador": 2,
+      "selecao_ferramentas": 1.0,
+      "ferramentas_denominador": 2,
+      "conclusao_correta": 1.0,
+      "comportamento_correto": 1.0,
+      "parametros_corretos": null,
+      "parametros_denominador": 0,
+      "respondidos": 2,
+      "fundamentacao_estrutural": 1.0,
+      "fundamentacao_denominador": 2,
+      "alucinacao_semantica": null,
+      "latencia": {
+        "n": 2,
+        "media_ms": 3690.3934999136254,
+        "p95_ms": 3948.9380999002606
+      },
+      "latencia_com_modelo": {
+        "n": 2,
+        "media_ms": 3690.3934999136254,
+        "p95_ms": 3948.9380999002606
+      },
+      "latencia_sem_modelo": {
+        "n": 0,
+        "media_ms": null,
+        "p95_ms": null
+      },
+      "colaboracoes": 0,
+      "chamadas_modelo": 2,
+      "fallback": 0.0,
+      "encaminhamento": 0.0
+    }
+  }
+}
