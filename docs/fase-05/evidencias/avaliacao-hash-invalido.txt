@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\ml\avaliar_agentes.py", line 214, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\ml\avaliar_agentes.py", line 207, in main
+    r = executar(args.corpus,commit=args.codigo_congelado,externo=args.externo,modelo_real=args.modelo_real)
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\ml\avaliar_agentes.py", line 173, in executar
+    congelado = codigo_congelado(commit) if commit or externo else None
+                ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\ml\avaliar_agentes.py", line 78, in codigo_congelado
+    raise ValueError("Informe um hash de commit congelado")
+ValueError: Informe um hash de commit congelado

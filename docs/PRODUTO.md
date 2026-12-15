@@ -104,7 +104,7 @@ Sete leituras administrativas usam os serviços existentes por um registro fixo,
 
 Critérios: nenhum acesso a titular/profissional arbitrário; indicadores só para gerente; emergência precede ferramentas; parâmetro inválido não executa; saída não fundamentada usa fallback; até duas ferramentas distintas e prazo total; falha na auditoria não entrega sucesso. **RN-17 a RN-20** vinculam identidade ao backend, proíbem mutação por leitura, separam solicitação de autorização e mantêm o padrão desligado. [RF-T/RNF-T, critérios e rastreabilidade](fase-04/13-matriz-rastreabilidade.md), [C4 e ADRs 27–33](fase-04/03-arquitetura-ferramentas.md).
 
-Escritas são apenas contratos de projeto com proposta, confirmação humana específica, idempotência e transação. Não existem ferramentas autônomas de escrita, agentes ou MCP implementados. Avaliação real do modelo e avaliação independente permanecem pendentes. [Gates e relatório](fase-04/16-relatorio-final.md).
+Escritas são apenas contratos de projeto com proposta, confirmação humana específica, idempotência e transação. Não existem ferramentas autônomas de escrita ou MCP implementados. A Fase 04 não implementou agentes; a infraestrutura experimental da Fase 05 está descrita abaixo. A qualidade do modelo e a avaliação independente continuam limitando a liberação. [Gates e relatório histórico](fase-04/16-relatorio-final.md).
 
 ## Incremento complementar da Fase 04: otimização híbrida
 
@@ -112,7 +112,7 @@ O mesmo assistente recebe uma alternativa determinística opcional, somente em d
 
 No harness experimental, um seletor JSON de opção enumerada pode interpretar linguagem menos direta, com candidatos autorizados do domínio. Python conserva parâmetros, autorização e execução. Não é Tool Calling nativo; não há geração ou escrita autônoma liberada no aplicativo. O padrão permanece desligado. Critérios, ADRs e C4 estão na [arquitetura complementar](fase-04-otimizacao/04-arquitetura-hibrida.md) e na [rastreabilidade](fase-04-otimizacao/11-testes-regressao.md).
 
-Regras RN-21 a RN-24: preservar estado em ambiguidade; rejeitar filtros não representáveis; nunca usar confiança do modelo como autorização; separar métricas de regras, ML, recuperação e LLM e suas origens. A avaliação interna não substitui revisão independente nem libera a Fase 05.
+Regras RN-21 a RN-24: preservar estado em ambiguidade; rejeitar filtros não representáveis; nunca usar confiança do modelo como autorização; separar métricas de regras, ML, recuperação e LLM e suas origens. A avaliação interna não substitui revisão independente nem libera agentes generativos. A infraestrutura determinística experimental da Fase 05 teve autorização própria, preservando esses gates.
 
 ## Incremento da Fase 05: agentes experimentais
 

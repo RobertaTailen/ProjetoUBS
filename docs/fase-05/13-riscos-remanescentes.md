@@ -14,6 +14,7 @@
 | métricas locais | amostra P95 limitada, origem explícita, sem conteúdo pessoal | monitoramento institucional e governança |
 | privacidade/produção | somente dados sintéticos, nenhum envio externo | DPO, retenção/base legal, cifra, identidade e infraestrutura |
 | uso paralelo dos originais | ensaios temporários, hashes antes/depois, investigação somente leitura | nunca restaurar ou sobrescrever mudanças legítimas |
+| restauração ampla de ambiente de teste | ocorrência criou arquivo padrão vazio; corrigida com escopo restrito, 12 hashes originais iguais | futuras revisões de fixtures devem manter o vínculo com banco temporário; arquivo vazio foi conservado |
 | ambientes não verificados | Windows/Edge local | CI/Linux/Docker, HL7 oficial e acessibilidade com usuários |
 
 Sem homologação SUS, liberação de produção, geração real no aplicativo, escrita autônoma, MCP ou Fase 06.

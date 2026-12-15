@@ -2,6 +2,29 @@
 
 Incremento experimental do monólito FastAPI/SQLite. Contexto C4: paciente, profissional e gerente usam o mesmo EloSaúde; recepção, ACS e integração preservam seus fluxos anteriores. Contêineres: navegador → API em um processo → SQLite; LM Studio opcional na mesma máquina apenas no harness. Não há novo serviço, framework de agentes ou MCP.
 
+## C4 nível 1 — contexto
+
+```mermaid
+flowchart LR
+  P[Paciente] --> S[EloSaúde]
+  T[Profissional e gerente] --> S
+  R[Recepção e ACS: fluxos anteriores] --> S
+  I[Integrador] -- FHIR somente leitura --> S
+  H[Avaliador local com dados sintéticos] --> S
+```
+
+## C4 nível 2 — contêineres
+
+```mermaid
+flowchart LR
+  B[Telas HTML e JavaScript] -- REST JSON e Bearer --> A[FastAPI: um processo, agentes opcionais]
+  A --> D[(SQLite)]
+  H[Harness Python experimental] -- HTTP em loopback --> L[LM Studio local]
+  H --> F[Fixtures sintéticas em memória]
+```
+
+## C4 nível 3 — componentes
+
 ```mermaid
 flowchart TD
   T[Portais existentes] --> S[Serviços: identidade autenticada e auditoria]

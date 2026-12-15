@@ -1,6 +1,6 @@
 # Orquestrador
 
-Planejamento de execução: identidade/perfil internos → segurança da mensagem completa → decomposição limitada → Intelligent Router existente por parte → Agent Registry → autorização de todo o plano → agentes sequenciais → validação/consolidação → auditoria obrigatória.
+Sequência de execução: identidade/perfil internos → segurança da mensagem completa → decomposição limitada → Intelligent Router existente por parte → Agent Registry → autorização de todo o plano → agentes sequenciais → validação/consolidação → auditoria obrigatória.
 
 Uma falha de autorização não é resolvida tentando outro perfil, ferramenta ou agente. Seleção interna e execução efetiva são eventos diferentes: T10 pode identificar o domínio agendamento e continuar sem parâmetros para chamar consultar_vagas. O rótulo histórico não é reescrito.
 

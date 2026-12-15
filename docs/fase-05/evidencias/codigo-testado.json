@@ -1,0 +1,10 @@
+{
+  "commit": "946b9a93bae1ac973d68c86244628859b5cabfef",
+  "correspondencia": {
+    "app": true,
+    "tests": true,
+    "ml": true
+  },
+  "alteracoes_nao_commitadas": "",
+  "novos_arquivos_nao_versionados": ""
+}

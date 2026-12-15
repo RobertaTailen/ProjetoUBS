@@ -1,0 +1,214 @@
+{
+  "operacao": "UTF-8/LF, remoção de espaços e linhas vazias finais e fragmentos de tokens sintéticos; conteúdo diagnóstico e resultados preservados",
+  "arquivos": [
+    {
+      "arquivo": "agentes-avaliacao.txt",
+      "sha256_antes": "e3d96d2a6e0474a67e36b7ca75f73a543a8b691e387dc39e36704829b7c4776d",
+      "sha256_depois": "e3d96d2a6e0474a67e36b7ca75f73a543a8b691e387dc39e36704829b7c4776d",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "agentes-core-primeiro.txt",
+      "sha256_antes": "eefd3e403a76df3542ac527b552787c8d0ab13b6bf95733027d3a37f8dc809aa",
+      "sha256_depois": "eefd3e403a76df3542ac527b552787c8d0ab13b6bf95733027d3a37f8dc809aa",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "agentes-integracao-corrigido.txt",
+      "sha256_antes": "a1e54bac4c6959488d465be43d2fda2f401c66943de4b15934dc16bc9f434c9d",
+      "sha256_depois": "a1e54bac4c6959488d465be43d2fda2f401c66943de4b15934dc16bc9f434c9d",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "agentes-integracao-primeiro.txt",
+      "sha256_antes": "200f918e890a5ee2a64520da60c767f76de0593093f09a873abaa933c9972520",
+      "sha256_depois": "200f918e890a5ee2a64520da60c767f76de0593093f09a873abaa933c9972520",
+      "redacoes_tokens": 1
+    },
+    {
+      "arquivo": "arquivos-alterados.txt",
+      "sha256_antes": "db0cf43273b1856fb4fb93654af11a65bc938dd3f9fd81b27b2d37f567fa3368",
+      "sha256_depois": "db0cf43273b1856fb4fb93654af11a65bc938dd3f9fd81b27b2d37f567fa3368",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "avaliacao-agentes-primeira.txt",
+      "sha256_antes": "1e47291c12a36704eba8b7dcba821df3fe4af7dc931c0f072ae43e4503a27a7a",
+      "sha256_depois": "1e47291c12a36704eba8b7dcba821df3fe4af7dc931c0f072ae43e4503a27a7a",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "avaliacao-agentes-segunda.txt",
+      "sha256_antes": "42e0eb1a1a7a5b837db9ff36cd93dada385bb6c95c1e5d786ca15cfcf1bab901",
+      "sha256_depois": "42e0eb1a1a7a5b837db9ff36cd93dada385bb6c95c1e5d786ca15cfcf1bab901",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "avaliacao-agentes.txt",
+      "sha256_antes": "723946636d034a56aadaf5d031e1497c07f550e19742eecf1b47e4c8a0ff4bc4",
+      "sha256_depois": "723946636d034a56aadaf5d031e1497c07f550e19742eecf1b47e4c8a0ff4bc4",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "avaliacao-hash-invalido.txt",
+      "sha256_antes": "5d2ccdd8b5311301545a9976bebc273ae0514fd7057af885786ec77ce2372e99",
+      "sha256_depois": "5d2ccdd8b5311301545a9976bebc273ae0514fd7057af885786ec77ce2372e99",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "baseline.txt",
+      "sha256_antes": "ab154030a326ca1b0add0ff07152128b6c57c1f1b39ded5ef9325cdc4b3f680c",
+      "sha256_depois": "ab154030a326ca1b0add0ff07152128b6c57c1f1b39ded5ef9325cdc4b3f680c",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "dependencias-final.txt",
+      "sha256_antes": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "sha256_depois": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "historico-t05-t10.txt",
+      "sha256_antes": "2910ab02216da169be70c7e1716960ab905423668f3b1fab164920ff87fbb60b",
+      "sha256_depois": "2910ab02216da169be70c7e1716960ab905423668f3b1fab164920ff87fbb60b",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "latencia-http.txt",
+      "sha256_antes": "d8364aaf6c74d4e588dc36ffd33b332afa931ce519b4d4adc3ebb339c13b43d6",
+      "sha256_depois": "d8364aaf6c74d4e588dc36ffd33b332afa931ce519b4d4adc3ebb339c13b43d6",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "navegador-agentes.txt",
+      "sha256_antes": "7228a4cd4177ffc3c8a22de52fdc644a1cff5f6f68f07275b6e4eaff5dca407e",
+      "sha256_depois": "10e3f633f16a983bcdb6ab363aed9247af33d0f40ae286e6b4c3c61ec1d8f59a",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "navegador-desligado.txt",
+      "sha256_antes": "90b9f9034cfdff94fd870793779e697767c3199408bf88fc1c8cdc35c3c1f266",
+      "sha256_depois": "1d8c00b5c81f46d45d0d9dd2056bf3acc5a0060b8c517f3739a9b8d0e7afcc79",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "revisao-conhecimento.txt",
+      "sha256_antes": "743fb0a01d60bfa75a49dccec3ff24d4a1bfb9668fbc101e98bb539c22a368f5",
+      "sha256_depois": "743fb0a01d60bfa75a49dccec3ff24d4a1bfb9668fbc101e98bb539c22a368f5",
+      "redacoes_tokens": 0
+    },
+    {
+      "arquivo": "suite-final.txt",
+      "sha256_antes": "8530943d1c6c74ddf9536511ebef5e806cade0c3f8f87ef35684db7ef78606e8",
+      "sha256_depois": "8530943d1c6c74ddf9536511ebef5e806cade0c3f8f87ef35684db7ef78606e8",
+      "redacoes_tokens": 0
+    }
+  ],
+  "etapa_anterior": {
+    "operacao": "UTF-8/LF, remoção de espaços finais e fragmentos de tokens sintéticos; conteúdo diagnóstico e resultados preservados",
+    "arquivos": [
+      {
+        "arquivo": "agentes-avaliacao.txt",
+        "sha256_antes": "025221f83a8a0e63e32e2813878a39ccab4086d59095f633ef7afbfd29ff3374",
+        "sha256_depois": "e3d96d2a6e0474a67e36b7ca75f73a543a8b691e387dc39e36704829b7c4776d",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "agentes-core-primeiro.txt",
+        "sha256_antes": "fd2b0f143e805176af570e40ab2c29d08aa31eb2fb26453b5d6d58d49cd8a9ee",
+        "sha256_depois": "eefd3e403a76df3542ac527b552787c8d0ab13b6bf95733027d3a37f8dc809aa",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "agentes-integracao-corrigido.txt",
+        "sha256_antes": "0b2a772f80f912e1169aa0c60d44fad3dd266187ac9571ccb4d2b194cd66d672",
+        "sha256_depois": "a1e54bac4c6959488d465be43d2fda2f401c66943de4b15934dc16bc9f434c9d",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "agentes-integracao-primeiro.txt",
+        "sha256_antes": "09f6b3fcbbebd344eeb09e2807ff14137679a57f96ad69172235bf9667c8fc40",
+        "sha256_depois": "200f918e890a5ee2a64520da60c767f76de0593093f09a873abaa933c9972520",
+        "redacoes_tokens": 1
+      },
+      {
+        "arquivo": "arquivos-alterados.txt",
+        "sha256_antes": "001b749613b9d9596e43cdbb11e9259e42cc3dd77537395ee955b1a3c436d803",
+        "sha256_depois": "001b749613b9d9596e43cdbb11e9259e42cc3dd77537395ee955b1a3c436d803",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "avaliacao-agentes-primeira.txt",
+        "sha256_antes": "6420913944930c81a6902f65c97e872f06315d249005b4ef94db04ee5e05c47f",
+        "sha256_depois": "1e47291c12a36704eba8b7dcba821df3fe4af7dc931c0f072ae43e4503a27a7a",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "avaliacao-agentes-segunda.txt",
+        "sha256_antes": "8f1f99d1b6304c10ca9eb93b8c25fa995523d1ea0ef1dee9255c24b5786f00a8",
+        "sha256_depois": "42e0eb1a1a7a5b837db9ff36cd93dada385bb6c95c1e5d786ca15cfcf1bab901",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "avaliacao-agentes.txt",
+        "sha256_antes": "a332f05c5ea89e113af8a8024ac69e1723745b2de812e52cac1a0daddea12cb4",
+        "sha256_depois": "723946636d034a56aadaf5d031e1497c07f550e19742eecf1b47e4c8a0ff4bc4",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "avaliacao-hash-invalido.txt",
+        "sha256_antes": "60b92157ab5d3d910b5263e026a0c926b77ae2182ca249595ca0c4a7de41a207",
+        "sha256_depois": "5d2ccdd8b5311301545a9976bebc273ae0514fd7057af885786ec77ce2372e99",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "baseline.txt",
+        "sha256_antes": "cd1cb5cecc8590b97708cc2be9968af02c1ed563680854404a5c3e2638147ea9",
+        "sha256_depois": "ab154030a326ca1b0add0ff07152128b6c57c1f1b39ded5ef9325cdc4b3f680c",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "dependencias-final.txt",
+        "sha256_antes": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+        "sha256_depois": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "historico-t05-t10.txt",
+        "sha256_antes": "15313193e9d9da9eed812b0fcbb84b8019afa9f4510b9c69e3ad70f283f762c6",
+        "sha256_depois": "2910ab02216da169be70c7e1716960ab905423668f3b1fab164920ff87fbb60b",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "latencia-http.txt",
+        "sha256_antes": "258318a0d13da3746c9c9a0e06a9b4cba58e5d8de128369e383286dc0b74938c",
+        "sha256_depois": "d8364aaf6c74d4e588dc36ffd33b332afa931ce519b4d4adc3ebb339c13b43d6",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "navegador-agentes.txt",
+        "sha256_antes": "edc1c03e53c091515951446214240b5c5ab0d188ac88132485535a6f63a0619b",
+        "sha256_depois": "7228a4cd4177ffc3c8a22de52fdc644a1cff5f6f68f07275b6e4eaff5dca407e",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "navegador-desligado.txt",
+        "sha256_antes": "73446ba013bc5cb6f22c4e53fcc6c0479eb7e650b8fcf3e2bad65f8790a3b599",
+        "sha256_depois": "90b9f9034cfdff94fd870793779e697767c3199408bf88fc1c8cdc35c3c1f266",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "revisao-conhecimento.txt",
+        "sha256_antes": "4c9a74eb2fc812b97ca4c3e7d71a5396b51bfa753eaf91ca2030cc4223c4e879",
+        "sha256_depois": "743fb0a01d60bfa75a49dccec3ff24d4a1bfb9668fbc101e98bb539c22a368f5",
+        "redacoes_tokens": 0
+      },
+      {
+        "arquivo": "suite-final.txt",
+        "sha256_antes": "fc3673fd32d4895bfb16ee83adfc9442cc4eec00b5909c2b3f926836e2328438",
+        "sha256_depois": "8530943d1c6c74ddf9536511ebef5e806cade0c3f8f87ef35684db7ef78606e8",
+        "redacoes_tokens": 0
+      }
+    ]
+  }
+}

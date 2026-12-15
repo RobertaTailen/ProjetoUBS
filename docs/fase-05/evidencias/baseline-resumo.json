@@ -1,0 +1,20 @@
+{
+  "testes": 790,
+  "avisos": 12,
+  "segundos": 989.57,
+  "app": {
+    "cobertas": 2963,
+    "instrucoes": 3043,
+    "percentual": 97.37101544528426
+  },
+  "total": {
+    "covered_lines": 3222,
+    "num_statements": 3666,
+    "percent_covered": 87.88870703764321,
+    "percent_covered_display": "88",
+    "missing_lines": 444,
+    "excluded_lines": 14,
+    "percent_statements_covered": 87.88870703764321,
+    "percent_statements_covered_display": "88"
+  }
+}

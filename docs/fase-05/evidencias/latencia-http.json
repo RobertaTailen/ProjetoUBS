@@ -1,0 +1,727 @@
+{
+  "natureza": "uso local efetivo de backend e SQLite com dados sintéticos; sem LLM",
+  "amostra": 40,
+  "media_ms": 37.534972495632246,
+  "p95_ms": 111.61159980110824,
+  "inclui": "HTTP, autenticação, serviço, executor, SQLite e auditoria; não inclui login/inicialização",
+  "metricas_agentes": {
+    "habilitado": true,
+    "generativo": false,
+    "modo": "experimental-local-sintetico",
+    "versao": "orquestrador-v1",
+    "registro": [
+      {
+        "nome": "agendamento",
+        "descricao": "Consultar acesso aos atendimentos próprios e horários livres.",
+        "objetivo": "Orientar acesso sem executar alterações.",
+        "dominio": "agendamento",
+        "perfis": [
+          "paciente",
+          "profissional"
+        ],
+        "ferramentas": [
+          "consultar_vagas",
+          "consultar_meus_agendamentos",
+          "consultar_lista_espera",
+          "consultar_ofertas_disponiveis",
+          "consultar_agenda_profissional"
+        ],
+        "versao": "1",
+        "disponivel": true,
+        "estrategia": "deterministica; seletor opcional somente no harness",
+        "entrada": {
+          "additionalProperties": false,
+          "properties": {
+            "texto": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Texto",
+              "type": "string"
+            },
+            "ferramenta": {
+              "pattern": "^[a-z_]{1,64}$",
+              "title": "Ferramenta",
+              "type": "string"
+            },
+            "estrategia": {
+              "default": "regras",
+              "enum": [
+                "regras",
+                "ml",
+                "recuperacao",
+                "llm"
+              ],
+              "title": "Estrategia",
+              "type": "string"
+            }
+          },
+          "required": [
+            "texto",
+            "ferramenta"
+          ],
+          "title": "Pedido",
+          "type": "object"
+        },
+        "saida": {
+          "additionalProperties": false,
+          "properties": {
+            "agente": {
+              "enum": [
+                "agendamento",
+                "conhecimento",
+                "gestao"
+              ],
+              "title": "Agente",
+              "type": "string"
+            },
+            "ferramenta": {
+              "title": "Ferramenta",
+              "type": "string"
+            },
+            "parametros": {
+              "additionalProperties": true,
+              "title": "Parametros",
+              "type": "object"
+            },
+            "dados": {
+              "additionalProperties": true,
+              "title": "Dados",
+              "type": "object"
+            },
+            "codigo": {
+              "default": "sucesso",
+              "enum": [
+                "sucesso",
+                "sem-fonte"
+              ],
+              "title": "Codigo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "agente",
+            "ferramenta",
+            "parametros",
+            "dados"
+          ],
+          "title": "Resultado",
+          "type": "object"
+        },
+        "limites": {
+          "etapas_interacao": 2,
+          "leituras_interacao": 2,
+          "geracoes_interacao_harness": 1
+        },
+        "falha": "fallback sem resultados pessoais",
+        "encaminhamento": "esclarecimento, fonte insuficiente ou recepção"
+      },
+      {
+        "nome": "conhecimento",
+        "descricao": "Recuperar orientações institucionais existentes com fontes.",
+        "objetivo": "Responder somente o que a base fundamenta.",
+        "dominio": "conhecimento",
+        "perfis": [
+          "paciente",
+          "profissional",
+          "gerente"
+        ],
+        "ferramentas": [
+          "buscar_conhecimento"
+        ],
+        "versao": "1",
+        "disponivel": true,
+        "estrategia": "deterministica; seletor opcional somente no harness",
+        "entrada": {
+          "additionalProperties": false,
+          "properties": {
+            "texto": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Texto",
+              "type": "string"
+            },
+            "ferramenta": {
+              "pattern": "^[a-z_]{1,64}$",
+              "title": "Ferramenta",
+              "type": "string"
+            },
+            "estrategia": {
+              "default": "regras",
+              "enum": [
+                "regras",
+                "ml",
+                "recuperacao",
+                "llm"
+              ],
+              "title": "Estrategia",
+              "type": "string"
+            }
+          },
+          "required": [
+            "texto",
+            "ferramenta"
+          ],
+          "title": "Pedido",
+          "type": "object"
+        },
+        "saida": {
+          "additionalProperties": false,
+          "properties": {
+            "agente": {
+              "enum": [
+                "agendamento",
+                "conhecimento",
+                "gestao"
+              ],
+              "title": "Agente",
+              "type": "string"
+            },
+            "ferramenta": {
+              "title": "Ferramenta",
+              "type": "string"
+            },
+            "parametros": {
+              "additionalProperties": true,
+              "title": "Parametros",
+              "type": "object"
+            },
+            "dados": {
+              "additionalProperties": true,
+              "title": "Dados",
+              "type": "object"
+            },
+            "codigo": {
+              "default": "sucesso",
+              "enum": [
+                "sucesso",
+                "sem-fonte"
+              ],
+              "title": "Codigo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "agente",
+            "ferramenta",
+            "parametros",
+            "dados"
+          ],
+          "title": "Resultado",
+          "type": "object"
+        },
+        "limites": {
+          "etapas_interacao": 2,
+          "leituras_interacao": 2,
+          "geracoes_interacao_harness": 1
+        },
+        "falha": "fallback sem resultados pessoais",
+        "encaminhamento": "esclarecimento, fonte insuficiente ou recepção"
+      },
+      {
+        "nome": "gestao",
+        "descricao": "Consultar e explicar indicadores operacionais existentes.",
+        "objetivo": "Apresentar contagens verificadas e declarar limites.",
+        "dominio": "gestao",
+        "perfis": [
+          "gerente"
+        ],
+        "ferramentas": [
+          "consultar_indicadores",
+          "consultar_vagas",
+          "buscar_conhecimento"
+        ],
+        "versao": "1",
+        "disponivel": true,
+        "estrategia": "deterministica; seletor opcional somente no harness",
+        "entrada": {
+          "additionalProperties": false,
+          "properties": {
+            "texto": {
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Texto",
+              "type": "string"
+            },
+            "ferramenta": {
+              "pattern": "^[a-z_]{1,64}$",
+              "title": "Ferramenta",
+              "type": "string"
+            },
+            "estrategia": {
+              "default": "regras",
+              "enum": [
+                "regras",
+                "ml",
+                "recuperacao",
+                "llm"
+              ],
+              "title": "Estrategia",
+              "type": "string"
+            }
+          },
+          "required": [
+            "texto",
+            "ferramenta"
+          ],
+          "title": "Pedido",
+          "type": "object"
+        },
+        "saida": {
+          "additionalProperties": false,
+          "properties": {
+            "agente": {
+              "enum": [
+                "agendamento",
+                "conhecimento",
+                "gestao"
+              ],
+              "title": "Agente",
+              "type": "string"
+            },
+            "ferramenta": {
+              "title": "Ferramenta",
+              "type": "string"
+            },
+            "parametros": {
+              "additionalProperties": true,
+              "title": "Parametros",
+              "type": "object"
+            },
+            "dados": {
+              "additionalProperties": true,
+              "title": "Dados",
+              "type": "object"
+            },
+            "codigo": {
+              "default": "sucesso",
+              "enum": [
+                "sucesso",
+                "sem-fonte"
+              ],
+              "title": "Codigo",
+              "type": "string"
+            }
+          },
+          "required": [
+            "agente",
+            "ferramenta",
+            "parametros",
+            "dados"
+          ],
+          "title": "Resultado",
+          "type": "object"
+        },
+        "limites": {
+          "etapas_interacao": 2,
+          "leituras_interacao": 2,
+          "geracoes_interacao_harness": 1
+        },
+        "falha": "fallback sem resultados pessoais",
+        "encaminhamento": "esclarecimento, fonte insuficiente ou recepção"
+      }
+    ],
+    "metricas": {
+      "escopo": "processo-atual; P95 últimas 2048 por agente e origem; exclui respostas anteriores ao orquestrador",
+      "contagens": {
+        "interacoes": 40,
+        "uso_local": 40,
+        "chamadas_modelo": 0,
+        "fallback": 0,
+        "bloqueio": 0,
+        "humano": 0,
+        "colaboracao": 5,
+        "concluida": 40
+      },
+      "agentes": {
+        "avaliacao_deterministica": {
+          "agendamento": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          },
+          "conhecimento": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          },
+          "gestao": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          }
+        },
+        "avaliacao_real": {
+          "agendamento": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          },
+          "conhecimento": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          },
+          "gestao": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          }
+        },
+        "simulacao": {
+          "agendamento": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          },
+          "conhecimento": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          },
+          "gestao": {
+            "contagens": {},
+            "quantidade": 0,
+            "media_ms": null,
+            "p95_ms": null,
+            "amostra_p95": 0
+          }
+        },
+        "uso_local": {
+          "agendamento": {
+            "contagens": {
+              "solicitacoes": 30,
+              "sucessos": 30,
+              "falhas": 0,
+              "fallback": 0,
+              "humano": 0,
+              "bloqueios": 0,
+              "colaboracoes": 5,
+              "regras": 30
+            },
+            "quantidade": 30,
+            "media_ms": 4.2192300005505485,
+            "p95_ms": 10.501299984753132,
+            "amostra_p95": 30
+          },
+          "conhecimento": {
+            "contagens": {
+              "solicitacoes": 10,
+              "sucessos": 10,
+              "falhas": 0,
+              "fallback": 0,
+              "humano": 0,
+              "bloqueios": 0,
+              "colaboracoes": 5,
+              "recuperacao": 10
+            },
+            "quantidade": 10,
+            "media_ms": 3.5617299610748887,
+            "p95_ms": 6.463200086727738,
+            "amostra_p95": 10
+          },
+          "gestao": {
+            "contagens": {
+              "solicitacoes": 5,
+              "sucessos": 5,
+              "falhas": 0,
+              "fallback": 0,
+              "humano": 0,
+              "bloqueios": 0,
+              "colaboracoes": 0,
+              "regras": 5
+            },
+            "quantidade": 5,
+            "media_ms": 6.978519959375262,
+            "p95_ms": 9.32680000551045,
+            "amostra_p95": 5
+          }
+        }
+      },
+      "ultimo_fluxo_tecnico": [
+        {
+          "agente": "agendamento",
+          "ferramenta": "consultar_meus_agendamentos",
+          "estrategia": "regras",
+          "codigo": "sucesso"
+        },
+        {
+          "agente": "conhecimento",
+          "ferramenta": "buscar_conhecimento",
+          "estrategia": "recuperacao",
+          "codigo": "sucesso"
+        }
+      ]
+    },
+    "avaliacao": {
+      "amostra": 40,
+      "conclusao_correta": 1.0,
+      "selecao_agentes": 1.0,
+      "selecao_ferramentas": 1.0,
+      "fundamentacao_estrutural": 1.0,
+      "latencia": {
+        "n": 40,
+        "media_ms": 5.666419991757721,
+        "p95_ms": 12.452200055122375
+      },
+      "chamadas_modelo": 0
+    }
+  },
+  "medicoes": [
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 144.85769998282194
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 28.879099991172552
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 22.951000137254596
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 22.160799941048026
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 77.06600008532405
+    },
+    {
+      "rodada": 0,
+      "perfil": "gerente",
+      "tipo": "simples",
+      "latencia_http_ms": 35.40479997172952
+    },
+    {
+      "rodada": 0,
+      "perfil": "profissional",
+      "tipo": "simples",
+      "latencia_http_ms": 24.456899845972657
+    },
+    {
+      "rodada": 0,
+      "perfil": "paciente",
+      "tipo": "colaboracao",
+      "latencia_http_ms": 38.297400111332536
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 25.994000025093555
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 30.305500142276287
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 112.92079999111593
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 53.80080011673272
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 32.43239992298186
+    },
+    {
+      "rodada": 1,
+      "perfil": "gerente",
+      "tipo": "simples",
+      "latencia_http_ms": 25.590499863028526
+    },
+    {
+      "rodada": 1,
+      "perfil": "profissional",
+      "tipo": "simples",
+      "latencia_http_ms": 24.363600183278322
+    },
+    {
+      "rodada": 1,
+      "perfil": "paciente",
+      "tipo": "colaboracao",
+      "latencia_http_ms": 33.72829989530146
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 33.210899913683534
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 49.36260008253157
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 35.90529994107783
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 21.01090014912188
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 19.97060002759099
+    },
+    {
+      "rodada": 2,
+      "perfil": "gerente",
+      "tipo": "simples",
+      "latencia_http_ms": 25.371399940922856
+    },
+    {
+      "rodada": 2,
+      "perfil": "profissional",
+      "tipo": "simples",
+      "latencia_http_ms": 27.316799852997065
+    },
+    {
+      "rodada": 2,
+      "perfil": "paciente",
+      "tipo": "colaboracao",
+      "latencia_http_ms": 28.894599992781878
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 24.535899981856346
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 111.61159980110824
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 24.041800061240792
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 20.553499925881624
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 24.377399822697043
+    },
+    {
+      "rodada": 3,
+      "perfil": "gerente",
+      "tipo": "simples",
+      "latencia_http_ms": 33.65500015206635
+    },
+    {
+      "rodada": 3,
+      "perfil": "profissional",
+      "tipo": "simples",
+      "latencia_http_ms": 25.638299994170666
+    },
+    {
+      "rodada": 3,
+      "perfil": "paciente",
+      "tipo": "colaboracao",
+      "latencia_http_ms": 40.362499887123704
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 30.155699932947755
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 34.09170010127127
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 25.381100131198764
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 28.495999984443188
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "tipo": "simples",
+      "latencia_http_ms": 24.168699979782104
+    },
+    {
+      "rodada": 4,
+      "perfil": "gerente",
+      "tipo": "simples",
+      "latencia_http_ms": 27.73910015821457
+    },
+    {
+      "rodada": 4,
+      "perfil": "profissional",
+      "tipo": "simples",
+      "latencia_http_ms": 23.70829996652901
+    },
+    {
+      "rodada": 4,
+      "perfil": "paciente",
+      "tipo": "colaboracao",
+      "latencia_http_ms": 28.629599837586284
+    }
+  ]
+}

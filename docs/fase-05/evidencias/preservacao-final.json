@@ -1,0 +1,84 @@
+{
+  "arquivos": [
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\agendaubs_v2.db",
+      "inicial": "B914261FE389069C5D64FDD6AC5717444624653A41009B2F6BBD63F82C1DEC29",
+      "atual": "B914261FE389069C5D64FDD6AC5717444624653A41009B2F6BBD63F82C1DEC29",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\agendaubs_v2.db.backup-20261210-192005",
+      "inicial": "707BEE67AC77FF1F646306BD9A4E02AFECACDA2DAA3A6B37414F290836CD68F1",
+      "atual": "707BEE67AC77FF1F646306BD9A4E02AFECACDA2DAA3A6B37414F290836CD68F1",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS — app do paciente.html",
+      "inicial": "36CDD5E084F51ADE4E95C0799C5C15141DA9A0A33B0C9CA99C132ABE05CE2890",
+      "atual": "36CDD5E084F51ADE4E95C0799C5C15141DA9A0A33B0C9CA99C132ABE05CE2890",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS — app do paciente.pdf",
+      "inicial": "CBFE89AF8B82E29301E2433817C086CC6C9D3061758E677FD2086ABD3039749D",
+      "atual": "CBFE89AF8B82E29301E2433817C086CC6C9D3061758E677FD2086ABD3039749D",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS — Desafio de Férias M2.pptx",
+      "inicial": "041096B540091BBF566D86CBCACF596DAD420717C4859D58429F41756122CF8D",
+      "atual": "041096B540091BBF566D86CBCACF596DAD420717C4859D58429F41756122CF8D",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\AgendaUBS-prototipo-paciente.html",
+      "inicial": "A37A94017ECAAE17D2CD7C7014E8F6B291C2ABC58222BE70A7BE7F41A5C8DEDC",
+      "atual": "A37A94017ECAAE17D2CD7C7014E8F6B291C2ABC58222BE70A7BE7F41A5C8DEDC",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\projeto-original\\SRS — AgendaUBS (Desafio de Férias M2).pdf",
+      "inicial": "DA0F471E0B518F2FFF3059336CC5A9AC54FAC5E3465467473BD91A919ECE1B9D",
+      "atual": "DA0F471E0B518F2FFF3059336CC5A9AC54FAC5E3465467473BD91A919ECE1B9D",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_01.pptx",
+      "inicial": "143BA4A4FDD11DB4D755E061587CFE6859823DE6BF1B5F7056CBFB2AF3199E9C",
+      "atual": "143BA4A4FDD11DB4D755E061587CFE6859823DE6BF1B5F7056CBFB2AF3199E9C",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_02.pptx",
+      "inicial": "884763EA2CC8C5BFDEB3F512935C30B3D5C31B3692526200EF305C3010CDD633",
+      "atual": "884763EA2CC8C5BFDEB3F512935C30B3D5C31B3692526200EF305C3010CDD633",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_03.pptx",
+      "inicial": "78DC19AEE9AAD45A998D10187CC5FB79796AAAD57ED8B46A89C03767AB48E5F4",
+      "atual": "78DC19AEE9AAD45A998D10187CC5FB79796AAAD57ED8B46A89C03767AB48E5F4",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_04.pptx",
+      "inicial": "16DEC570C2EF516AD7FB830E3E694480A4BF9ED3784DD593AB13D64073529E3E",
+      "atual": "16DEC570C2EF516AD7FB830E3E694480A4BF9ED3784DD593AB13D64073529E3E",
+      "preservado": true
+    },
+    {
+      "path": "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\formacao\\M2_Aula_05.pptx",
+      "inicial": "B235B2EDECE350533466D419C6A7504893F20835BDBEFD4CCF5737D5032A2E32",
+      "atual": "B235B2EDECE350533466D419C6A7504893F20835BDBEFD4CCF5737D5032A2E32",
+      "preservado": true
+    }
+  ],
+  "todos_preservados": true,
+  "arquivo_padrao_criado_pela_fixture": {
+    "path": "agendaubs.db",
+    "tamanho": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "nao_integra_os_12_originais": true
+  },
+  "nota": "Compara a baseline desta fase, sem restaurar o banco alterado pelo uso paralelo da fase anterior. Ocorrência do arquivo padrão vazio separada em ocorrencia-fixture-banco.json."
+}

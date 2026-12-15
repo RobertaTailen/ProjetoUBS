@@ -1,0 +1,11 @@
+{
+  "operacoes_antes": 54,
+  "operacoes_depois": 54,
+  "removidas": [],
+  "adicionadas": [],
+  "fhir_paths_respostas_identicos": true,
+  "painel_campos_obrigatorios_preservados": true,
+  "painel_campos_opcionais_adicionados": [
+    "agentes"
+  ]
+}

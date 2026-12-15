@@ -1,0 +1,1 @@
+{"natureza": "uso local efetivo de backend e SQLite com dados sintéticos; sem LLM", "amostra": 40, "media_ms": 37.534972495632246, "p95_ms": 111.61159980110824, "inclui": "HTTP, autenticação, serviço, executor, SQLite e auditoria; não inclui login/inicialização"}
