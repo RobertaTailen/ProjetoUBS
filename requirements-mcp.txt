@@ -1,0 +1,2 @@
+# Opcional: servidor/cliente stdio; o aplicativo convencional não importa este SDK.
+mcp==2.3.0

@@ -20,7 +20,7 @@ from ..ia.providers.ferramentas import SimuladoFerramentas
 from ..ia.tools import config, flow, telemetry
 from ..ia.tools.permissions import Contexto, FalhaFerramenta, autorizar
 from ..ia.tools.registry import ESCRITAS_BLOQUEADAS, REGISTRO
-from . import acesso, agendamento, gestao, lista_espera
+from . import acesso, agendamento, gestao, lista_espera, mcp_local
 
 _VAGAS = threading.BoundedSemaphore(2)
 _VAGAS_ROUTER = threading.BoundedSemaphore(1)
@@ -163,7 +163,8 @@ def painel():
             "agentes": {"habilitado": agentes_habilitados(), "generativo": False,
                 "modo": "experimental-local-sintetico", "versao": orchestrator.VERSAO,
                 "registro": [a.contrato() for a in REGISTRO_AGENTES.values()],
-                "metricas": agentes_metrics.metricas.resumo(), "avaliacao": avaliacao_agentes()}}
+                "metricas": agentes_metrics.metricas.resumo(), "avaliacao": avaliacao_agentes()},
+            "mcp": mcp_local.painel()}
 
 
 def avaliacao_agentes():

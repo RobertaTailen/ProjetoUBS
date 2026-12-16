@@ -61,7 +61,10 @@ def test_json_repetido_excesso_referencia_e_campos_extras(tmp_path):
         with pytest.raises(ValueError): a.carregar(p)
 
 
-def test_rotulos_nao_alteram_selecao_ou_resposta_e_recusa_nao_e_sucesso():
+def test_rotulos_nao_alteram_selecao_ou_resposta_e_recusa_nao_e_sucesso(monkeypatch):
+    # O seletor abaixo é simulado: pressão real do computador não pode omitir o caso.
+    # A proteção real permanece coberta pelo teste específico de pressão/timeout.
+    monkeypatch.setattr(a,"memoria",lambda:None)
     c = a.Caso.model_validate(caso())
     r = a.avaliar([c],orquestrado=True)
     errado = c.model_copy(update={"agentes":["conhecimento"],"ferramentas":["buscar_conhecimento"]})

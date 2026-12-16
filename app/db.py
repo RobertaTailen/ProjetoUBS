@@ -154,11 +154,20 @@ BEGIN SELECT RAISE(ABORT, 'auditoria é somente inclusão'); END;
 
 
 def caminho_banco() -> str:
+    from .isolamento import caminho_isolado, protecao_ativa
+    if protecao_ativa():
+        return str(caminho_isolado())
     return os.environ.get("AGENDAUBS_DB", "agendaubs.db")
 
 
 def conectar(caminho: str | None = None) -> sqlite3.Connection:
-    con = sqlite3.connect(caminho or caminho_banco(), check_same_thread=False)
+    from .isolamento import caminho_isolado, protecao_ativa
+    destino = str(caminho_isolado(caminho)) if protecao_ativa() else caminho or caminho_banco()
+    somente_existente = os.environ.get("AGENDAUBS_MCP_ENABLED") == "1"
+    if somente_existente:
+        from pathlib import Path
+        destino = Path(destino).as_uri()+"?mode=rw"
+    con = sqlite3.connect(destino, uri=somente_existente, check_same_thread=False)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     return con

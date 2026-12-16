@@ -340,6 +340,9 @@
       <p class="vazio">Demonstração local: somente etapas e resultados técnicos, sem perguntas, dados pessoais ou raciocínio privado. Métricas separadas por origem.</p>
       <div id="agentesFluxo" aria-live="polite"></div>
       <p id="agentesAvaliacao" class="vazio"></p>
+      <h3>Integração MCP local</h3>
+      <p id="mcpEstado" role="status"></p>
+      <div id="mcpAvaliacao"></div>
       <h3>Consulta administrativa</h3>
       <p class="vazio">Modo restrito de avaliação. O assistente consulta somente os indicadores autorizados e a base institucional. Alterações são feitas pelos formulários convencionais.</p>
       <form onsubmit="event.preventDefault();consultarAssistenteIA()">
@@ -681,6 +684,7 @@ async function carregarIA() {
 }
 
 function mostrarFerramentasIA(f) {
+  mostrarMCP(f.mcp);
   mostrarAgentesIA(f.agentes);
   const router = f.roteamento;
   $("routerEstado").textContent = router ? `Alternativa determinística ${router.habilitado ? "habilitada" : "desligada"}; somente desenvolvimento com dados sintéticos. Geração experimental não liberada. Métricas do processo atual; não incluem guardrails e consultas legadas que responderam antes do roteador.` : "Roteamento ainda não disponível.";
@@ -696,6 +700,13 @@ function mostrarFerramentasIA(f) {
   const a = f.avaliacao?.modelo_real;
   const tempoAvaliacao = v => typeof v === "number" ? (v/1000).toFixed(2)+" s" : "não medido";
   $("toolsAvaliacao").textContent = f.avaliacao ? `${f.avaliacao.natureza}. Avaliação de modelo real: ${a?.situacao || "pendente"}. Modelo avaliado: ${a?.modelo || "nenhum"}; mecanismo: ${a?.protocolo || "não medido"}; casos: ${a?.amostra ?? 0}; controles conformes: ${a?.conformes ?? "não medido"}; fallback: ${a?.fallback_pct == null ? "não medido" : a.fallback_pct.toFixed(2)+"%"}. Tempo de interação no conjunto, incluindo bloqueios sem geração: média ${tempoAvaliacao(a?.latencia_media_ms)}, P95 ${tempoAvaliacao(a?.latencia_p95_ms)}. Resultados do harness com dados controlados não liberam ferramentas. Testes simulados verificam infraestrutura.` : "Avaliação de ferramentas ainda não disponível neste ambiente.";
+}
+function mostrarMCP(m) {
+  $("mcpEstado").textContent = m ? `Transporte ${m.transporte}; inicialização separada, padrão desligado. SDK: ${m.sdk || "não instalado"}. Sem servidor remoto, geração ou escrita. ${m.nota}` : "Integração MCP ainda não disponível.";
+  const a = m?.avaliacao;
+  if (!a) { $("mcpAvaliacao").innerHTML = '<p class="vazio">Sem avaliação MCP registrada. Nenhuma conexão ou latência foi presumida.</p>'; return; }
+  const ms = v => v == null ? "não medido" : esc(v.toFixed(2)+" ms");
+  $("mcpAvaliacao").innerHTML = `<p>Avaliação local sintética em ${esc(a.data)}, separada do tráfego do aplicativo. Protocolo negociado: ${esc(a.protocolo)}. O painel não monitora servidores ativos.</p><table><tr><th scope="col">Conexões / encerramentos</th><th scope="col">Chamadas / autorizadas / bloqueadas</th><th scope="col">Falhas / validação</th><th scope="col">Média / P95</th><th scope="col">Equivalência ao executor</th></tr><tr><td data-rotulo="Conexões / encerramentos">${esc(a.conexoes)} / ${esc(a.encerramentos)}</td><td data-rotulo="Chamadas / autorizadas / bloqueadas">${esc(a.chamadas)} / ${esc(a.autorizadas)} / ${esc(a.bloqueadas)}</td><td data-rotulo="Falhas / validação">${esc(a.falhas)} / ${esc(a.erros_validacao)}</td><td data-rotulo="Média / P95">${ms(a.media_ms)} / ${ms(a.p95_ms)} (N=${esc(a.chamadas)})</td><td data-rotulo="Equivalência ao executor">${esc(a.equivalencias)}; ${a.integracao_conforme ? "cenários conformes" : "revisão necessária"}</td></tr></table><p>Ferramentas verificadas: ${esc(a.ferramentas.join(", "))}. Os perfis continuam sujeitos à autorização. Latência inclui recusas e exclui inicialização; gerações: ${esc(a.geracoes)}. Não mede inteligência do Llama. Gate C pendente.</p>`;
 }
 function mostrarAgentesIA(a) {
   $("agentesEstado").textContent = a ? `Orquestração ${a.habilitado ? "habilitada" : "desligada"}; experimental local, com dados sintéticos. Execução determinística, sem geração no aplicativo. Gate B do modelo insuficiente; Gate C pendente.` : "Agentes ainda não disponíveis.";

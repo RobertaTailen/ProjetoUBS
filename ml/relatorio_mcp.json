@@ -1,0 +1,27 @@
+{
+  "origem": "avaliacao-local-sintetica",
+  "data": "2026-12-15T16:24:00",
+  "sdk": "2.3.0",
+  "protocolo": "2026-07-28",
+  "conexoes": 4,
+  "encerramentos": 4,
+  "chamadas": 11,
+  "autorizadas": 7,
+  "bloqueadas": 4,
+  "falhas": 0,
+  "erros_validacao": 1,
+  "equivalencias": 7,
+  "ferramentas": [
+    "buscar_conhecimento",
+    "consultar_agenda_profissional",
+    "consultar_indicadores",
+    "consultar_lista_espera",
+    "consultar_meus_agendamentos",
+    "consultar_ofertas_disponiveis",
+    "consultar_vagas"
+  ],
+  "media_ms": 57.69473638131537,
+  "p95_ms": 171.03219986893237,
+  "integracao_conforme": true,
+  "geracoes": 0
+}

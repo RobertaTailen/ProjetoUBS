@@ -63,6 +63,7 @@ class PainelFerramentas(BaseModel):
     avaliacao: dict | None
     roteamento: dict | None = None
     agentes: dict | None = None
+    mcp: dict | None = None
 
 
 class StatusIA(BaseModel):
