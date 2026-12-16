@@ -1,0 +1,153 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______ test_sessao_ociosa_tem_prazo_e_inicializacao_sem_credencial_falha ______
+
+base = <BaseSintetica temporaria; credenciais omitidas>
+
+    @SDK
+    def test_sessao_ociosa_tem_prazo_e_inicializacao_sem_credencial_falha(base):
+        parametros = demo.parametros_servidor(base,"paciente")
+        operacional = {k:os.environ[k] for k in ("SYSTEMROOT","TEMP","PATH") if k in os.environ}
+        for cenario in ("ociosa","sem-credencial","expirada","perfil-adulterado","fora-demo"):
+            env = {**operacional,**parametros.env,"AGENDAUBS_MCP_SESSION_SECONDS":"10"}
+            if cenario == "sem-credencial": env.pop("AGENDAUBS_MCP_TOKEN")
+            if cenario in ("expirada","perfil-adulterado"):
+                import time
+                from app import auth
+                env["AGENDAUBS_MCP_TOKEN"] = auth.emitir_token("paciente",
+                    "gerente" if cenario == "perfil-adulterado" else "paciente",
+                    agora=time.time()-auth.VALIDADE_S-10 if cenario == "expirada" else None)[0]
+            if cenario == "fora-demo": env["AGENDAUBS_DEMO"] = "0"
+            p = subprocess.Popen([sys.executable,*parametros.args],stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,
+                creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+            try:
+>               p.wait(timeout=20)  # stdin permanece aberto; expiração deve encerrar sozinha
+                ^^^^^^^^^^^^^^^^^^
+
+tests\test_mcp_integration.py:165:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\subprocess.py:1280: in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: 1 args: ['C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\a...>
+timeout = 20
+
+    def _wait(self, timeout):
+        """Internal implementation of wait() on Windows."""
+        if timeout is None:
+            timeout_millis = _winapi.INFINITE
+        elif timeout <= 0:
+            timeout_millis = 0
+        else:
+            timeout_millis = int(timeout * 1000)
+        if self.returncode is None:
+            # API note: Returns immediately if timeout_millis == 0.
+            result = _winapi.WaitForSingleObject(self._handle,
+                                                 timeout_millis)
+            if result == _winapi.WAIT_TIMEOUT:
+>               raise TimeoutExpired(self.args, timeout)
+E               subprocess.TimeoutExpired: Command '['C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Scripts\\python.exe', '-X', 'utf8', '-m', 'coverage', 'run', '--parallel-mode', '--source=app', '-m', 'app.mcp_local.server']' timed out after 20 seconds
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\subprocess.py:1609: TimeoutExpired
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                                   Stmts   Miss  Cover
+----------------------------------------------------------
+app\__init__.py                            0      0   100%
+app\assistente.py                          2      2     0%
+app\auth.py                               87     21    76%
+app\comum.py                              48     21    56%
+app\db.py                                 27      6    78%
+app\erros.py                               4      2    50%
+app\ia\__init__.py                         2      0   100%
+app\ia\agents\__init__.py                  0      0   100%
+app\ia\agents\base.py                     30     11    63%
+app\ia\agents\knowledge.py                 8      3    62%
+app\ia\agents\management.py               11      3    73%
+app\ia\agents\registry.py                 10      4    60%
+app\ia\agents\scheduling.py               35     21    40%
+app\ia\agents\schemas.py                  14      0   100%
+app\ia\assistente.py                      60     48    20%
+app\ia\classificador.py                   32     15    53%
+app\ia\config.py                          45     18    60%
+app\ia\contratos.py                       47     24    49%
+app\ia\emergencia.py                      38     21    45%
+app\ia\excecoes.py                         4      2    50%
+app\ia\guarda.py                          71     43    39%
+app\ia\guardrails.py                      29     18    38%
+app\ia\orchestration\__init__.py           0      0   100%
+app\ia\orchestration\config.py             8      1    88%
+app\ia\orchestration\context.py           31      6    81%
+app\ia\orchestration\metrics.py           56     39    30%
+app\ia\orchestration\orchestrator.py     124    102    18%
+app\ia\orchestration\policies.py          18     10    44%
+app\ia\parametros.py                      85     73    14%
+app\ia\prompting.py                       14      6    57%
+app\ia\provedor.py                        11     11     0%
+app\ia\providers\__init__.py               0      0   100%
+app\ia\providers\base.py                  18      0   100%
+app\ia\providers\fallback.py               2      2     0%
+app\ia\providers\ferramentas.py          116     88    24%
+app\ia\providers\lmstudio.py              97     77    21%
+app\ia\providers\roteamento.py            22     22     0%
+app\ia\providers\simulado.py              14     14     0%
+app\ia\routing.py                        131    109    17%
+app\ia\routing_config.py                   8      1    88%
+app\ia\routing_metrics.py                 34     20    41%
+app\ia\service.py                         99     99     0%
+app\ia\telemetria.py                      42     42     0%
+app\ia\tools\__init__.py                   0      0   100%
+app\ia\tools\config.py                    20     10    50%
+app\ia\tools\executor.py                  62     45    27%
+app\ia\tools\flow.py                      69     49    29%
+app\ia\tools\permissions.py               20     10    50%
+app\ia\tools\registry.py                  24      2    92%
+app\ia\tools\render.py                    35     31    11%
+app\ia\tools\schemas.py                  112     35    69%
+app\ia\tools\telemetry.py                 27     12    56%
+app\integracoes\__init__.py                0      0   100%
+app\integracoes\fhir.py                   52     52     0%
+app\isolamento.py                         35      6    83%
+app\main.py                              127    127     0%
+app\mcp_local\__init__.py                  0      0   100%
+app\mcp_local\adapter.py                  75     47    37%
+app\mcp_local\config.py                   21      4    81%
+app\mcp_local\server.py                  101     45    55%
+app\privacidade.py                        16     16     0%
+app\regras.py                             53     10    81%
+app\rotas\__init__.py                      0      0   100%
+app\rotas\agendamento.py                  38     38     0%
+app\rotas\autenticacao.py                 12     12     0%
+app\rotas\cadastro.py                     23     23     0%
+app\rotas\comunicacao.py                  21     21     0%
+app\rotas\dependencias.py                 12     12     0%
+app\rotas\fhir.py                         55     55     0%
+app\rotas\gestao.py                       17     17     0%
+app\rotas\ia.py                           18     18     0%
+app\rotas\lista_espera.py                 21     21     0%
+app\rotas\portal.py                       66     66     0%
+app\schemas.py                            59      9    85%
+app\schemas_ia.py                         82      0   100%
+app\schemas_mcp.py                        20     20     0%
+app\seed.py                               91      0   100%
+app\servicos\__init__.py                   0      0   100%
+app\servicos\acesso.py                    34      9    74%
+app\servicos\agendamento.py              175    117    33%
+app\servicos\cadastro.py                  24     24     0%
+app\servicos\comunicacao.py              170    170     0%
+app\servicos\ferramentas_ia.py           176    137    22%
+app\servicos\gestao.py                    57     43    25%
+app\servicos\gestao_ia.py                 17     17     0%
+app\servicos\lista_espera.py              77     65    16%
+app\servicos\mcp_local.py                 52     18    65%
+app\servicos\ofertas.py                   28      9    68%
+app\servicos\tarefas.py                   15      6    60%
+----------------------------------------------------------
+TOTAL                                   3743   2433    35%
+=========================== short test summary info ===========================
+FAILED tests/test_mcp_integration.py::test_sessao_ociosa_tem_prazo_e_inicializacao_sem_credencial_falha
+1 failed in 31.17s

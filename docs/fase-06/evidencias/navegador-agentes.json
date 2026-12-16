@@ -1,0 +1,584 @@
+{
+  "verificacoes": 112,
+  "aprovadas": 112,
+  "falhas": [],
+  "resultados": [
+    [
+      "login",
+      "tela de login",
+      true
+    ],
+    [
+      "seguranca",
+      "canais de emergencia antes de entrar",
+      true
+    ],
+    [
+      "login",
+      "senha errada mostra aviso",
+      true
+    ],
+    [
+      "recepcao",
+      "login e abas",
+      true
+    ],
+    [
+      "recepcao",
+      "cadastrar paciente",
+      true
+    ],
+    [
+      "recepcao",
+      "duplicidade com mensagem clara",
+      true
+    ],
+    [
+      "recepcao",
+      "buscar por nome, CNS mascarado",
+      true
+    ],
+    [
+      "recepcao",
+      "buscar por CNS",
+      true
+    ],
+    [
+      "recepcao",
+      "busca sem resultado",
+      true
+    ],
+    [
+      "recepcao",
+      "listar vagas",
+      true
+    ],
+    [
+      "recepcao",
+      "agendar",
+      true
+    ],
+    [
+      "recepcao",
+      "agenda do dia",
+      true
+    ],
+    [
+      "recepcao",
+      "diálogo de remarcação",
+      true
+    ],
+    [
+      "recepcao",
+      "remarcar",
+      true
+    ],
+    [
+      "recepcao",
+      "cancelar",
+      true
+    ],
+    [
+      "recepcao",
+      "registrar falta (consulta de hoje)",
+      true
+    ],
+    [
+      "recepcao",
+      "fila de tarefas",
+      true
+    ],
+    [
+      "recepcao",
+      "concluir tarefa",
+      true
+    ],
+    [
+      "recepcao",
+      "tarefa de remarcação",
+      true
+    ],
+    [
+      "recepcao",
+      "lista de espera",
+      true
+    ],
+    [
+      "recepcao",
+      "aceitar oferta",
+      true
+    ],
+    [
+      "gerente",
+      "abas",
+      true
+    ],
+    [
+      "ia-core",
+      "painel gerencial renderiza",
+      true
+    ],
+    [
+      "ia-core",
+      "desligada com fluxo tradicional",
+      true
+    ],
+    [
+      "ia-core",
+      "modelo nao inventado",
+      true
+    ],
+    [
+      "ia-core",
+      "prompts versionados",
+      true
+    ],
+    [
+      "ia-core",
+      "avaliacao sintetica e LLM pendente",
+      true
+    ],
+    [
+      "ia-core",
+      "metricas delimitadas ao processo",
+      true
+    ],
+    [
+      "ferramentas",
+      "registro de sete leituras",
+      true
+    ],
+    [
+      "ferramentas",
+      "gates pendentes e sem escrita",
+      true
+    ],
+    [
+      "ferramentas",
+      "avaliação separada dos contadores e da liberação",
+      true
+    ],
+    [
+      "ferramentas",
+      "modo de execução verdadeiro",
+      true
+    ],
+    [
+      "router",
+      "estado explicito",
+      true
+    ],
+    [
+      "mcp",
+      "inicialização separada e padrão desligado",
+      true
+    ],
+    [
+      "mcp",
+      "SDK efetivamente instalado",
+      true
+    ],
+    [
+      "mcp",
+      "avaliação sintética separada do tráfego",
+      true
+    ],
+    [
+      "mcp",
+      "contagens medidas e equivalência",
+      true
+    ],
+    [
+      "mcp",
+      "limites e modelo explicitados",
+      true
+    ],
+    [
+      "mcp",
+      "tabela acessível com amostra e rótulos",
+      true
+    ],
+    [
+      "agentes",
+      "registro fixo de três responsabilidades",
+      true
+    ],
+    [
+      "agentes",
+      "ativação experimental explícita",
+      true
+    ],
+    [
+      "agentes",
+      "gates e geração separados",
+      true
+    ],
+    [
+      "agentes",
+      "métricas por origem, sem inventar modelo",
+      true
+    ],
+    [
+      "agentes",
+      "colaboração gerencial e institucional",
+      true
+    ],
+    [
+      "agentes",
+      "fluxo visual medido com duas etapas",
+      true
+    ],
+    [
+      "agentes",
+      "fluxo técnico sem pergunta ou dados pessoais",
+      true
+    ],
+    [
+      "router",
+      "origem e limites sem geracao liberada",
+      true
+    ],
+    [
+      "ferramentas",
+      "gerente consulta indicadores existentes",
+      true
+    ],
+    [
+      "gerente",
+      "painel de indicadores",
+      true
+    ],
+    [
+      "gerente",
+      "prévia de lembretes",
+      true
+    ],
+    [
+      "ia",
+      "simular resposta do paciente",
+      true
+    ],
+    [
+      "ia",
+      "mensagem urgente orienta 192",
+      true
+    ],
+    [
+      "ia",
+      "tarefa urgente no topo da fila",
+      true
+    ],
+    [
+      "ia-core",
+      "tarefa urgente destacada e aviso honesto",
+      true
+    ],
+    [
+      "gerente",
+      "abrir agenda",
+      true
+    ],
+    [
+      "acs",
+      "busca ativa de faltosos",
+      true
+    ],
+    [
+      "acs",
+      "somente a própria microárea",
+      true
+    ],
+    [
+      "integracao",
+      "somente Lembretes e IA",
+      true
+    ],
+    [
+      "link",
+      "tela do paciente sem login",
+      true
+    ],
+    [
+      "link",
+      "confirmar",
+      true
+    ],
+    [
+      "link",
+      "cancelar",
+      true
+    ],
+    [
+      "link",
+      "link inválido tratado",
+      true
+    ],
+    [
+      "link",
+      "sem conexão não é tratado como link inválido",
+      true
+    ],
+    [
+      "link",
+      "sem conexão ao responder avisa que nada foi confirmado",
+      true
+    ],
+    [
+      "paciente",
+      "redireciona ao portal",
+      true
+    ],
+    [
+      "ia-core",
+      "canais de emergencia no portal",
+      true
+    ],
+    [
+      "ia-core",
+      "fila sem monitoramento continuo informada",
+      true
+    ],
+    [
+      "paciente",
+      "buscar horários",
+      true
+    ],
+    [
+      "paciente",
+      "agendar",
+      true
+    ],
+    [
+      "paciente",
+      "confirmar",
+      true
+    ],
+    [
+      "paciente",
+      "remarcar",
+      true
+    ],
+    [
+      "paciente",
+      "cancelar",
+      true
+    ],
+    [
+      "paciente",
+      "lista de espera",
+      true
+    ],
+    [
+      "paciente",
+      "assistente (chat)",
+      true
+    ],
+    [
+      "ferramentas",
+      "Enter envia e informa processamento",
+      true
+    ],
+    [
+      "ferramentas",
+      "cartões de consultas",
+      true
+    ],
+    [
+      "ferramentas",
+      "foco retorna ao campo",
+      true
+    ],
+    [
+      "ferramentas",
+      "sem JSON ou chamadas internas no paciente",
+      true
+    ],
+    [
+      "ferramentas",
+      "horários consultados sem reserva",
+      true
+    ],
+    [
+      "ferramentas",
+      "lista própria por ferramenta",
+      true
+    ],
+    [
+      "ferramentas",
+      "ofertas sem aceite automático",
+      true
+    ],
+    [
+      "ferramentas",
+      "conhecimento com fonte",
+      true
+    ],
+    [
+      "ferramentas",
+      "estado vazio sem horário inventado",
+      true
+    ],
+    [
+      "ferramentas",
+      "escrita orienta ao formulário",
+      true
+    ],
+    [
+      "ferramentas",
+      "navegação pelo teclado abre consultas",
+      true
+    ],
+    [
+      "paciente",
+      "assistente orienta emergência (192 e 188)",
+      true
+    ],
+    [
+      "profissional",
+      "agenda própria",
+      true
+    ],
+    [
+      "profissional",
+      "consultar dia",
+      true
+    ],
+    [
+      "ferramentas",
+      "profissional usa o mesmo assistente",
+      true
+    ],
+    [
+      "ferramentas",
+      "agenda profissional por leitura própria",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/recepcao sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "recepcao: ações das tabelas visíveis (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/tarefas sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "tarefas: ações das tabelas visíveis (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/lembretes sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/espera sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "espera: ações das tabelas visíveis (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/pacientes sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/painel sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/cadastros sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "registro de ferramentas em 375px",
+      true
+    ],
+    [
+      "responsivo",
+      "gerente/inteligencia sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "responsivo",
+      "cartões do assistente em 375px",
+      true
+    ],
+    [
+      "responsivo",
+      "paciente/portal sem rolagem horizontal da página (375px)",
+      true
+    ],
+    [
+      "agentes",
+      "colaboração no mesmo assistente móvel",
+      true
+    ],
+    [
+      "agentes",
+      "paciente recebe fontes sem nomes internos",
+      true
+    ],
+    [
+      "agentes",
+      "colaboração sem rolagem horizontal em 375px",
+      true
+    ],
+    [
+      "agentes",
+      "repetição de domínio solicita esclarecimento",
+      true
+    ],
+    [
+      "agentes",
+      "painel de agentes responsivo em 375px",
+      true
+    ],
+    [
+      "mcp",
+      "portal do paciente sem seção gerencial MCP",
+      true
+    ],
+    [
+      "mcp",
+      "painel MCP acessível em 375px",
+      true
+    ],
+    [
+      "mcp",
+      "tabela MCP sem rolagem horizontal em 375px",
+      true
+    ]
+  ],
+  "problemas": [
+    [
+      "login",
+      "http-401",
+      "/api/v1/auth/login"
+    ],
+    [
+      "recepcao",
+      "http-409",
+      "/api/v1/pacientes"
+    ],
+    [
+      "link-publico",
+      "http-404",
+      "/api/v1/confirmacoes/inexistente"
+    ]
+  ]
+}

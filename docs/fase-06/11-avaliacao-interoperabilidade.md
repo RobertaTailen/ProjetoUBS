@@ -23,4 +23,3 @@ Código da aplicação: `b06cfe4`; coleta em 15/12/2026 às 16:24, [bruto](evide
 | Diferença observada por par | 7 | 50,29 ms | 96,75 ms |
 
 Inicialização/descoberta/encerramento ficam fora desses tempos. As fotografias RSS dos três processos autorizados foram 174.829.568, 174.891.008 e 174.972.928 bytes (aproximadamente 166,7–166,9 MiB); não são pico, consumo isolado do SDK ou medição do Llama. Processos não permanecem ativos após os contextos do cliente. O ensaio demonstra reutilização e interoperabilidade local, com custo adicional de transporte/validação/auditoria; não demonstra ganho de qualidade de inteligência.
-

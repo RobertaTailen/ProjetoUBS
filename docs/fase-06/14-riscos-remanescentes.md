@@ -15,4 +15,3 @@
 | privacidade e escala | dados sintéticos, sem exposição de rede ou escrita | DPO, retenção, cifra, infraestrutura, usuários e ambientes adicionais |
 
 Gate C permanece pendente. Não expor MCP remoto, dados reais, agentes generativos ou ferramentas de escrita. Não homologado pelo SUS nem pronto para produção.
-

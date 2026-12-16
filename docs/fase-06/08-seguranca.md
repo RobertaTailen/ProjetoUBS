@@ -13,4 +13,3 @@ Guardrails anteriores verificam campos textuais antes da leitura, incluindo emer
 Limites de entrada, chamadas, repetição, concorrência, prazo, tamanho de resultado e duração da sessão reduzem abuso. Não existem ferramentas de escrita, shell, arquivos arbitrários, execução de código, recursos, sampling ou raízes disponibilizadas. Ambiente do cliente não copia segredos arbitrários, PYTHONPATH ou configuração generativa do processo pai; o SDK acrescenta suas variáveis operacionais documentadas.
 
 Auditoria técnica obrigatória antes da resposta bem-sucedida, com ação MCP_LOCAL. O ator é o usuário autenticado na auditoria; detalhes não contêm mensagem, argumentos, resultados, credencial ou raciocínio. Erros públicos não incluem exceções internas. Ausência de falhas nos cenários não prova segurança integral.
-

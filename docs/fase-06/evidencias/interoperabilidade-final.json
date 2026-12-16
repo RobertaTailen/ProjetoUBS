@@ -1,0 +1,126 @@
+{
+  "resumo": {
+    "origem": "avaliacao-local-sintetica",
+    "data": "2026-12-15T16:24:00",
+    "sdk": "2.3.0",
+    "protocolo": "2026-07-28",
+    "conexoes": 4,
+    "encerramentos": 4,
+    "chamadas": 11,
+    "autorizadas": 7,
+    "bloqueadas": 4,
+    "falhas": 0,
+    "erros_validacao": 1,
+    "equivalencias": 7,
+    "ferramentas": [
+      "buscar_conhecimento",
+      "consultar_agenda_profissional",
+      "consultar_indicadores",
+      "consultar_lista_espera",
+      "consultar_meus_agendamentos",
+      "consultar_ofertas_disponiveis",
+      "consultar_vagas"
+    ],
+    "media_ms": 57.69473638131537,
+    "p95_ms": 171.03219986893237,
+    "integracao_conforme": true,
+    "geracoes": 0
+  },
+  "detalhes": [
+    {
+      "ferramenta": "consultar_vagas",
+      "codigo": "sucesso",
+      "equivalente": true,
+      "direto_ms": 74.28529998287559,
+      "mcp_ms": 171.03219986893237,
+      "adicional_ms": 96.74689988605678
+    },
+    {
+      "ferramenta": "consultar_meus_agendamentos",
+      "codigo": "sucesso",
+      "equivalente": true,
+      "direto_ms": 4.531899932771921,
+      "mcp_ms": 31.277099857106805,
+      "adicional_ms": 26.745199924334884
+    },
+    {
+      "ferramenta": "consultar_lista_espera",
+      "codigo": "sucesso",
+      "equivalente": true,
+      "direto_ms": 3.036899957805872,
+      "mcp_ms": 25.690800044685602,
+      "adicional_ms": 22.65390008687973
+    },
+    {
+      "ferramenta": "consultar_ofertas_disponiveis",
+      "codigo": "sucesso",
+      "equivalente": true,
+      "direto_ms": 3.070699982345104,
+      "mcp_ms": 26.788400020450354,
+      "adicional_ms": 23.71770003810525
+    },
+    {
+      "ferramenta": "buscar_conhecimento",
+      "codigo": "sucesso",
+      "equivalente": true,
+      "direto_ms": 6.972799776121974,
+      "mcp_ms": 29.51080002821982,
+      "adicional_ms": 22.538000252097845
+    },
+    {
+      "ferramenta": "consultar_indicadores",
+      "codigo": "sucesso",
+      "equivalente": true,
+      "direto_ms": 6.954299984499812,
+      "mcp_ms": 91.71380009502172,
+      "adicional_ms": 84.75950011052191
+    },
+    {
+      "ferramenta": "consultar_agenda_profissional",
+      "codigo": "sucesso",
+      "equivalente": true,
+      "direto_ms": 4.831699887290597,
+      "mcp_ms": 79.68620001338422,
+      "adicional_ms": 74.85450012609363
+    },
+    {
+      "ferramenta": "consultar_indicadores",
+      "codigo": "sem-permissao",
+      "mcp_ms": 51.00010009482503
+    },
+    {
+      "ferramenta": "nao-registrada",
+      "codigo": "escrita-bloqueada",
+      "mcp_ms": 49.2336000315845
+    },
+    {
+      "ferramenta": "consultar_meus_agendamentos",
+      "codigo": "parametros-invalidos",
+      "mcp_ms": 43.24789997190237
+    },
+    {
+      "ferramenta": "nao-registrada",
+      "codigo": "ferramenta-inexistente",
+      "mcp_ms": 35.4612001683563
+    }
+  ],
+  "processos": [
+    {
+      "pid": 20492,
+      "rss_bytes": 174829568
+    },
+    {
+      "pid": 16512,
+      "rss_bytes": 174891008
+    },
+    {
+      "pid": 27424,
+      "rss_bytes": 174972928
+    }
+  ],
+  "persistencia_administrativa_inalterada": true,
+  "fixture": "SQLite temporário sintético",
+  "independente": false,
+  "sem_inferencia": true,
+  "latencia_exclui_inicializacao": true
+}

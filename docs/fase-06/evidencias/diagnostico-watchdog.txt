@@ -1,0 +1,63 @@
+Ainda ativo; fechando somente pipe do cliente para recolher o processo.
+stdout bytes: 0 retorno: 1
+Stack for <Task pending name='mcp.server.stdio.stdio_server.<locals>.stdout_writer' coro=<TaskHandle._run_coro() running at C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_core\_tasks.py:327> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[TaskGroup._spawn.<locals>.task_done() at C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:894]> (most recent call last):
+
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_core\_tasks.py", line 327, in _run_coro
+
+    retval = await self._coro
+
+coroutine <code object _run_coro at 0x00000185B2E12470, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_core\_tasks.py", line 322>
+
+coroutine <code object stdout_writer at 0x00000185D7DF13B0, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\server\stdio.py", line 199>
+
+coroutine <code object __anext__ at 0x00000185D6FFF9F0, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\shared\_context_streams.py", line 87>
+
+coroutine <code object receive at 0x00000185D83A7210, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\shared\_context_streams.py", line 70>
+
+coroutine <code object receive at 0x00000185B2F85660, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\streams\memory.py", line 116>
+
+coroutine <code object wait at 0x00000185B5164670, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2005>
+
+coroutine <code object wait at 0x00000185B4F59A30, file "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\locks.py", line 200>
+
+FutureIter None
+
+Stack for <Task pending name='__main__.executar' coro=<executar() running at C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2604> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[_run_until_complete_cb() at C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:181, <1 more>, WorkerThread.stop()]> (most recent call last):
+
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2604, in wrapper
+
+    return await func(*args)
+
+coroutine <code object wrapper at 0x00000185B50426B0, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2597>
+
+coroutine <code object executar at 0x00000185B48F6CD0, file "<string>", line 12>
+
+coroutine <code object executar at 0x00000185B2DB0D10, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\app\mcp_local\server.py", line 102>
+
+coroutine <code object run at 0x00000185D6C6F770, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\server\lowlevel\server.py", line 703>
+
+coroutine <code object serve_dual_era_loop at 0x00000185D72A6BC0, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\server\runner.py", line 602>
+
+coroutine <code object __aenter__ at 0x00000185B4D74870, file "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 209>
+
+async_generator_asend None
+
+Stack for <Task pending name='mcp.server.stdio.stdio_server.<locals>.stdin_reader' coro=<TaskHandle._run_coro() running at C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_core\_tasks.py:327> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[TaskGroup._spawn.<locals>.task_done() at C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:894]> (most recent call last):
+
+  File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_core\_tasks.py", line 327, in _run_coro
+
+    retval = await self._coro
+
+coroutine <code object _run_coro at 0x00000185B2E12470, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_core\_tasks.py", line 322>
+
+coroutine <code object stdin_reader at 0x00000185C7E2A660, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\server\stdio.py", line 184>
+
+coroutine <code object __anext__ at 0x00000185B2D71060, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\app\mcp_local\server.py", line 29>
+
+coroutine <code object run_sync at 0x00000185B51CD6B0, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\to_thread.py", line 27>
+
+coroutine <code object run_sync_in_worker_thread at 0x00000185B2D71CE0, file "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2722>
+
+FutureIter None
+
+MCP encerrado: configuração, credencial, transporte ou limite indisponível.

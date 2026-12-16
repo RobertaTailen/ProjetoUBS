@@ -23,4 +23,3 @@ Se hardware atrasar a preparação, usar o bruto previamente obtido e identifica
 | Funciona sem Llama? | sim; a avaliação inteira de MCP não utiliza inferência |
 
 Demonstração experimental não é homologação SUS, liberação de produção, aprovação do modelo ou avaliação independente.
-

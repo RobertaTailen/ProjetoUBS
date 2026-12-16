@@ -74,6 +74,7 @@ Novos `app/mcp_local/`, `app/isolamento.py`, `app/schemas_mcp.py`, `app/servicos
 |---|---|
 | `99ef3bb` | baseline, evidências iniciais e investigação das dependências |
 | `b06cfe4` | adaptador stdio, cliente, isolamento, painel e testes |
+| `c64a2ac` | arquitetura, requisitos, manual, riscos e resultados documentados |
 
 Commit final de documentação/evidências identificável por `git log -1`, sem inserir seu próprio hash no arquivo. Sem push, merge ou publicação. A revisão automática da plataforma interrompeu uma tentativa por limite de uso antes da execução; retomada pelo mesmo fluxo autorizado, sem contornar controles.
 

@@ -7,4 +7,3 @@ O cliente mede conexões negociadas, chamadas recebidas, sucesso/recusa/validaç
 Painel: transporte, SDK instalado/ausente, inicialização separada, ausência de métricas compartilhadas e avaliação local sintética identificada por data/protocolo. Ferramentas verificadas não significam ferramentas liberadas a qualquer perfil. Conexões avaliadas não são servidores ativos; valor ausente continua null/sem avaliação.
 
 Média/P95 são do conjunto declarado, incluindo recusas e excluindo preparação/inicialização; detalhes discriminam execução direta e MCP. RSS é fotografia por processo, não pico nem memória do Llama. Não há medição de inteligência ou geração nesta fase. Não importar ou inventar métricas de outro processo.
-

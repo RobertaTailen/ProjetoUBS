@@ -7,4 +7,3 @@ Nenhum agente conhece MCP ou exige subprocesso. Não foram alterados registro do
 Testes verificam ausência de importação do SDK no domínio/serviços/agentes/rotas/FHIR, funcionamento de portal e agente com módulo MCP indisponível, descoberta filtrada, repetição de autorização, equivalência e fotografia do domínio antes/depois. Navegador e regressão abrangem modos anteriores. Desligar MCP não desliga FastAPI ou interfaces.
 
 A única alteração em teste anterior isola uma fotografia de memória real na simulação do avaliador; conserva asserções e proteção real, conforme baseline. Não é melhoria de inteligência ou relaxamento dos gates do modelo.
-

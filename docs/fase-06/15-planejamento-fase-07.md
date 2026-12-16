@@ -9,4 +9,3 @@ Considerar memória limitada: execução sequencial, limites de fragmentos/conte
 MCP reutilizaria buscar_conhecimento e seus contratos versionados após revisão específica; não precisa conhecer implementação de índice. Agentes continuam com executor direto. Gate C, privacidade, identidade institucional e validação operacional permanecem condições próprias; aprovação experimental de protocolo não as satisfaz.
 
 Plano de avaliação futuro: congelar código e corpus reservado antes de ler rótulos; comparar lexical, semântico e híbrido nas mesmas questões, recall/precisão de recuperação, relevância independente, taxa de respostas fundamentadas, abstensão, latência e recursos. Preservar fontes e indicar limites. Este documento é planejamento; não inicia a Fase 07.
-

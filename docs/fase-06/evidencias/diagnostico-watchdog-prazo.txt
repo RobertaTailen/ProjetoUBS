@@ -1,0 +1,3 @@
+Ainda ativo; fechando somente pipe do cliente para recolher o processo.
+stdout bytes: 0 retorno: 1
+MCP encerrado: configuração, credencial, transporte ou limite indisponível.

@@ -9,4 +9,3 @@ O executor repete autorização por ferramenta; LeiturasControladas repete polí
 Segredo/token permanecem somente na memória e no ambiente do subprocesso autorizado. O SO e o operador local são parte da fronteira de confiança: alguém com controle do processo/conta local pode inspecionar esse ambiente. Não é identidade institucional, OAuth remoto ou proteção contra administrador local. Contexto real/produção permanece bloqueado por Gate C.
 
 Falha na validação impede abertura de serviço pessoal/gerencial. Tokens expirados, adulterados, perfil assinado divergente do banco, login inexistente e perfil não habilitado têm regressões específicas. Nenhuma credencial é ferramenta ou parte de outputSchema.
-

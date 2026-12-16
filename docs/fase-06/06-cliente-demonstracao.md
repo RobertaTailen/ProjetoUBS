@@ -15,4 +15,3 @@ O SDK oficial inicia o subprocesso com executável absoluto, argumento fixo, dir
 O relatório contém contagens, equivalência, códigos, tempos e fotografias RSS de processos, sem parâmetros pessoais, conteúdo de agendamentos, credenciais ou prompts. Preparação/login/inicialização ficam fora da latência das chamadas; o custo de inicialização deve ser considerado na apresentação. Falha encerra com código não zero e mensagem sanitizada.
 
 Outra implementação de cliente poderá usar o mesmo comando do servidor com contexto efêmero validado, mas configuração de clientes externos/IDE não foi testada. Não salve credenciais em arquivos de configuração compartilhados. Esta demonstração prova comunicação entre processos próprios testados com o SDK oficial, não certificação universal.
-

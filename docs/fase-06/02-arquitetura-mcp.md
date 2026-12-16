@@ -53,4 +53,3 @@ Pacote `app/mcp_local/` separado de `app/integracoes/`, cuja regra anterior cont
 | 56 | sessão limitada, ferramentas de leitura, sem geração | sem recursos, sampling, terminal, escrita ou aprovação do modelo por interoperabilidade |
 
 REST atende os portais e integrações HTTP; FHIR traduz recursos de saúde; Function Calling representa uma sugestão de chamada do modelo; MCP padroniza descoberta e invocação entre processos. Nenhum substitui automaticamente os outros. Nesta fase MCP não depende de modelo.
-

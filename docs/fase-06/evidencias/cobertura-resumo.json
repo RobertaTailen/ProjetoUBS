@@ -1,0 +1,19 @@
+{
+  "app": {
+    "cobertas": 3674,
+    "instrucoes": 3767,
+    "percentual": 97.53119192991771
+  },
+  "app_ml": {
+    "covered_lines": 4068,
+    "num_statements": 4532,
+    "percent_covered": 89.76169461606355,
+    "percent_covered_display": "90",
+    "missing_lines": 464,
+    "excluded_lines": 14,
+    "percent_statements_covered": 89.76169461606355,
+    "percent_statements_covered_display": "90"
+  },
+  "subprocessos_reais_incluidos": true,
+  "modulos_excluidos": []
+}

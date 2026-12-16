@@ -1,0 +1,60 @@
+....................F...........F....................................... [ 88%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_auditoria_contem_somente_metadados ___________________
+
+adaptador = <app.mcp_local.adapter.Adaptador object at 0x0000019AA8EAFB10>
+
+    def test_auditoria_contem_somente_metadados(adaptador):
+        adaptador.conectar("2026-07-28")
+        adaptador.chamar("consultar_meus_agendamentos",{})
+        adaptador.encerrar()
+        with closing(db.conectar()) as con:
+            eventos = [json.loads(r[0]) for r in con.execute("SELECT detalhe FROM auditoria WHERE acao='MCP_LOCAL'")]
+        assert eventos and all(set(e) <= {"etapa","nome","resultado","duracao_ms","protocolo"} for e in eventos)
+        texto = json.dumps(eventos)
+>       assert all(p not in texto for p in ("paciente_id","argumentos","nome_secreto","segredo","token"))
+E       assert False
+E        +  where False = all(<generator object test_auditoria_contem_somente_metadados.<locals>.<genexpr> at 0x0000019AA8F236B0>)
+
+tests\test_mcp_server.py:131: AssertionError
+____________________ test_banco_ausente_nao_recria_arquivo ____________________
+
+adaptador = <app.mcp_local.adapter.Adaptador object at 0x0000019AA8FF1BE0>
+base = <BaseSintetica temporaria; credenciais omitidas>
+
+    def test_banco_ausente_nao_recria_arquivo(adaptador,base):
+        caminho = base["banco"]
+        reserva = caminho.with_suffix(".reservado")
+>       caminho.rename(reserva)
+
+tests\test_mcp_server.py:147:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Usuario/AppData/Local/Temp/elosaude-mcp-0wg2ar7l/synthetic.sqlite3')
+target = WindowsPath('C:/Users/Usuario/AppData/Local/Temp/elosaude-mcp-0wg2ar7l/synthetic.reservado')
+
+    def rename(self, target):
+        """
+        Rename this path to the target path.
+
+        The target path may be absolute or relative. Relative paths are
+        interpreted relative to the current working directory, *not* the
+        directory of the Path object.
+
+        Returns the new Path instance pointing to the target path.
+        """
+>       os.rename(self, target)
+E       PermissionError: [WinError 32] O arquivo já está sendo usado por outro processo: 'C:\\Users\\Usuario\\AppData\\Local\\Temp\\elosaude-mcp-0wg2ar7l\\synthetic.sqlite3' -> 'C:\\Users\\Usuario\\AppData\\Local\\Temp\\elosaude-mcp-0wg2ar7l\\synthetic.reservado'
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py:767: PermissionError
+============================== warnings summary ===============================
+tests/test_agents_avaliacao.py::test_corpus_externo_exige_codigo_congelado_antes_de_ler_rotulos
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_mcp_server.py::test_auditoria_contem_somente_metadados - as...
+FAILED tests/test_mcp_server.py::test_banco_ausente_nao_recria_arquivo - Perm...
+2 failed, 79 passed, 1 warning in 59.98s

@@ -1,0 +1,105 @@
+Banco sintético separado; servidor em loopback.
+[OK ] login | tela de login |
+[OK ] seguranca | canais de emergencia antes de entrar |
+   a11y login: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': 0}
+[OK ] login | senha errada mostra aviso | Login ou senha inválidos: Confira os dados e tente de novo.
+[OK ] recepcao | login e abas | ['recepcao', 'tarefas', 'espera', 'pacientes']
+[OK ] recepcao | cadastrar paciente | Paciente cadastrado.
+[OK ] recepcao | duplicidade com mensagem clara | Paciente já cadastrado: CNS ou CPF já existe.
+[OK ] recepcao | buscar por nome, CNS mascarado | NOME	CNS	CPF	TELEFONE	REGIÃO Pessoa Ficticia Tela	•••••••••••4401		11944440001	Estrelas
+[OK ] recepcao | buscar por CNS |
+[OK ] recepcao | busca sem resultado |
+   a11y pacientes: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': 0}
+[OK ] recepcao | listar vagas |
+[OK ] recepcao | agendar | Consulta agendada para 16/12 08:00. Lembretes programados.
+[OK ] recepcao | agenda do dia |
+   a11y recepcao: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': -15}
+[OK ] recepcao | diálogo de remarcação |
+[OK ] recepcao | remarcar | Consulta remarcada.
+[OK ] recepcao | cancelar | Consulta cancelada; vaga liberada.
+[OK ] recepcao | registrar falta (consulta de hoje) | Falta registrada.
+[OK ] recepcao | fila de tarefas | TAREFA	PACIENTE	CONSULTA	MOTIVO	RESULTADO DO CONTATO Remarcar	Bruno Martins Carv
+[OK ] recepcao | concluir tarefa | Tarefa concluída.
+[OK ] recepcao | tarefa de remarcação | Consulta remarcada.
+[OK ] recepcao | lista de espera |
+[OK ] recepcao | aceitar oferta | Consulta marcada para 17/12 11:00.
+[OK ] gerente | abas | ['recepcao', 'tarefas', 'lembretes', 'espera', 'pacientes', 'painel', 'cadastros', 'inteligencia']
+[OK ] ia-core | painel gerencial renderiza |
+[OK ] ia-core | desligada com fluxo tradicional | Geração desligada; atendimento tradicional disponível.
+[OK ] ia-core | modelo nao inventado | Provedor: lmstudio · Modelo: não configurado · Modo: sombra
+[OK ] ia-core | prompts versionados |
+[OK ] ia-core | avaliacao sintetica e LLM pendente |
+[OK ] ia-core | metricas delimitadas ao processo |
+[OK ] ferramentas | registro de sete leituras |
+[OK ] ferramentas | gates pendentes e sem escrita |
+[OK ] ferramentas | avaliação separada dos contadores e da liberação |
+[OK ] ferramentas | modo de execução verdadeiro |
+[OK ] router | estado explicito |
+[OK ] mcp | inicialização separada e padrão desligado |
+[OK ] mcp | SDK efetivamente instalado |
+[OK ] mcp | avaliação sintética separada do tráfego |
+[OK ] mcp | contagens medidas e equivalência |
+[OK ] mcp | limites e modelo explicitados |
+[OK ] mcp | tabela acessível com amostra e rótulos |
+[OK ] agentes | registro fixo de três responsabilidades |
+[OK ] agentes | ativação experimental explícita |
+[OK ] agentes | gates e geração separados |
+[OK ] agentes | métricas por origem, sem inventar modelo |
+[OK ] router | origem e limites sem geracao liberada |
+[OK ] ferramentas | sem chamadas não inventa latência |
+[OK ] gerente | painel de indicadores | 33,5% Absenteísmo (meta: 18%) 32,8% Consultas confirmadas 2,8% Vagas reaproveitadas (1 de 36) 1 Vagas oferecidas à lista de espera · 1 aceitas · 0 com presença 17,5% Agendamento remoto (meta: 40%) 371 Consultas · 216 presenças, 109 faltas 33,3% Respostas resolvidas pela IA (3 recebidas) 0 Tarefas ab
+   a11y painel: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': -15}
+[OK ] gerente | prévia de lembretes |
+[OK ] ia | simular resposta do paciente | IA: entendeu remarcar (86% de confiança) e abriu tarefa de remarcação para a recepção. remarcar 86% · outro 8% · cancelar 4% · confirmar 2% Resposta automática ao paciente: Recebemos seu pedido, João.
+[OK ] ia | mensagem urgente orienta 192 |
+[OK ] ia | tarefa urgente no topo da fila |
+[OK ] ia-core | tarefa urgente destacada e aviso honesto |
+[OK ] gerente | abrir agenda | 12 vagas criadas.
+   a11y cadastros: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': 0}
+[OK ] acs | busca ativa de faltosos | Região/bairro: Bairro de Fátima · 24 falta(s)  PACIENTE	TELEFONE	DATA	ATENDIMENT
+[OK ] acs | somente a própria microárea |
+[OK ] integracao | somente Lembretes e IA | ['lembretes']
+[OK ] link | tela do paciente sem login | Olá, Bruno!  Sua consulta na UBS Fátima é em  16/12 08:00  AGENDADA  Se confirmou por engano ou precisa remarcar, procur
+[OK ] link | confirmar |
+[OK ] link | cancelar |
+[OK ] link | link inválido tratado |
+[OK ] link | sem conexão não é tratado como link inválido |
+[OK ] link | sem conexão ao responder avisa que nada foi confirmado | Não foi possível falar com o servidor. Sua resposta não foi confirmada.
+[OK ] paciente | redireciona ao portal |
+[OK ] ia-core | canais de emergencia no portal |
+[OK ] ia-core | fila sem monitoramento continuo informada |
+   a11y portal: {'semRotulo': [], 'h1': 1, 'main': 1, 'thSemScope': 0, 'tabelasSemTh': 0, 'overflow': -15}
+[OK ] paciente | buscar horários |
+[OK ] paciente | agendar | Consulta registrada.
+[OK ] paciente | confirmar | Presença confirmada. Se foi engano, use Remarcar ou Cancelar, ou procure a recepção.
+[OK ] paciente | remarcar | Consulta registrada.
+[OK ] paciente | cancelar | Consulta atualizada.
+[OK ] paciente | lista de espera | Enfermagem · Aguardando
+[OK ] paciente | assistente (chat) | Sua próxima consulta está marcada para 16/12/2026 às 13:00 (odontologia), com Dr. Paulo Reis. Fonte: Histórico de consul
+[OK ] paciente | assistente orienta emergência (192 e 188) | Sinto muito que você esteja passando por isso. Este atendimento automático não substitui u
+[OK ] profissional | agenda própria |
+[OK ] profissional | consultar dia | 16/12/2026, 01:00 · Sebastião Barbosa Cruz · CANCELADA 16/12/2026, 08:00 · Ana Clara Ferreira · CANC
+[OK ] ferramentas | profissional usa o mesmo assistente |
+[OK ] responsivo | gerente/recepcao sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | recepcao: ações das tabelas visíveis (375px) | fora=0
+[OK ] responsivo | gerente/tarefas sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | tarefas: ações das tabelas visíveis (375px) | fora=0
+[OK ] responsivo | gerente/lembretes sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/espera sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | espera: ações das tabelas visíveis (375px) | fora=0
+[OK ] responsivo | gerente/pacientes sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/painel sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/cadastros sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | gerente/inteligencia sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] responsivo | paciente/portal sem rolagem horizontal da página (375px) | excesso=0px
+[OK ] mcp | portal do paciente sem seção gerencial MCP |
+[OK ] mcp | painel MCP acessível em 375px |
+[OK ] mcp | tabela MCP sem rolagem horizontal em 375px |
+
+TOTAL=90 OK=90 FALHA=0
+--- erros de console / HTTP >= 400 observados:
+   ('login', 'http-401', '/api/v1/auth/login')
+   ('recepcao', 'http-409', '/api/v1/pacientes')
+   ('link-publico', 'http-404', '/api/v1/confirmacoes/inexistente')
+
+C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\docs\fase-06\evidencias\scripts\ui.py:60: DeprecationWarning: connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket = connect(..., legacy=True) to connect directly

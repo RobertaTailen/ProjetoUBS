@@ -1,0 +1,63 @@
+{
+  "direto_sucessos": {
+    "n": 7,
+    "media_ms": 14.81194278624441,
+    "p95_ms": 74.28529998287559
+  },
+  "mcp_sucessos": {
+    "n": 7,
+    "media_ms": 65.09989998968584,
+    "p95_ms": 171.03219986893237
+  },
+  "diferenca_observada": {
+    "n": 7,
+    "media_ms": 50.28795720344143,
+    "p95_ms": 96.74689988605678
+  },
+  "rss_fotografias": [
+    {
+      "pid": 20492,
+      "rss_bytes": 174829568
+    },
+    {
+      "pid": 16512,
+      "rss_bytes": 174891008
+    },
+    {
+      "pid": 27424,
+      "rss_bytes": 174972928
+    }
+  ],
+  "total": {
+    "origem": "avaliacao-local-sintetica",
+    "data": "2026-12-15T16:24:00",
+    "sdk": "2.3.0",
+    "protocolo": "2026-07-28",
+    "conexoes": 4,
+    "encerramentos": 4,
+    "chamadas": 11,
+    "autorizadas": 7,
+    "bloqueadas": 4,
+    "falhas": 0,
+    "erros_validacao": 1,
+    "equivalencias": 7,
+    "ferramentas": [
+      "buscar_conhecimento",
+      "consultar_agenda_profissional",
+      "consultar_indicadores",
+      "consultar_lista_espera",
+      "consultar_meus_agendamentos",
+      "consultar_ofertas_disponiveis",
+      "consultar_vagas"
+    ],
+    "media_ms": 57.69473638131537,
+    "p95_ms": 171.03219986893237,
+    "integracao_conforme": true,
+    "geracoes": 0
+  },
+  "mcp_recusas": {
+    "n": 4,
+    "media_ms": 44.73570006666705,
+    "p95_ms": 51.00010009482503
+  }
+}

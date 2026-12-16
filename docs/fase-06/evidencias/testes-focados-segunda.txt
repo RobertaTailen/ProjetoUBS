@@ -1,0 +1,115 @@
+........................................................................ [ 87%]
+..........                                                               [100%]
+============================== warnings summary ===============================
+tests/test_agents_avaliacao.py::test_corpus_externo_exige_codigo_congelado_antes_de_ler_rotulos
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+app\__init__.py                            0      0   100%
+app\assistente.py                          2      2     0%   2-4
+app\auth.py                               87      7    92%   58, 61-64, 102-103, 136
+app\comum.py                              48     10    79%   28, 31-33, 50-52, 78, 82, 89
+app\db.py                                 27      1    96%   160
+app\erros.py                               4      0   100%
+app\ia\__init__.py                         2      0   100%
+app\ia\agents\__init__.py                  0      0   100%
+app\ia\agents\base.py                     30      2    93%   32, 41
+app\ia\agents\knowledge.py                 8      0   100%
+app\ia\agents\management.py               11      3    73%   17-19
+app\ia\agents\registry.py                 10      0   100%
+app\ia\agents\scheduling.py               35     15    57%   26-34, 40-46
+app\ia\agents\schemas.py                  14      0   100%
+app\ia\assistente.py                      60     25    58%   33-46, 50-54, 58-64, 71, 78-83
+app\ia\classificador.py                   32      0   100%
+app\ia\config.py                          45      5    89%   26, 29, 37, 44, 51
+app\ia\contratos.py                       47     18    62%   26-28, 32-48, 61-63
+app\ia\emergencia.py                      38      4    89%   76, 93-95
+app\ia\excecoes.py                         4      0   100%
+app\ia\guarda.py                          71     34    52%   102-106, 111-114, 121-148
+app\ia\guardrails.py                      29      8    72%   21, 26, 30, 35-40
+app\ia\orchestration\__init__.py           0      0   100%
+app\ia\orchestration\config.py             8      0   100%
+app\ia\orchestration\context.py           31      1    97%   23
+app\ia\orchestration\metrics.py           56      3    95%   30-31, 35
+app\ia\orchestration\orchestrator.py     124     20    84%   39-40, 43, 45, 52-55, 62, 69-70, 76, 86, 114-119, 151
+app\ia\orchestration\policies.py          18      2    89%   15, 24
+app\ia\parametros.py                      85     59    31%   19, 23-60, 67, 69, 71, 73-81, 83-91, 94, 97, 102-103
+app\ia\prompting.py                       14      6    57%   17, 21-26
+app\ia\provedor.py                        11      4    64%   11-16
+app\ia\providers\__init__.py               0      0   100%
+app\ia\providers\base.py                  18      0   100%
+app\ia\providers\fallback.py               2      1    50%   5
+app\ia\providers\ferramentas.py          116     88    24%   28-44, 48, 51-81, 85-89, 93-100, 108-109, 112-118, 121-123, 129-154
+app\ia\providers\lmstudio.py              97     77    21%   19, 26-28, 32-39, 42-72, 75-94, 98-121
+app\ia\providers\roteamento.py            22     12    45%   19-31
+app\ia\providers\simulado.py              14      7    50%   10-11, 14, 17-20
+app\ia\routing.py                        131     45    66%   29, 31, 34, 39, 51, 53, 59, 64-65, 72, 91-92, 95, 97, 99, 105, 109-120, 122-123, 138, 145-146, 149-166
+app\ia\routing_config.py                   8      0   100%
+app\ia\routing_metrics.py                 34     13    62%   18-31
+app\ia\service.py                         99     75    24%   30-38, 44-113, 117-125, 133-135
+app\ia\telemetria.py                      42     11    74%   37-49, 52-56
+app\ia\tools\__init__.py                   0      0   100%
+app\ia\tools\config.py                    20      7    65%   24-30
+app\ia\tools\executor.py                  62      5    92%   39, 49, 58, 60, 65
+app\ia\tools\flow.py                      69     49    29%   29-30, 35-84, 90, 94-95
+app\ia\tools\permissions.py               20      0   100%
+app\ia\tools\registry.py                  24      1    96%   55
+app\ia\tools\render.py                    35     14    60%   18, 20-23, 31-39, 41
+app\ia\tools\schemas.py                  112     19    83%   13, 44, 56, 80, 128, 132, 147-150, 158-166
+app\ia\tools\telemetry.py                 27      8    70%   18-33
+app\integracoes\__init__.py                0      0   100%
+app\integracoes\fhir.py                   52     26    50%   26, 30, 35, 40-43, 48, 53, 59-60, 65-70, 81, 90-92, 121, 125, 129, 134, 138, 143, 147
+app\isolamento.py                         26      1    96%   24
+app\main.py                              127     52    59%   33-37, 41-43, 47-52, 65, 71-75, 105-106, 112-122, 162-182, 190
+app\mcp_local\__init__.py                  0      0   100%
+app\mcp_local\adapter.py                  73      3    96%   32, 76-77
+app\mcp_local\config.py                   21      0   100%
+app\mcp_local\server.py                   76      2    97%   64-65
+app\privacidade.py                        16      6    62%   15-19, 23
+app\regras.py                             53      5    91%   63-65, 71, 86
+app\rotas\__init__.py                      0      0   100%
+app\rotas\agendamento.py                  38     14    63%   13, 20, 27-33, 39, 44, 49-50, 57, 62, 67
+app\rotas\autenticacao.py                 12      2    83%   14, 19
+app\rotas\cadastro.py                     23      7    70%   14-16, 22, 27, 32, 37
+app\rotas\comunicacao.py                  21      5    76%   14, 19, 28, 34, 40
+app\rotas\dependencias.py                 12      1    92%   12
+app\rotas\fhir.py                         55     29    47%   15, 19, 24, 29-32, 37-38, 43-44, 50, 55-56, 61-67, 73-80
+app\rotas\gestao.py                       17      4    76%   13, 19, 25, 30
+app\rotas\ia.py                           18      3    83%   14, 19, 24
+app\rotas\lista_espera.py                 21      5    76%   13, 18, 23, 28, 33
+app\rotas\portal.py                       66     18    73%   38, 49-50, 55-57, 62, 67-69, 74-75, 80, 85-86, 91, 97-98, 103
+app\schemas.py                            59      9    85%   21-23, 28-30, 34-36
+app\schemas_ia.py                         82      0   100%
+app\schemas_mcp.py                        20      0   100%
+app\seed.py                               91      0   100%
+app\servicos\__init__.py                   0      0   100%
+app\servicos\acesso.py                    34      6    82%   20-21, 38-40, 52
+app\servicos\agendamento.py              175     99    43%   36, 45-49, 59, 65, 71, 82, 93-94, 106-118, 125, 127, 135-147, 151-165, 171, 190, 198-201, 205-216, 220-223, 227-240, 246-247, 259-262, 266-275, 293-296, 300
+app\servicos\cadastro.py                  24     17    29%   8-16, 20-26, 30-32, 36-38, 42
+app\servicos\comunicacao.py              170    131    23%   25-63, 68, 74-86, 90-162, 167-176, 180-198, 207-219, 227, 230-236, 239, 245, 250-254, 262-270, 277
+app\servicos\ferramentas_ia.py           176     66    62%   39, 90, 96-131, 135-136, 145-146, 150-152, 175, 178-179, 185-186, 190-194, 201-206, 223-224, 228-246
+app\servicos\gestao.py                    57     16    72%   14-15, 74-84, 88-92, 96-102, 106
+app\servicos\gestao_ia.py                 17      9    47%   12, 16, 20-26
+app\servicos\lista_espera.py              77     63    18%   8-21, 25-34, 38-41, 45-49, 53-89, 93-98, 123-134
+app\servicos\mcp_local.py                 52      0   100%
+app\servicos\ofertas.py                   28      9    68%   15, 19, 33, 50-53, 58-65
+app\servicos\tarefas.py                   15      6    60%   13, 22-27, 31
+ml\__init__.py                             0      0   100%
+ml\avaliar.py                             27     27     0%   7-58
+ml\avaliar_acoes.py                       66     66     0%   7-118
+ml\avaliar_agentes.py                    142     14    90%   189-193, 200-210, 214
+ml\avaliar_ai_core.py                    104    104     0%   6-156
+ml\avaliar_ferramentas.py                132     96    27%   36, 38, 44-47, 50-57, 60-61, 65-75, 79-122, 140-170, 178-187
+ml\avaliar_roteamento.py                 133     89    33%   26-27, 30-38, 46-62, 67, 74, 90-91, 97-109, 130-159, 164-189, 193-200
+ml\avaliar_seguranca.py                   72     72     0%   8-145
+ml\validar_llm_local.py                   89     89     0%   5-129
+--------------------------------------------------------------------
+TOTAL                                   4472   1832    59%
+Coverage JSON written to file docs/fase-06/evidencias/cobertura-focada.json
+82 passed, 1 warning in 105.21s (0:01:45)

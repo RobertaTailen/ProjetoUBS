@@ -1,0 +1,30 @@
+{
+  "commit": "b06cfe40e3888d220a1bc1ba1ba1d8febd053b69",
+  "arvores": [
+    {
+      "pasta": "app",
+      "testada": "9c45d9c18be3e0ab9116efb96dcbec9ed9ed35d5",
+      "atual": "9c45d9c18be3e0ab9116efb96dcbec9ed9ed35d5",
+      "igual": true
+    },
+    {
+      "pasta": "tests",
+      "testada": "ebb9a56452217a4488ab05c97898de3d9193a040",
+      "atual": "ebb9a56452217a4488ab05c97898de3d9193a040",
+      "igual": true
+    },
+    {
+      "pasta": "ml",
+      "testada": "7f8298213a905b71c85d2c70501b20f6e28e94ff",
+      "atual": "7f8298213a905b71c85d2c70501b20f6e28e94ff",
+      "igual": true
+    },
+    {
+      "pasta": "scripts",
+      "testada": "1a04d03697d0f38dc1d9d5e2f9fdbcf065cb87b7",
+      "atual": "1a04d03697d0f38dc1d9d5e2f9fdbcf065cb87b7",
+      "igual": true
+    }
+  ],
+  "fontes_pendentes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "operacoes_antes": 54,
+  "operacoes_depois": 54,
+  "removidas": [],
+  "adicionadas": [],
+  "fhir_paths_respostas_identicos": true,
+  "painel_obrigatorios_preservados": true,
+  "painel_campos_anteriores_identicos": true,
+  "demais_schemas_identicos": true,
+  "painel_opcionais_adicionados": [
+    "mcp"
+  ]
+}
