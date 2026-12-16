@@ -1,6 +1,6 @@
 # EloSaúde — produto e requisitos
 
-Atualizado em 15/12/2026 (Fase 05 experimental). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
+Atualizado em 15/12/2026 (Fase 06 experimental). Este documento complementa, sem substituir, o SRS original *"SRS — AgendaUBS (Desafio de Férias M2)"* e o [levantamento de Viçosa](PESQUISA_VICOSA.md). **Não houve entrevista nem visita a nenhuma unidade de saúde.** Valores marcados com **H** são hipóteses.
 
 ## Diferenças em relação ao SRS original
 
@@ -104,7 +104,7 @@ Sete leituras administrativas usam os serviços existentes por um registro fixo,
 
 Critérios: nenhum acesso a titular/profissional arbitrário; indicadores só para gerente; emergência precede ferramentas; parâmetro inválido não executa; saída não fundamentada usa fallback; até duas ferramentas distintas e prazo total; falha na auditoria não entrega sucesso. **RN-17 a RN-20** vinculam identidade ao backend, proíbem mutação por leitura, separam solicitação de autorização e mantêm o padrão desligado. [RF-T/RNF-T, critérios e rastreabilidade](fase-04/13-matriz-rastreabilidade.md), [C4 e ADRs 27–33](fase-04/03-arquitetura-ferramentas.md).
 
-Escritas são apenas contratos de projeto com proposta, confirmação humana específica, idempotência e transação. Não existem ferramentas autônomas de escrita ou MCP implementados. A Fase 04 não implementou agentes; a infraestrutura experimental da Fase 05 está descrita abaixo. A qualidade do modelo e a avaliação independente continuam limitando a liberação. [Gates e relatório histórico](fase-04/16-relatorio-final.md).
+Escritas são apenas contratos de projeto com proposta, confirmação humana específica, idempotência e transação. Não existem ferramentas autônomas de escrita. A Fase 04 não implementou agentes ou MCP; os incrementos experimentais das fases 05 e 06 estão descritos abaixo. A qualidade do modelo e a avaliação independente continuam limitando a liberação. [Gates e relatório histórico](fase-04/16-relatorio-final.md).
 
 ## Incremento complementar da Fase 04: otimização híbrida
 
@@ -118,9 +118,17 @@ Regras RN-21 a RN-24: preservar estado em ambiguidade; rejeitar filtros não rep
 
 Três responsabilidades administrativas fixas (agendamento, conhecimento e gestão) são coordenadas no mesmo assistente, reutilizando router, extração, sete leituras, autorização e executor. Até dois agentes distintos colaboram sequencialmente com contexto efêmero, identidade do backend, prazo único e resposta canônica com fontes. Mais componentes não demonstram melhoria por si só; a comparação usa entradas equivalentes e conclusão integral.
 
-Desligados por padrão, agentes só são habilitados explicitamente em demonstração local sintética. Geração real permanece no harness; ferramentas de escrita e MCP não são implementados. Modelo inadequado não impede execução determinística. Gate B do modelo e Gate C independente continuam separados da validação da infraestrutura.
+Desligados por padrão, agentes só são habilitados explicitamente em demonstração local sintética. Geração real permanece no harness; ferramentas de escrita não são implementadas e agentes não dependem do adaptador MCP da Fase 06. Modelo inadequado não impede execução determinística. Gate B do modelo e Gate C independente continuam separados da validação da infraestrutura.
 
 Regras RN-25 a RN-28: autorizar todo o plano antes das leituras; limitar colaboração a dois agentes e ferramentas distintos, sem ciclos; contexto não persiste nem atravessa usuários; métricas técnicas distinguem origem e execução sem conteúdo pessoal. [Requisitos, critérios e rastreabilidade](fase-05/12-testes-regressao.md), [C4/ADRs 40–48](fase-05/02-arquitetura-agentes.md).
+
+## Incremento da Fase 06: MCP opcional
+
+Um adaptador stdio permite descoberta e execução das mesmas sete leituras em outro processo, sem obrigar agentes internos a usar MCP. O cliente sintético valida negociação, permissões, schemas, equivalência e encerramento, sem LLM. Padrão desligado; inicialização convencional não abre servidor MCP ou porta adicional.
+
+RN-29: identidade vem de sessão backend válida, com perfil e vínculo revalidados; argumentos não fornecem identidade. RN-30: ensaios MCP exigem banco temporário sintético explícito, sem fallback para original. RN-31: auditoria técnica precede sucesso e falha impede entrega de dados. RN-32: interoperabilidade, modelo e avaliação independente possuem gates distintos; sem liberação remota ou escrita. [Requisitos, critérios e rastreabilidade](fase-06/12-testes-regressao.md), [C4 e ADRs 49–56](fase-06/02-arquitetura-mcp.md).
+
+Este incremento tem autorização própria e não altera o status histórico das fases anteriores. Observabilidade mostra relatório identificado por origem, sem presumir compartilhamento de métricas entre processos. Protocolo testado não é certificação integral. A Fase 07 fica somente planejada.
 
 ## Limitações do MVP
 

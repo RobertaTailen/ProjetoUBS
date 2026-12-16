@@ -2,6 +2,16 @@
 
 Ambiente local de testes. **Use somente dados fictícios.**
 
+## MCP local opcional — Fase 06
+
+No ambiente virtual existente, instale `python -m pip install -r requirements-mcp.txt`; a reprodução exata das transitivas usa também `-r requirements-mcp.lock.txt`. Execute `python -m pip check`. O backend convencional, os portais e agentes funcionam sem o SDK.
+
+Da raiz, execute `python scripts/mcp_demo_client.py --saida resultados/mcp-demonstracao.json`. O cliente prepara exclusivamente banco temporário sintético, gera credenciais efêmeras, autentica pelo serviço anterior, inicia o servidor por stdio, negocia protocolo, descobre ferramentas autorizadas e verifica sete leituras e recusas. Encerra os subprocessos e restaura seu ambiente. Não exige LM Studio ou iniciador Windows; não usa bancos originais.
+
+O servidor `python -m app.mcp_local.server` é uma entrada separada e exige ativação MCP, demonstração, raiz temporária identificada, banco explícito existente, segredo e token backend válidos. Não basta definir um perfil ou estabelecer stdio. O cliente fornece esse bootstrap em memória; não grave credenciais em arquivos. Timeout de 0,1–5 s, até cinco chamadas, sessão de 10–120 s, sem rede ou escrita. Não configure a raiz isolada para a execução convencional: ela ativa a proteção opt-in de testes e falha se faltar o banco explícito.
+
+O painel gerencial mostra avaliação sintética separada, não monitora processos ativos. Nenhum parâmetro/resultado pessoal é publicado no relatório. [Identidade](fase-06/07-identidade-autorizacao.md), [segurança](fase-06/08-seguranca.md), [roteiro de três minutos](fase-06/13-demonstracao-academica.md). Gate B do modelo e Gate C continuam separados da interoperabilidade.
+
 ## Agentes experimentais da Fase 05
 
 Use um banco sintético novo em pasta temporária, `AGENDAUBS_DEMO=1`, `AGENDAUBS_AI_AGENTS_ENABLED=1` e Uvicorn com `--host 127.0.0.1`. Não use o iniciador convencional para ensaios: ele aponta para o banco original. Não é necessário ativar IA generativa, ferramentas simuladas ou router. A orquestração tem precedência quando habilitada; ao desligá-la, os modos anteriores voltam a valer. `AGENDAUBS_AI_AGENTS_TIMEOUT_SECONDS` aceita 0,1 a 5 s, padrão 5.
