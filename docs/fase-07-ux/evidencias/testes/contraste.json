@@ -1,0 +1,24 @@
+{
+ "criterio": "WCAG 2.x AA: >= 4,5:1 para texto normal",
+ "razoes": {
+  "texto sobre branco": 14.74,
+  "texto secundário (cinza) sobre branco": 5.77,
+  "texto secundário sobre fundo da página": 5.35,
+  "botão primário (branco sobre verde)": 6.25,
+  "botão primário hover": 10.12,
+  "botão secundário (verde escuro sobre branco)": 10.12,
+  "perigo (vermelho sobre branco)": 6.57,
+  "perigo sobre fundo de erro": 6.1,
+  "atenção (marrom sobre amarelo claro)": 6.42,
+  "selo Confirmada": 8.97,
+  "selo Compareceu": 7.13,
+  "selo Cancelada": 5.63,
+  "link de emergência sobre faixa": 8.12,
+  "texto da faixa (cinza) sobre faixa": 5.35,
+  "cabeçalho: branco sobre verde escuro": 10.12,
+  "cabeçalho: branco sobre verde": 6.25,
+  "aba ativa": 8.97,
+  "aba inativa": 5.77
+ },
+ "abaixo_de_4_5": []
+}

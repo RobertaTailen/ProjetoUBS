@@ -55,15 +55,16 @@ Essas credenciais só funcionam com `AGENDAUBS_DEMO=1`. Fora da demonstração e
 ## Verificação manual dos fluxos
 
 1. Entrar como `gerente`; a base fica pronta na inicialização do sistema.
-2. **Painel**: consultar os indicadores calculados sobre dados fictícios.
-3. **Lembretes e IA → Gerar prévias**: visualize a prévia do lembrete de 48h da Maria. Nenhuma mensagem é enviada.
+2. **Indicadores** (tela inicial do gestor): consultar os indicadores calculados sobre dados fictícios; o que está fora da meta aparece em amarelo.
+3. **Lembretes → Gerar prévias**: visualize a prévia do lembrete de 48h da Maria. Nenhuma mensagem é enviada.
 4. Na caixa de resposta, escreva como paciente:
    - `vou sim, obrigada!` → a IA confirma sozinha e responde à paciente;
    - gere outra prévia e teste também `dá pra mudar pra quinta?` → vira tarefa de **remarcar** para a recepção;
    - `não vou poder ir` → a consulta continua marcada e o paciente recebe o link para confirmar o cancelamento.
 5. **Tarefas**: aparece "Ligar: sem resposta" para quem tem consulta em menos de 12h e não respondeu. Clique em **Confirmou**.
-6. **Recepção**: cancele a consulta das 09:00 do 2º dia útil e veja, em **Lista de espera**, a vaga oferecida a quem tem prioridade 1.
-7. Saia e entre como `acs`: o perfil tem acesso à busca ativa.
+6. **Agenda do dia**: cancele a consulta das 09:00 do 2º dia útil e veja, em **Lista de espera**, a vaga oferecida a quem tem prioridade 1.
+7. Saia e entre como `acs`: o perfil tem acesso à busca ativa, com os pacientes agrupados por região e os que mais faltaram primeiro.
+   Entre também como `paciente` (celular) para ver a próxima consulta em destaque, os próximos horários e o assistente.
 8. Abra `/docs` e mostre `GET /fhir/Appointment?date=...`: a agenda em FHIR R4.
 
 ## Estrutura
@@ -106,7 +107,7 @@ Não houve implantação pública, homologação institucional, auditoria indepe
 - No login `profissional`, veja somente a agenda vinculada.
 - O cancelamento via mensagem da IA agora pede confirmação explícita pelo link; não cancela sozinho.
 - A FAQ com recuperação TF-IDF funciona sem chave, internet ou LLM. O assistente usa serviços de leitura do próprio histórico. O AI Core opcional interpreta solicitações administrativas com JSON validado, guardrails e fallback. Configure as variáveis `AGENDAUBS_AI_*` de `.env.example`; o padrão é geração desligada e modo sombra. O modo assistido orienta para os formulários e nunca escreve na agenda. Na Fase 04, o modelo principal passou a ser `llama-3.2-1b-instruct`, já carregado pelo usuário: avaliação local sequencial com uma geração por processo. A alternativa de ferramentas usa JSON Schema e executor Python, sem afirmar suporte nativo. Ferramentas reais continuam bloqueadas na aplicação; os resultados sintéticos mínimos só foram enviados ao modelo no harness de avaliação. [Validação, limitações e configuração atual](docs/fase-04/02-validacao-llm-real.md).
-- O gerente dispõe da aba **Inteligência Artificial**, com status, modelo, métricas do processo, versões dos prompts e avaliações internas sintéticas. Os canais 192/188 ficam visíveis nos portais; a fila não é monitorada continuamente e não aciona socorro.
+- O gerente dispõe da aba **IA (técnico)** (secundária, só para a equipe técnica), com status, modelo, métricas do processo, versões dos prompts e avaliações internas sintéticas. Os canais 192/188 ficam visíveis nos portais; a fila não é monitorada continuamente e não aciona socorro.
 - A Fase 04 acrescenta sete ferramentas de leitura, registro, executor, cartões e métricas no mesmo assistente/painel. O padrão é **desligado** (`AGENDAUBS_AI_TOOLS_ENABLED=0`). Avaliação simulada exige `DEMO=1`, `AI_ENABLED=1`, `AI_PROVIDER=simulado` e `AI_TOOLS_ENABLED=1`, todas com prefixo `AGENDAUBS_`. Ferramentas com modelo real continuam bloqueadas: validação real e avaliação independente estão pendentes. Não existem ferramentas de escrita executáveis. [Contratos e permissões](docs/fase-04/07-matriz-permissoes.md).
 - Quem já agendou pode permanecer na lista para antecipar consulta equivalente. Aceitar uma oferta anterior substitui uma única consulta futura do mesmo tipo de profissional em transação; falha preserva a original e solicitações de outros tipos permanecem.
 - Retenção e base legal continuam pendentes do DPO. `AGENDAUBS_ARMAZENAR_TEXTO=0` evita guardar novos textos de entrada; a proposta de prazo não ativa exclusões nem altera registros anteriores. Somente dados sintéticos.

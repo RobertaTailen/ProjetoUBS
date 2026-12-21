@@ -1,0 +1,101 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 22%]
+........................................................................ [ 29%]
+........................................................................ [ 36%]
+........................................................................ [ 44%]
+.....................................................F..F............... [ 51%]
+........................................................................ [ 59%]
+........................................................................ [ 66%]
+........................................................................ [ 73%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+___________ test_sete_leituras_descoberta_erros_e_encerramento_real ___________
+  + Exception Group Traceback (most recent call last):\n  |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\tests\\test_mcp_integration.py", line 38, in test_sete_leituras_descoberta_erros_e_encerramento_real\n  |     resultado = asyncio.run(demo.demonstrar(base))\n  |   File "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py", line 196, in run\n  |     return runner.run(main)\n  |            ~~~~~~~~~~^^^^^^\n  |   File "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\runners.py", line 119, in run\n  |     return self._loop.run_until_complete(task)\n  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  |   File "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\asyncio\\base_events.py", line 725, in run_until_complete\n  |     return future.result()\n  |            ~~~~~~~~~~~~~^^\n  |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\scripts\\mcp_demo_client.py", line 137, in demonstrar\n  |     async with Client(parametros_servidor(base,login),read_timeout_seconds=7,cache=None) as cliente:\n  |                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\client.py", line 458, in __aenter__\n  |     async with AsyncExitStack() as exit_stack:\n  |                ~~~~~~~~~~~~~~^^\n  |   File "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\contextlib.py", line 768, in __aexit__\n  |     raise exc\n  |   File "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\contextlib.py", line 751, in __aexit__\n  |     cb_suppress = await cb(*exc_details)\n  |                   ^^^^^^^^^^^^^^^^^^^^^^\n  |   File "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\contextlib.py", line 235, in __aexit__\n  |     await self.gen.athrow(value)\n  |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\stdio.py", line 201, in stdio_client\n  |     async with anyio.create_task_group() as tg:\n  |                ~~~~~~~~~~~~~~~~~~~~~~~^^\n  |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py", line 871, in __aexit__\n  |     raise BaseExceptionGroup(\n  |         "unhandled errors in a TaskGroup", self._exceptions\n  |     ) from None\n  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)\n  +-+---------------- 1 ----------------\n    | Exception Group Traceback (most recent call last):\n    |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\stdio.py", line 205, in stdio_client\n    |     yield read_stream, write_stream\n    |   File "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\contextlib.py", line 751, in __aexit__\n    |     cb_suppress = await cb(*exc_details)\n    |                   ^^^^^^^^^^^^^^^^^^^^^^\n    |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\session.py", line 514, in __aexit__\n    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)\n    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py", line 871, in __aexit__\n    |     raise BaseExceptionGroup(\n    |         "unhandled errors in a TaskGroup", self._exceptions\n    |     ) from None\n    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)\n    +-+---------------- 1 ----------------\n      | Traceback (most recent call last):\n      |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\client.py", line 465, in __aenter__\n      |     await negotiate_auto(session)\n      |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\_probe.py", line 81, in negotiate_auto\n      |     await session.initialize()  # every other rpc-error \u2192 legacy (the denylist)\n      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n      |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\session.py", line 654, in initialize\n      |     result = await self.send_request(\n      |              ^^^^^^^^^^^^^^^^^^^^^^^^\n      |     ...<9 lines>...\n      |     )\n      |     ^\n      |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\client\\session.py", line 586, in send_request\n      |     raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)\n      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      |   File "C:\\Users\\Usuario\\Downloads\\AgendaUBS-v2\\agendaubs\\.venv\\Lib\\site-packages\\mcp\\shared\\jsonrpc_dispatcher.py", line 442, in send_raw_request\n      |     raise MCPError(code=REQUEST_TIMEOUT, message=f"Request {method!r} timed out") from None\n      | mcp.shared.exceptions.MCPError: Request 'initialize' timed out\n      +------------------------------------\n_____________ test_handshake_initialize_compativel_no_modo_legacy _____________
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_mcp_integration.py", line 100, in test_handshake_initialize_compativel_no_modo_legacy
+  |     asyncio.run(executar())
+  |     ~~~~~~~~~~~^^^^^^^^^^^^
+  |   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py", line 196, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py", line 119, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py", line 725, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\tests\test_mcp_integration.py", line 93, in executar
+  |     async with Client(demo.parametros_servidor(base,"paciente"),mode="legacy",cache=None,
+  |                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |                       read_timeout_seconds=7) as c:
+  |                       ^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\client\client.py", line 458, in __aenter__
+  |     async with AsyncExitStack() as exit_stack:
+  |                ~~~~~~~~~~~~~~^^
+  |   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 768, in __aexit__
+  |     raise exc
+  |   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 751, in __aexit__
+  |     cb_suppress = await cb(*exc_details)
+  |                   ^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\client\stdio.py", line 201, in stdio_client
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\client\stdio.py", line 205, in stdio_client
+    |     yield read_stream, write_stream
+    |   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 751, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\client\session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\client\client.py", line 463, in __aenter__
+      |     await session.initialize()
+      |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\client\session.py", line 654, in initialize
+      |     result = await self.send_request(
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^
+      |     ...<9 lines>...
+      |     )
+      |     ^
+      |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\client\session.py", line 586, in send_request
+      |     raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\mcp\shared\jsonrpc_dispatcher.py", line 442, in send_raw_request
+      |     raise MCPError(code=REQUEST_TIMEOUT, message=f"Request {method!r} timed out") from None
+      | mcp.shared.exceptions.MCPError: Request 'initialize' timed out
+      +------------------------------------
+============================== warnings summary ===============================
+tests/test_agents_avaliacao.py: 1 warning
+tests/test_api.py: 10 warnings
+  C:\Users\Usuario\Downloads\AgendaUBS-v2\agendaubs\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+    warnings.warn(depr_msg, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Coverage JSON written to file docs/fase-07-ux/evidencias/testes/cobertura-baseline.json
+=========================== short test summary info ===========================
+FAILED tests/test_mcp_integration.py::test_sete_leituras_descoberta_erros_e_encerramento_real
+FAILED tests/test_mcp_integration.py::test_handshake_initialize_compativel_no_modo_legacy
+2 failed, 971 passed, 11 warnings in 1706.54s (0:28:26)
+EXIT 1

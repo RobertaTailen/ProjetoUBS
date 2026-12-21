@@ -1,0 +1,178 @@
+[OK ] paciente/celular | saudação com primeiro nome | Olá, Maria!
+[OK ] paciente/celular | próxima consulta em destaque com dia da semana | Quarta-feira, 23 de dezembro  às 03:10  Clínica geral · Dra.
+[OK ] paciente/celular | sem códigos de status brutos | 
+[OK ] paciente/celular | sem termos técnicos de arquitetura | 
+[OK ] paciente/celular | sem rolagem horizontal | 375/375
+[OK ] paciente/celular | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] paciente/celular | nenhum texto < 12 px | 0
+[OK ] paciente/celular | campos com rótulo e botões com nome | []
+[OK ] paciente/celular | confirmar presença: aviso específico | Presença confirmada para quarta, 23/12 às 03:10. Se algo mudar, remarque ou cancele.
+[OK ] paciente/celular | cartão mostra presença confirmada | 
+[OK ] paciente/celular | aviso desaparece sozinho | 
+[OK ] paciente/celular | próximos horários listados por dia (sem escolher data) | 22 horários
+[OK ] paciente/celular | confirmação em diálogo com resumo | Confirmar esta consulta?  Enfermagem, terça, 22/12 às 08:00, com Enf. Carlos Lim
+[OK ] paciente/celular | consulta marcada: aviso com data e hora | Consulta marcada para terça, 22/12 às 08:00.
+[OK ] paciente/celular | lista atualizada com a nova consulta | 
+[OK ] paciente/celular | remarcar: título e tipo travado | 
+[OK ] paciente/celular | remarcar: diálogo explica de/para | Confirmar novo horário?  Sua consulta passa de terça, 22/12 às 08:00 para terça, 22/12 às 08:30, com
+[OK ] paciente/celular | consulta remarcada: aviso | Consulta remarcada para terça, 22/12 às 08:30.
+[OK ] paciente/celular | cancelar: foco inicial em 'Não, manter' (ação segura) | Não, manter
+[OK ] paciente/celular | desistir mantém a consulta | 
+[OK ] paciente/celular | cancelar: aviso com data | Consulta de terça, 22/12 às 08:30 cancelada. Se quiser, marque um novo horário.
+[OK ] paciente/celular | lista de espera: aviso claro | Você entrou na lista de espera de odontologia. Avisaremos aqui quando surgir uma vaga.
+[OK ] paciente/celular | lista de espera: item exibido | 
+[OK ] paciente/celular | assistente responde por sugestão | 
+[OK ] paciente/celular | 'mudar meu horário' é entendido como remarcação | 
+[OK ] paciente/celular | pedido de atendente → orientação humana local | 
+[OK ] paciente/celular | pergunta não compreendida → orienta a procurar a recepção | 
+[OK ] paciente/celular | sem rolagem horizontal após as ações | 
+[OK ] paciente/celular | alvos de toque adequados após as ações | []
+[OK ] recepcao/celular | recepção vê só as suas abas | ['Agenda do dia', 'Tarefas', 'Lista de espera', 'Pacientes']
+[OK ] recepcao/celular | sem link técnico de API para a recepção | 
+[OK ] recepcao/celular | sem códigos brutos de status | 
+[OK ] recepcao/celular | resumo do dia presente | 
+[OK ] recepcao/celular | busca filtra a lista de pacientes | 
+[OK ] recepcao/celular | busca sem resultado mostra aviso | 
+[OK ] recepcao/celular | vagas livres como botões de horário | 
+[OK ] recepcao/celular | agendar: diálogo cita paciente, dia e hora | Agendar consulta?  Roberto Lima Farias · 22/12/2026 às 08:00 · Dra. Ana Souza.  Voltar Sim
+[OK ] recepcao/celular | agendar: aviso com nome e horário | Consulta de Roberto Lima Farias agendada para 22/12 08:00.
+[OK ] recepcao/celular | agenda do dia lista a consulta criada | 7 linhas
+[OK ] recepcao/celular | registrar falta pede confirmação | 
+[OK ] recepcao/celular | cancelar pede confirmação com contexto | Cancelar esta consulta?  Roberto Lima Farias · 22/12 08:00 · Dra. Ana Souza. A vaga será liberada e,
+[OK ] recepcao/celular | cancelar: aviso | Consulta cancelada; vaga liberada.
+[OK ] recepcao/celular | remarcar abre diálogo com a consulta atual | Bruno Martins Carvalho · consulta atual: 22/12 09:00 · Enf. Carlos Lima
+[OK ] recepcao/celular | remarcar: aviso | Consulta de Bruno Martins Carvalho remarcada para 08:00.
+[OK ] recepcao/celular | tarefas listadas | 
+[OK ] recepcao/celular | concluir tarefa: aviso | Tarefa concluída.
+[OK ] recepcao/celular | lista de espera: inclusão confirmada | Paciente incluído na lista de espera.
+[OK ] recepcao/celular | sem rolagem horizontal | 375/375
+[OK ] recepcao/celular | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] recepcao/celular | campos com rótulo | []
+[OK ] gerente/celular | gestor inicia em Indicadores | 
+[OK ] gerente/celular | indicadores essenciais presentes | 
+[OK ] gerente/celular | comparecimento, faltas, vagas reaproveitadas e lista de espera visíveis | 
+[OK ] gerente/celular | jargão de arquitetura fora da tela principal | 
+[OK ] gerente/celular | altura do painel razoável (< 2.200 px) | 2046
+[OK ] gerente/celular | link da API só para o gestor | 
+[OK ] gerente/celular | pergunta ao assistente do gestor responde | Use a agenda ou o painel convencional para consultar os dados. O atendimento por formulários continu
+[OK ] gerente/celular | período rápido atualiza as datas | 
+[OK ] gerente/celular | faltosos por região recolhidos e agrupados por paciente | 
+[OK ] gerente/celular | IA técnica é aba secundária explicada | 
+[OK ] gerente/celular | sem rolagem horizontal | 375/375
+[OK ] acs/celular | ACS vê só busca ativa e sem menu desnecessário | 
+[OK ] acs/celular | faltas agrupadas por paciente e destacadas | 
+[OK ] acs/celular | telefone permanece parcialmente oculto | 
+[OK ] acs/celular | sem link de API nem abas de recepção/gestão | 
+[OK ] acs/celular | sem rolagem horizontal | 375/375
+[OK ] acs/celular | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] acs/celular | API nega ao ACS tarefas, indicadores, pacientes e fila | {'/tarefas': 403, '/indicadores?inicio=2026-01-01&fim=2026-01-31': 403, '/pacientes?limit=5': 403, '/lista-espera': 403}
+[OK ] profissional/celular | saudação com título e nome | Olá, Dra. Ana!
+[OK ] profissional/celular | sem códigos brutos de status | 
+[OK ] profissional/celular | resumo da agenda do dia | hoje · segunda-feira, 21 de dezembro: 1 atendimento(s) marcado(s) · 0 confirmado(s) · 1 a 
+[OK ] profissional/celular | atalho Amanhã muda o dia | 
+[OK ] profissional/celular | navegação Próximo avança um dia | 
+[OK ] profissional/celular | profissional não vê ações de escrita na agenda | 
+[OK ] profissional/celular | API nega registrar presença ao profissional | 403
+[OK ] profissional/celular | assistente do profissional responde | 
+[OK ] profissional/celular | sem rolagem horizontal | 
+[OK ] profissional/celular | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] login/celular | senha errada: mensagem humana no formulário | Usuário ou senha incorretos. Confira os dados e tente de novo.
+[OK ] login/celular | login sem texto técnico de ambiente | 
+[OK ] login/celular | mostrar senha alterna o campo | 
+[OK ] login/celular | acesso de demonstração entra no perfil escolhido | 
+[OK ] login/celular | link do lembrete: dia por extenso e hora | Olá, Sebastião!  Sua consulta na UBS Fátima é:  hoje · segunda-feira, 21 de deze
+[OK ] login/celular | link do lembrete: sem status bruto | 
+[OK ] login/celular | link: confirmar presença | Obrigado! Sua presença está confirmada.
+[OK ] login/celular | link: cancelar com confirmação | Consulta cancelada. Obrigado por avisar!
+[OK ] login/celular | link: tela passa a indicar cancelamento | 
+[OK ] login/celular | link inválido: mensagem clara | 
+[OK ] paciente/desktop | saudação com primeiro nome | Olá, Maria!
+[OK ] paciente/desktop | próxima consulta em destaque com dia da semana | Quarta-feira, 23 de dezembro  às 03:10  Clínica geral · Dra.
+[OK ] paciente/desktop | sem códigos de status brutos | 
+[OK ] paciente/desktop | sem termos técnicos de arquitetura | 
+[OK ] paciente/desktop | sem rolagem horizontal | 1351/1366
+[OK ] paciente/desktop | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] paciente/desktop | nenhum texto < 12 px | 0
+[OK ] paciente/desktop | campos com rótulo e botões com nome | []
+[OK ] paciente/desktop | confirmar presença: aviso específico | Presença confirmada para quarta, 23/12 às 03:10. Se algo mudar, remarque ou cancele.
+[OK ] paciente/desktop | cartão mostra presença confirmada | 
+[OK ] paciente/desktop | aviso desaparece sozinho | 
+[OK ] paciente/desktop | próximos horários listados por dia (sem escolher data) | 22 horários
+[OK ] paciente/desktop | confirmação em diálogo com resumo | Confirmar esta consulta?  Enfermagem, terça, 22/12 às 08:00, com Enf. Carlos Lim
+[OK ] paciente/desktop | consulta marcada: aviso com data e hora | Consulta marcada para terça, 22/12 às 08:00.
+[OK ] paciente/desktop | lista atualizada com a nova consulta | 
+[OK ] paciente/desktop | remarcar: título e tipo travado | 
+[OK ] paciente/desktop | remarcar: diálogo explica de/para | Confirmar novo horário?  Sua consulta passa de terça, 22/12 às 08:00 para terça, 22/12 às 08:30, com
+[OK ] paciente/desktop | consulta remarcada: aviso | Consulta remarcada para terça, 22/12 às 08:30.
+[OK ] paciente/desktop | cancelar: foco inicial em 'Não, manter' (ação segura) | Não, manter
+[OK ] paciente/desktop | desistir mantém a consulta | 
+[OK ] paciente/desktop | cancelar: aviso com data | Consulta de terça, 22/12 às 08:30 cancelada. Se quiser, marque um novo horário.
+[OK ] paciente/desktop | lista de espera: aviso claro | Você entrou na lista de espera de odontologia. Avisaremos aqui quando surgir uma vaga.
+[OK ] paciente/desktop | lista de espera: item exibido | 
+[OK ] paciente/desktop | assistente responde por sugestão | 
+[OK ] paciente/desktop | 'mudar meu horário' é entendido como remarcação | 
+[OK ] paciente/desktop | pedido de atendente → orientação humana local | 
+[OK ] paciente/desktop | pergunta não compreendida → orienta a procurar a recepção | 
+[OK ] paciente/desktop | sem rolagem horizontal após as ações | 
+[OK ] paciente/desktop | alvos de toque adequados após as ações | []
+[OK ] recepcao/desktop | recepção vê só as suas abas | ['Agenda do dia', 'Tarefas', 'Lista de espera', 'Pacientes']
+[OK ] recepcao/desktop | sem link técnico de API para a recepção | 
+[OK ] recepcao/desktop | sem códigos brutos de status | 
+[OK ] recepcao/desktop | resumo do dia presente | 
+[OK ] recepcao/desktop | busca filtra a lista de pacientes | 
+[OK ] recepcao/desktop | busca sem resultado mostra aviso | 
+[OK ] recepcao/desktop | vagas livres como botões de horário | 
+[OK ] recepcao/desktop | agendar: diálogo cita paciente, dia e hora | Agendar consulta?  Roberto Lima Farias · 22/12/2026 às 08:00 · Dra. Ana Souza.  Voltar Sim
+[OK ] recepcao/desktop | agendar: aviso com nome e horário | Consulta de Roberto Lima Farias agendada para 22/12 08:00.
+[OK ] recepcao/desktop | agenda do dia lista a consulta criada | 7 linhas
+[OK ] recepcao/desktop | registrar falta pede confirmação | 
+[OK ] recepcao/desktop | cancelar pede confirmação com contexto | Cancelar esta consulta?  Roberto Lima Farias · 22/12 08:00 · Dra. Ana Souza. A vaga será liberada e,
+[OK ] recepcao/desktop | cancelar: aviso | Consulta cancelada; vaga liberada.
+[OK ] recepcao/desktop | remarcar abre diálogo com a consulta atual | Bruno Martins Carvalho · consulta atual: 22/12 09:00 · Enf. Carlos Lima
+[OK ] recepcao/desktop | remarcar: aviso | Consulta de Bruno Martins Carvalho remarcada para 08:00.
+[OK ] recepcao/desktop | tarefas listadas | 
+[OK ] recepcao/desktop | concluir tarefa: aviso | Tarefa concluída.
+[OK ] recepcao/desktop | lista de espera: inclusão confirmada | Paciente incluído na lista de espera.
+[OK ] recepcao/desktop | sem rolagem horizontal | 1366/1366
+[OK ] recepcao/desktop | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] recepcao/desktop | campos com rótulo | []
+[OK ] gerente/desktop | gestor inicia em Indicadores | 
+[OK ] gerente/desktop | indicadores essenciais presentes | 
+[OK ] gerente/desktop | comparecimento, faltas, vagas reaproveitadas e lista de espera visíveis | 
+[OK ] gerente/desktop | jargão de arquitetura fora da tela principal | 
+[OK ] gerente/desktop | altura do painel razoável (< 2.200 px) | 1189
+[OK ] gerente/desktop | link da API só para o gestor | 
+[OK ] gerente/desktop | pergunta ao assistente do gestor responde | Use a agenda ou o painel convencional para consultar os dados. O atendimento por formulários continu
+[OK ] gerente/desktop | período rápido atualiza as datas | 
+[OK ] gerente/desktop | faltosos por região recolhidos e agrupados por paciente | 
+[OK ] gerente/desktop | IA técnica é aba secundária explicada | 
+[OK ] gerente/desktop | sem rolagem horizontal | 1366/1366
+[OK ] acs/desktop | ACS vê só busca ativa e sem menu desnecessário | 
+[OK ] acs/desktop | faltas agrupadas por paciente e destacadas | 
+[OK ] acs/desktop | telefone permanece parcialmente oculto | 
+[OK ] acs/desktop | sem link de API nem abas de recepção/gestão | 
+[OK ] acs/desktop | sem rolagem horizontal | 1366/1366
+[OK ] acs/desktop | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] acs/desktop | API nega ao ACS tarefas, indicadores, pacientes e fila | {'/tarefas': 403, '/indicadores?inicio=2026-01-01&fim=2026-01-31': 403, '/pacientes?limit=5': 403, '/lista-espera': 403}
+[OK ] profissional/desktop | saudação com título e nome | Olá, Dra. Ana!
+[OK ] profissional/desktop | sem códigos brutos de status | 
+[OK ] profissional/desktop | resumo da agenda do dia | hoje · segunda-feira, 21 de dezembro: 1 atendimento(s) marcado(s) · 0 confirmado(s) · 1 a 
+[OK ] profissional/desktop | atalho Amanhã muda o dia | 
+[OK ] profissional/desktop | navegação Próximo avança um dia | 
+[OK ] profissional/desktop | profissional não vê ações de escrita na agenda | 
+[OK ] profissional/desktop | API nega registrar presença ao profissional | 403
+[OK ] profissional/desktop | assistente do profissional responde | 
+[OK ] profissional/desktop | sem rolagem horizontal | 
+[OK ] profissional/desktop | alvos de toque adequados (celular >= 44 px; desktop >= 40 px) | []
+[OK ] login/desktop | senha errada: mensagem humana no formulário | Usuário ou senha incorretos. Confira os dados e tente de novo.
+[OK ] login/desktop | login sem texto técnico de ambiente | 
+[OK ] login/desktop | mostrar senha alterna o campo | 
+[OK ] login/desktop | acesso de demonstração entra no perfil escolhido | 
+[OK ] login/desktop | link do lembrete: dia por extenso e hora | Olá, Sebastião!  Sua consulta na UBS Fátima é:  hoje · segunda-feira, 21 de deze
+[OK ] login/desktop | link do lembrete: sem status bruto | 
+[OK ] login/desktop | link: confirmar presença | Obrigado! Sua presença está confirmada.
+[OK ] login/desktop | link: cancelar com confirmação | Consulta cancelada. Obrigado por avisar!
+[OK ] login/desktop | link: tela passa a indicar cancelamento | 
+[OK ] login/desktop | link inválido: mensagem clara | 
+
+176/176 verificações aprovadas; 0 problemas de console/rede inesperados.

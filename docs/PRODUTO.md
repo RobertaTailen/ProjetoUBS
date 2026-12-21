@@ -128,7 +128,7 @@ Um adaptador stdio permite descoberta e execução das mesmas sete leituras em o
 
 RN-29: identidade vem de sessão backend válida, com perfil e vínculo revalidados; argumentos não fornecem identidade. RN-30: ensaios MCP exigem banco temporário sintético explícito, sem fallback para original. RN-31: auditoria técnica precede sucesso e falha impede entrega de dados. RN-32: interoperabilidade, modelo e avaliação independente possuem gates distintos; sem liberação remota ou escrita. [Requisitos, critérios e rastreabilidade](fase-06/12-testes-regressao.md), [C4 e ADRs 49–56](fase-06/02-arquitetura-mcp.md).
 
-Este incremento tem autorização própria e não altera o status histórico das fases anteriores. Observabilidade mostra relatório identificado por origem, sem presumir compartilhamento de métricas entre processos. Protocolo testado não é certificação integral. A Fase 07 fica somente planejada.
+Este incremento tem autorização própria e não altera o status histórico das fases anteriores. Observabilidade mostra relatório identificado por origem, sem presumir compartilhamento de métricas entre processos. Protocolo testado não é certificação integral. A Fase 07 fica somente planejada. **Atualização (21/12/2026):** o roteiro foi redirecionado para valor ao usuário; a antiga Fase 07 (RAG avançado, embeddings, ontologia) foi suspensa e arquivada em `archive/fase-07-rag-ontology`, e a Fase 07 passou a ser a auditoria funcional e modernização UX/UI (`docs/fase-07-ux/`). Roadmap vigente: 08 inteligência operacional (previsão de faltas, reaproveitamento de vagas) · 09 inteligência gerencial e simulador de impacto · 10 validação integrada das jornadas · 11 entrega acadêmica.
 
 ## Limitações do MVP
 

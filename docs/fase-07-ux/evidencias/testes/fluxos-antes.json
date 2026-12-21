@@ -1,0 +1,18 @@
+{
+ "login_senha_errada_toast": "Login ou senha inválidos: Confira os dados e tente de novo.",
+ "paciente_saudacao": "Olá, Maria!",
+ "paciente_confirmar_aviso": "Presença confirmada. Se foi engano, use Remarcar ou Cancelar, ou procure a recepção.",
+ "aviso_ainda_visivel_apos_7s": "block",
+ "paciente_cancelar_aviso": "Consulta atualizada.",
+ "confirmacoes_solicitadas": [
+  "Cancelar a consulta?"
+ ],
+ "paciente_lista_espera_aviso": "Entrada registrada.",
+ "problemas": [
+  [
+   "inicio",
+   "http-401",
+   "/api/v1/auth/login"
+  ]
+ ]
+}

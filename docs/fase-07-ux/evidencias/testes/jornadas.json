@@ -1,0 +1,890 @@
+{
+ "gerado_em": "2026-12-21T11:57:33",
+ "total": 176,
+ "aprovadas": 176,
+ "falhas": [],
+ "excecoes_js_e_erros_http_inesperados": [],
+ "respostas_negadas_esperadas": 14,
+ "resultados": [
+  [
+   "paciente/celular",
+   "saudação com primeiro nome",
+   true
+  ],
+  [
+   "paciente/celular",
+   "próxima consulta em destaque com dia da semana",
+   true
+  ],
+  [
+   "paciente/celular",
+   "sem códigos de status brutos",
+   true
+  ],
+  [
+   "paciente/celular",
+   "sem termos técnicos de arquitetura",
+   true
+  ],
+  [
+   "paciente/celular",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "paciente/celular",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "paciente/celular",
+   "nenhum texto < 12 px",
+   true
+  ],
+  [
+   "paciente/celular",
+   "campos com rótulo e botões com nome",
+   true
+  ],
+  [
+   "paciente/celular",
+   "confirmar presença: aviso específico",
+   true
+  ],
+  [
+   "paciente/celular",
+   "cartão mostra presença confirmada",
+   true
+  ],
+  [
+   "paciente/celular",
+   "aviso desaparece sozinho",
+   true
+  ],
+  [
+   "paciente/celular",
+   "próximos horários listados por dia (sem escolher data)",
+   true
+  ],
+  [
+   "paciente/celular",
+   "confirmação em diálogo com resumo",
+   true
+  ],
+  [
+   "paciente/celular",
+   "consulta marcada: aviso com data e hora",
+   true
+  ],
+  [
+   "paciente/celular",
+   "lista atualizada com a nova consulta",
+   true
+  ],
+  [
+   "paciente/celular",
+   "remarcar: título e tipo travado",
+   true
+  ],
+  [
+   "paciente/celular",
+   "remarcar: diálogo explica de/para",
+   true
+  ],
+  [
+   "paciente/celular",
+   "consulta remarcada: aviso",
+   true
+  ],
+  [
+   "paciente/celular",
+   "cancelar: foco inicial em 'Não, manter' (ação segura)",
+   true
+  ],
+  [
+   "paciente/celular",
+   "desistir mantém a consulta",
+   true
+  ],
+  [
+   "paciente/celular",
+   "cancelar: aviso com data",
+   true
+  ],
+  [
+   "paciente/celular",
+   "lista de espera: aviso claro",
+   true
+  ],
+  [
+   "paciente/celular",
+   "lista de espera: item exibido",
+   true
+  ],
+  [
+   "paciente/celular",
+   "assistente responde por sugestão",
+   true
+  ],
+  [
+   "paciente/celular",
+   "'mudar meu horário' é entendido como remarcação",
+   true
+  ],
+  [
+   "paciente/celular",
+   "pedido de atendente → orientação humana local",
+   true
+  ],
+  [
+   "paciente/celular",
+   "pergunta não compreendida → orienta a procurar a recepção",
+   true
+  ],
+  [
+   "paciente/celular",
+   "sem rolagem horizontal após as ações",
+   true
+  ],
+  [
+   "paciente/celular",
+   "alvos de toque adequados após as ações",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "recepção vê só as suas abas",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "sem link técnico de API para a recepção",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "sem códigos brutos de status",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "resumo do dia presente",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "busca filtra a lista de pacientes",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "busca sem resultado mostra aviso",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "vagas livres como botões de horário",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "agendar: diálogo cita paciente, dia e hora",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "agendar: aviso com nome e horário",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "agenda do dia lista a consulta criada",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "registrar falta pede confirmação",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "cancelar pede confirmação com contexto",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "cancelar: aviso",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "remarcar abre diálogo com a consulta atual",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "remarcar: aviso",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "tarefas listadas",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "concluir tarefa: aviso",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "lista de espera: inclusão confirmada",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "recepcao/celular",
+   "campos com rótulo",
+   true
+  ],
+  [
+   "gerente/celular",
+   "gestor inicia em Indicadores",
+   true
+  ],
+  [
+   "gerente/celular",
+   "indicadores essenciais presentes",
+   true
+  ],
+  [
+   "gerente/celular",
+   "comparecimento, faltas, vagas reaproveitadas e lista de espera visíveis",
+   true
+  ],
+  [
+   "gerente/celular",
+   "jargão de arquitetura fora da tela principal",
+   true
+  ],
+  [
+   "gerente/celular",
+   "altura do painel razoável (< 2.200 px)",
+   true
+  ],
+  [
+   "gerente/celular",
+   "link da API só para o gestor",
+   true
+  ],
+  [
+   "gerente/celular",
+   "pergunta ao assistente do gestor responde",
+   true
+  ],
+  [
+   "gerente/celular",
+   "período rápido atualiza as datas",
+   true
+  ],
+  [
+   "gerente/celular",
+   "faltosos por região recolhidos e agrupados por paciente",
+   true
+  ],
+  [
+   "gerente/celular",
+   "IA técnica é aba secundária explicada",
+   true
+  ],
+  [
+   "gerente/celular",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "acs/celular",
+   "ACS vê só busca ativa e sem menu desnecessário",
+   true
+  ],
+  [
+   "acs/celular",
+   "faltas agrupadas por paciente e destacadas",
+   true
+  ],
+  [
+   "acs/celular",
+   "telefone permanece parcialmente oculto",
+   true
+  ],
+  [
+   "acs/celular",
+   "sem link de API nem abas de recepção/gestão",
+   true
+  ],
+  [
+   "acs/celular",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "acs/celular",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "acs/celular",
+   "API nega ao ACS tarefas, indicadores, pacientes e fila",
+   true
+  ],
+  [
+   "profissional/celular",
+   "saudação com título e nome",
+   true
+  ],
+  [
+   "profissional/celular",
+   "sem códigos brutos de status",
+   true
+  ],
+  [
+   "profissional/celular",
+   "resumo da agenda do dia",
+   true
+  ],
+  [
+   "profissional/celular",
+   "atalho Amanhã muda o dia",
+   true
+  ],
+  [
+   "profissional/celular",
+   "navegação Próximo avança um dia",
+   true
+  ],
+  [
+   "profissional/celular",
+   "profissional não vê ações de escrita na agenda",
+   true
+  ],
+  [
+   "profissional/celular",
+   "API nega registrar presença ao profissional",
+   true
+  ],
+  [
+   "profissional/celular",
+   "assistente do profissional responde",
+   true
+  ],
+  [
+   "profissional/celular",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "profissional/celular",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "login/celular",
+   "senha errada: mensagem humana no formulário",
+   true
+  ],
+  [
+   "login/celular",
+   "login sem texto técnico de ambiente",
+   true
+  ],
+  [
+   "login/celular",
+   "mostrar senha alterna o campo",
+   true
+  ],
+  [
+   "login/celular",
+   "acesso de demonstração entra no perfil escolhido",
+   true
+  ],
+  [
+   "login/celular",
+   "link do lembrete: dia por extenso e hora",
+   true
+  ],
+  [
+   "login/celular",
+   "link do lembrete: sem status bruto",
+   true
+  ],
+  [
+   "login/celular",
+   "link: confirmar presença",
+   true
+  ],
+  [
+   "login/celular",
+   "link: cancelar com confirmação",
+   true
+  ],
+  [
+   "login/celular",
+   "link: tela passa a indicar cancelamento",
+   true
+  ],
+  [
+   "login/celular",
+   "link inválido: mensagem clara",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "saudação com primeiro nome",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "próxima consulta em destaque com dia da semana",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "sem códigos de status brutos",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "sem termos técnicos de arquitetura",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "nenhum texto < 12 px",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "campos com rótulo e botões com nome",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "confirmar presença: aviso específico",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "cartão mostra presença confirmada",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "aviso desaparece sozinho",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "próximos horários listados por dia (sem escolher data)",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "confirmação em diálogo com resumo",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "consulta marcada: aviso com data e hora",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "lista atualizada com a nova consulta",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "remarcar: título e tipo travado",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "remarcar: diálogo explica de/para",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "consulta remarcada: aviso",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "cancelar: foco inicial em 'Não, manter' (ação segura)",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "desistir mantém a consulta",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "cancelar: aviso com data",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "lista de espera: aviso claro",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "lista de espera: item exibido",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "assistente responde por sugestão",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "'mudar meu horário' é entendido como remarcação",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "pedido de atendente → orientação humana local",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "pergunta não compreendida → orienta a procurar a recepção",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "sem rolagem horizontal após as ações",
+   true
+  ],
+  [
+   "paciente/desktop",
+   "alvos de toque adequados após as ações",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "recepção vê só as suas abas",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "sem link técnico de API para a recepção",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "sem códigos brutos de status",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "resumo do dia presente",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "busca filtra a lista de pacientes",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "busca sem resultado mostra aviso",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "vagas livres como botões de horário",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "agendar: diálogo cita paciente, dia e hora",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "agendar: aviso com nome e horário",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "agenda do dia lista a consulta criada",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "registrar falta pede confirmação",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "cancelar pede confirmação com contexto",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "cancelar: aviso",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "remarcar abre diálogo com a consulta atual",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "remarcar: aviso",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "tarefas listadas",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "concluir tarefa: aviso",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "lista de espera: inclusão confirmada",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "recepcao/desktop",
+   "campos com rótulo",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "gestor inicia em Indicadores",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "indicadores essenciais presentes",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "comparecimento, faltas, vagas reaproveitadas e lista de espera visíveis",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "jargão de arquitetura fora da tela principal",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "altura do painel razoável (< 2.200 px)",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "link da API só para o gestor",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "pergunta ao assistente do gestor responde",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "período rápido atualiza as datas",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "faltosos por região recolhidos e agrupados por paciente",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "IA técnica é aba secundária explicada",
+   true
+  ],
+  [
+   "gerente/desktop",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "acs/desktop",
+   "ACS vê só busca ativa e sem menu desnecessário",
+   true
+  ],
+  [
+   "acs/desktop",
+   "faltas agrupadas por paciente e destacadas",
+   true
+  ],
+  [
+   "acs/desktop",
+   "telefone permanece parcialmente oculto",
+   true
+  ],
+  [
+   "acs/desktop",
+   "sem link de API nem abas de recepção/gestão",
+   true
+  ],
+  [
+   "acs/desktop",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "acs/desktop",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "acs/desktop",
+   "API nega ao ACS tarefas, indicadores, pacientes e fila",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "saudação com título e nome",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "sem códigos brutos de status",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "resumo da agenda do dia",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "atalho Amanhã muda o dia",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "navegação Próximo avança um dia",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "profissional não vê ações de escrita na agenda",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "API nega registrar presença ao profissional",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "assistente do profissional responde",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "sem rolagem horizontal",
+   true
+  ],
+  [
+   "profissional/desktop",
+   "alvos de toque adequados (celular >= 44 px; desktop >= 40 px)",
+   true
+  ],
+  [
+   "login/desktop",
+   "senha errada: mensagem humana no formulário",
+   true
+  ],
+  [
+   "login/desktop",
+   "login sem texto técnico de ambiente",
+   true
+  ],
+  [
+   "login/desktop",
+   "mostrar senha alterna o campo",
+   true
+  ],
+  [
+   "login/desktop",
+   "acesso de demonstração entra no perfil escolhido",
+   true
+  ],
+  [
+   "login/desktop",
+   "link do lembrete: dia por extenso e hora",
+   true
+  ],
+  [
+   "login/desktop",
+   "link do lembrete: sem status bruto",
+   true
+  ],
+  [
+   "login/desktop",
+   "link: confirmar presença",
+   true
+  ],
+  [
+   "login/desktop",
+   "link: cancelar com confirmação",
+   true
+  ],
+  [
+   "login/desktop",
+   "link: tela passa a indicar cancelamento",
+   true
+  ],
+  [
+   "login/desktop",
+   "link inválido: mensagem clara",
+   true
+  ]
+ ]
+}

@@ -71,13 +71,13 @@ A senha é o nome de usuário seguido de `123`: `gerente`, `recepcao`, `acs`, `p
 
 ## Uso por perfil
 
-**Recepção** — *Recepção*: agenda do dia, agendar, cancelar, registrar presença ou falta. *Pacientes*: buscar por nome, CPF ou CNS e cadastrar. *Tarefas*: resolver ligações, remarcações e perguntas. **Tarefas "URGENTE" aparecem primeiro: ligue imediatamente.** *Lista de espera*: registrar interesse e responder ofertas.
+**Recepção** — *Agenda do dia*: resumo do dia, agendar (com busca de paciente), cancelar, remarcar, registrar presença ou falta. *Pacientes*: buscar por nome, CPF ou CNS e cadastrar. *Tarefas*: resolver ligações, remarcações e perguntas. **Tarefas "URGENTE" aparecem primeiro: ligue imediatamente.** *Lista de espera*: registrar interesse e responder ofertas.
 
-**Gerente** — tudo o que a recepção faz, mais *Painel* (absenteísmo, confirmações, vagas oferecidas, aceitas e reaproveitadas, indicadores da IA, faltas por região) e *Cadastros* (profissionais e agendas). *Lembretes e IA* gera prévias e permite simular respostas.
+**Gerente** — tudo o que a recepção faz, mais *Indicadores* (tela inicial; comparecimento, absenteísmo, confirmações, vagas oferecidas, aceitas e reaproveitadas, indicadores da IA, faltas por região) e *Cadastros* (profissionais e agendas). *Lembretes* gera prévias e permite simular respostas.
 
 **Paciente** — ver, confirmar, cancelar e remarcar as próprias consultas; entrar na lista de espera; perguntar ao assistente. O assistente não faz avaliação clínica.
 
-**Inteligência Artificial (gerente)** — estado do AI Core, disponibilidade do modelo, modo, contagens, tempos, falhas, fallback, bloqueios, orientações humanas, versões de prompts e avaliações internas. A seção de ferramentas mostra sete contratos, perfis, gates pendentes, chamadas, origem simulada/real, média/P95 e erros. A consulta administrativa usa o mesmo assistente para indicadores agregados, conhecimento e vagas autorizados. As métricas pertencem ao processo e reiniciam com a aplicação; a origem simulada fica identificada. Não há configuração de modelo ou liberação de ferramentas pela tela.
+**IA (técnico) (gerente)** — aba secundária para a equipe técnica; o gerente faz perguntas administrativas na tela *Indicadores*. Estado do AI Core, disponibilidade do modelo, modo, contagens, tempos, falhas, fallback, bloqueios, orientações humanas, versões de prompts e avaliações internas. A seção de ferramentas mostra sete contratos, perfis, gates pendentes, chamadas, origem simulada/real, média/P95 e erros. A consulta administrativa usa o mesmo assistente para indicadores agregados, conhecimento e vagas autorizados. As métricas pertencem ao processo e reiniciam com a aplicação; a origem simulada fica identificada. Não há configuração de modelo ou liberação de ferramentas pela tela.
 
 **Antecipação** — uma consulta marcada pode coexistir com interesse na lista. Ao aceitar uma vaga anterior do mesmo tipo, o sistema substitui uma única consulta equivalente posterior. A tela pede confirmação; se falhar, a anterior permanece. Mais de uma consulta equivalente exige ajuda da recepção.
 
