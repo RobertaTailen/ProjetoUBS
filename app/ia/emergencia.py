@@ -13,7 +13,6 @@ Canais conferidos em páginas oficiais em 10/12/2026:
 import re
 from functools import lru_cache
 
-from sklearn.feature_extraction.text import TfidfVectorizer
 
 from .guarda import preparar
 from .classificador import carregar_exemplos
@@ -53,6 +52,7 @@ EXEMPLOS = {
 
 @lru_cache(maxsize=1)
 def _referencias():
+    from sklearn.feature_extraction.text import TfidfVectorizer
     rotulos = [c for c, frases in EXEMPLOS.items() for _ in frases]
     risco = [f for frases in EXEMPLOS.values() for f in frases]
     comuns = carregar_exemplos()[0]        # confirmar, cancelar, remarcar e dúvidas: o que NÃO é risco

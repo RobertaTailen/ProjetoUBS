@@ -7,12 +7,12 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Callable
-from sklearn.feature_extraction.text import TfidfVectorizer
 from .. import regras as R
 from .classificador import normalizar, interpretar
 
 @lru_cache(maxsize=1)
 def base():
+    from sklearn.feature_extraction.text import TfidfVectorizer
     dados=json.loads((Path(__file__).resolve().parents[2]/'knowledge'/'faq.json').read_text(encoding='utf-8'))
     vet=TfidfVectorizer(preprocessor=normalizar,ngram_range=(1,2))
     mat=vet.fit_transform([d['perguntas'] for d in dados])

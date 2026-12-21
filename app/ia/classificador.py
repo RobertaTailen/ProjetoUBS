@@ -13,9 +13,6 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
 
 DADOS = Path(__file__).resolve().parents[2] / "ml" / "intencoes.csv"
 VERSAO = "intencao-v2"
@@ -39,6 +36,10 @@ def carregar_exemplos(caminho: Path = DADOS) -> tuple[list[str], list[str]]:
 
 
 def novo_modelo():
+    # Normalização e guardrails não precisam carregar a pilha estatística.
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
     return make_pipeline(
         TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True, preprocessor=normalizar),
         LogisticRegression(C=10, max_iter=3000, class_weight="balanced"),
