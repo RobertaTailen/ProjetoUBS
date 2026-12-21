@@ -5,234 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EloSaúde — UBS Fátima</title>
 <link rel="icon" type="image/svg+xml" href="/static/elosaude.svg">
+<link rel="stylesheet" href="/static/elosaude.css">
 <style>
-  :root {
-    --verde: #0b6e4f;
-    --verde-escuro: #084b39;
-    --verde-claro: #e8f4ef;
-    --texto: #1d2b25;
-    --cinza: #65736d;
-    --borda: #e0e8e4;
-    --alerta: #a45a08;
-    --erro: #b42318;
-    --fundo: #f4f7f5;
-    --sombra: 0 12px 32px rgba(20, 54, 40, .07);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: radial-gradient(ellipse at top, #edf5f1 0, var(--fundo) 48rem);
-    color: var(--texto);
-  }
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    padding: 13px max(20px, calc((100vw - 1180px) / 2));
-    color: #fff;
-    background: linear-gradient(110deg, var(--verde-escuro), var(--verde));
-    box-shadow: 0 3px 14px rgba(7, 52, 37, .16);
-  }
-  header h1 { display: flex; align-items: center; gap: 12px; flex: 1; margin: 0; font-size: 19px; letter-spacing: -.025em; }
-  .brand-logo { display: block; width: 38px; height: 38px; flex: 0 0 38px; }
-  header small { opacity: .84; font-size: 13px; font-weight: 400; letter-spacing: 0; }
-  header a { color: #fff; font-size: 13px; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 3px; }
-  header a:hover { text-decoration-color: #fff; }
-  nav {
-    display: flex;
-    gap: 6px;
-    padding: 8px max(12px, calc((100vw - 1180px) / 2));
-    overflow-x: auto;
-    border-bottom: 1px solid var(--borda);
-    background: rgba(255,255,255,.94);
-    scrollbar-width: thin;
-  }
-  nav button {
-    flex: 0 0 auto;
-    padding: 10px 14px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--cinza);
-    font-size: 14px;
-    font-weight: 550;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background .16s ease, color .16s ease;
-  }
-  nav button:hover { background: #f1f6f3; color: var(--verde-escuro); }
-  nav button.ativo { background: var(--verde-claro); color: var(--verde-escuro); font-weight: 700; }
-  main { width: min(1180px, 100%); margin: 0 auto; padding: 28px 24px 64px; }
-  section { display: none; }
-  section.ativo { display: block; }
-  .card {
-    margin-bottom: 18px;
-    padding: 22px;
-    overflow-x: auto;
-    border: 1px solid var(--borda);
-    border-radius: 15px;
-    background: #fff;
-    box-shadow: var(--sombra);
-  }
-  .card h2 { margin: 0 0 16px; font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
-  .linha { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
-  label { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: #47574f; font-size: 13px; font-weight: 600; }
-  .linha > label { flex: 1 1 150px; }
-  input, select {
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    padding: 9px 11px;
-    border: 1px solid #d5e0da;
-    border-radius: 9px;
-    background: #fff;
-    color: var(--texto);
-    font: inherit;
-    font-size: 14px;
-    transition: border-color .15s ease, box-shadow .15s ease;
-  }
-  input:focus, select:focus { border-color: var(--verde); outline: 0; box-shadow: 0 0 0 3px rgba(11,110,79,.12); }
-  button.btn {
-    min-height: 40px;
-    padding: 9px 15px;
-    border: 1px solid var(--verde);
-    border-radius: 9px;
-    background: var(--verde);
-    color: #fff;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 650;
-    cursor: pointer;
-    transition: background .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-  }
-  button.btn:hover { transform: translateY(-1px); border-color: var(--verde-escuro); background: var(--verde-escuro); box-shadow: 0 4px 12px rgba(11,110,79,.16); }
-  button.btn:focus-visible, nav button:focus-visible, a:focus-visible { outline: 3px solid #d69a24; outline-offset: 2px; }
-  button.sec { border-color: #cbd9d1; background: #fff; color: var(--verde-escuro); }
-  button.sec:hover { border-color: #9eb8aa; background: #f6faf8; }
-  button.perigo { border-color: #edc7c3; background: #fff; color: var(--erro); }
-  button.perigo:hover { border-color: var(--erro); background: #fff7f6; }
-  button.pequeno { min-height: 32px; padding: 5px 10px; font-size: 12px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 11px 10px; border-bottom: 1px solid #edf1ee; text-align: left; vertical-align: middle; }
-  th { background: #f8faf9; color: var(--cinza); font-size: 11px; font-weight: 700; letter-spacing: .055em; text-transform: uppercase; }
-  tr:last-child td { border-bottom: 0; }
-  .badge { display: inline-block; padding: 4px 9px; border-radius: 99px; background: #eef1f3; color: var(--cinza); font-size: 11px; font-weight: 700; white-space: nowrap; }
-  .AGENDADA { background: #f0f3f2; color: #59665f; }
-  .CONFIRMADA { background: var(--verde-claro); color: var(--verde-escuro); }
-  .COMPARECEU { background: #eaf1ff; color: #2454a6; }
-  .FALTOU { background: #fff0ee; color: var(--erro); }
-  .CANCELADA { background: #f3f4f6; color: #5b625e; text-decoration: line-through; }
-  tr.pendente td { background: #fff9eb; }
-  tr.urgente td { background: #fff0ee; border-bottom-color: #edc7c3; }
-  .emergencia { margin: 12px auto; max-width: 1132px; padding: 12px 16px; border: 1px solid #edc7c3; border-radius: 10px; background: #fff7f6; font-size: 14px; line-height: 1.6; }
-  .emergencia a { color: #8f2118; font-weight: 700; }
+  .kpis.compacto { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .kpis.compacto .kpi b { font-size: 26px; }
+  .tela-central { text-align: left; }
+  .tela-central .rapido { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+  .tela-central .data-grande { margin: 4px 0; font-size: 26px; font-weight: 750; text-align: center; }
+  .tela-central p { text-align: center; }
+  .tela-central label, .tela-central .alerta { text-align: left; }
+  .periodos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  main > section { display: none; }
+  main > section.ativo { display: block; }
+  .so-mobile { display: none; }
   .ia-detalhes { overflow-wrap: anywhere; }
-  .aviso { color: var(--alerta); font-size: 12px; font-weight: 650; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-  .kpi { padding: 18px; border: 1px solid var(--borda); border-radius: 14px; background: #fff; box-shadow: 0 6px 20px rgba(20,54,40,.045); }
-  .kpi b { display: block; color: var(--verde); font-size: 30px; letter-spacing: -.04em; }
-  .kpi span { color: var(--cinza); font-size: 13px; }
-  .msg { margin: 10px 0; padding: 14px; border: 1px solid #d9eae1; border-left: 4px solid var(--verde); border-radius: 10px; background: #f4faf7; font-size: 14px; }
-  .msg a { word-break: break-all; }
-  #toast {
-    position: fixed;
-    z-index: 10;
-    bottom: 22px;
-    left: 50%;
-    display: none;
-    max-width: min(560px, 90vw);
-    padding: 12px 18px;
-    transform: translateX(-50%);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 11px;
-    background: #20352b;
-    box-shadow: 0 10px 30px rgba(0,0,0,.2);
-    color: #fff;
-    font-size: 14px;
-  }
-  #toast.erro { background: var(--erro); }
-  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #carregando { position: fixed; z-index: 11; top: 8px; right: 8px; padding: 6px 12px; border-radius: 8px; background: #20352b; color: #fff; font-size: 13px; }
-  .vazio { padding: 5px 0; color: var(--cinza); font-size: 14px; line-height: 1.55; }
-  .paciente-tela { max-width: 460px; margin: clamp(30px, 7vh, 68px) auto 40px; text-align: center; }
-  .paciente-tela .card { padding: clamp(24px, 5vw, 40px); }
-  .paciente-tela h2 { margin-bottom: 24px; font-size: 23px; letter-spacing: -.025em; }
-  .paciente-tela .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
-  .paciente-tela button.btn { min-height: 46px; padding: 12px 20px; font-size: 15px; }
-  .paciente-tela .vazio { margin-top: 20px; }
-  .rodape { margin-top: 26px; color: var(--cinza); font-size: 12px; line-height: 1.5; text-align: center; }
-  dialog { width: min(520px, calc(100vw - 28px)); padding: 24px; border: 1px solid var(--borda); border-radius: 15px; box-shadow: 0 24px 70px rgba(0,0,0,.2); }
-  dialog::backdrop { background: rgba(13,35,26,.42); backdrop-filter: blur(2px); }
-  body.modo-paciente nav, body.modo-paciente header label, body.modo-paciente header button,
-  body.modo-paciente header a, body.modo-paciente header small { display: none; }
-  @media (max-width: 640px) {
-    header { padding: 12px 16px; }
-    header h1 { flex-basis: 100%; font-size: 17px; }
-    header small { display: none; }
-    header #quem { flex: 1; }
-    main { padding: 20px 14px 44px; }
-    .card { padding: 17px; border-radius: 12px; }
-    .linha > label { flex-basis: 100%; }
-    .linha > button { flex: 1 1 auto; }
-    /* AU-24: cada linha vira um bloco, para as ações não saírem da tela */
-    table, tbody, tr, td { display: block; width: 100%; }
-    tr:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    tr { padding: 8px 0; border-bottom: 1px solid var(--borda); }
-    td { padding: 4px 0; border: 0; }
-    td[data-rotulo]::before { content: attr(data-rotulo) ": "; color: var(--cinza); font-weight: 700; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-  }
+  .resposta-ia { white-space: pre-wrap; }
+  body.modo-simples nav.abas, body.modo-simples .topo .quem, body.modo-simples .topo .btn { display: none; }
+  .acoes-linha { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 640px) { .so-mobile { display: block; } }
 </style>
 </head>
 <body>
-<header>
-  <h1><img class="brand-logo" src="/static/elosaude.svg" alt="" aria-hidden="true"><span>EloSaúde</span><small>· UBS Fátima · Viçosa/MG · ambiente local de testes</small></h1>
-  <span id="quem" style="font-size:14px"></span>
+<header class="topo">
+  <h1 class="marca"><img src="/static/elosaude.svg" alt="" aria-hidden="true"><span>EloSaúde</span><small>· UBS Fátima · Viçosa/MG</small></h1>
+  <span id="quem" class="quem"></span>
   <button class="btn sec pequeno" id="btnSair" onclick="sair()" style="display:none">Sair</button>
-  <a href="/docs" target="_blank" style="color:#fff;font-size:13px">API (OpenAPI)</a>
 </header>
-<aside class="emergencia" aria-label="Canais de emergência">Em emergência, ligue <a href="tel:192">192 — SAMU</a>. Para apoio emocional, <a href="tel:188">188 — CVV</a>. O EloSaúde não faz triagem e a fila de mensagens não é monitorada continuamente.</aside>
-<nav id="abas">
-  <button data-aba="recepcao" class="ativo">Recepção</button>
+<aside class="emergencia" aria-label="Canais de emergência">Emergência? Ligue <a href="tel:192">192 (SAMU)</a> · Apoio emocional: <a href="tel:188">188 (CVV)</a>. <span class="longo">O EloSaúde não faz triagem e a fila de mensagens não é monitorada continuamente.</span></aside>
+<nav class="abas" id="abas" aria-label="Seções">
+  <button data-aba="painel">Indicadores</button>
+  <button data-aba="recepcao">Agenda do dia</button>
   <button data-aba="tarefas">Tarefas <span id="contTarefas" class="badge" style="display:none"></span></button>
-  <button data-aba="lembretes">Lembretes e IA</button>
   <button data-aba="espera">Lista de espera</button>
   <button data-aba="pacientes">Pacientes</button>
-  <button data-aba="painel">Painel</button>
+  <button data-aba="lembretes">Lembretes</button>
   <button data-aba="cadastros">Cadastros</button>
-  <button data-aba="inteligencia">Inteligência Artificial</button>
   <button data-aba="busca">Busca ativa</button>
+  <button data-aba="inteligencia">IA (técnico)</button>
 </nav>
 
-<main><dialog id="dlgRemarca"><h2>Remarcar consulta</h2><label>Nova data<input id="rData" type="date"></label><button class="btn" onclick="buscarRemarcaEquipe()">Buscar horários</button><div id="rVagas"></div><button class="btn sec" onclick="$('dlgRemarca').close()">Voltar</button></dialog>
+<main>
+  <dialog id="dlgRemarca" aria-labelledby="rTitulo">
+    <h2 id="rTitulo">Remarcar consulta</h2>
+    <p id="rInfo"></p>
+    <div class="linha"><label>Nova data<input id="rData" type="date"></label><button class="btn" onclick="buscarRemarcaEquipe()">Buscar horários</button></div>
+    <div id="rVagas" class="acoes" style="margin:14px 0"></div>
+    <div class="acoes"><button class="btn sec" onclick="$('dlgRemarca').close()">Voltar</button></div>
+  </dialog>
+
   <!-- ===== Login ===== -->
   <section id="login">
-    <div class="paciente-tela"><div class="card">
+    <div class="tela-central"><div class="card">
       <h2>Entrar no EloSaúde</h2>
-      <div style="display:flex;flex-direction:column;gap:12px;text-align:left">
-        <label>Usuário <input id="lUser" autocomplete="username"></label>
-        <label>Senha <input id="lSenha" type="password" autocomplete="current-password"
-               onkeydown="if(event.key==='Enter')entrar()"></label>
-        <button class="btn" onclick="entrar()">Entrar</button>
-      </div>
-      <p class="vazio" style="margin-top:16px">Somente na demonstração local (AGENDAUBS_DEMO=1): gerente/gerente123, recepcao/recepcao123, acs/acs123, paciente/paciente123, profissional/profissional123</p>
+      <form onsubmit="event.preventDefault();entrar()" style="display:flex;flex-direction:column;gap:14px">
+        <label>Usuário <input id="lUser" autocomplete="username" autocapitalize="none" required></label>
+        <label>Senha <input id="lSenha" type="password" autocomplete="current-password" required></label>
+        <label style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="verSenha" style="width:22px;min-height:22px" onchange="$('lSenha').type=this.checked?'text':'password'"> Mostrar senha</label>
+        <p id="loginErro" class="alerta erro" role="alert" hidden></p>
+        <button class="btn grande" type="submit">Entrar</button>
+      </form>
+      <details class="recolhe" style="margin-top:18px"><summary>Acesso de demonstração (dados fictícios)</summary>
+        <div class="corpo"><p class="vazio">Escolha um perfil para entrar sem digitar. Disponível somente no ambiente local de demonstração.</p>
+          <div class="rapido">
+            <button class="btn sec" type="button" onclick="entrarDemo('paciente','paciente123')">Paciente</button>
+            <button class="btn sec" type="button" onclick="entrarDemo('recepcao','recepcao123')">Recepção</button>
+            <button class="btn sec" type="button" onclick="entrarDemo('profissional','profissional123')">Profissional</button>
+            <button class="btn sec" type="button" onclick="entrarDemo('acs','acs123')">Agente comunitário</button>
+            <button class="btn sec" type="button" onclick="entrarDemo('gerente','gerente123')">Gestor</button>
+          </div></div></details>
     </div></div>
   </section>
 
-  <!-- ===== Tarefas da recepção ===== -->
+  <!-- ===== Indicadores (gestor) ===== -->
+  <section id="painel">
+    <div class="card">
+      <div class="linha"><label>De <input type="date" id="pIni"></label><label>Até <input type="date" id="pFim"></label>
+        <button class="btn" onclick="carregarPainel()">Atualizar</button></div>
+      <div class="periodos" role="group" aria-label="Períodos rápidos">
+        <button class="btn sec pequeno" onclick="periodo(7)">Últimos 7 dias</button>
+        <button class="btn sec pequeno" onclick="periodo(30)">Últimos 30 dias</button>
+        <button class="btn sec pequeno" onclick="periodo(0)">Este mês</button>
+      </div>
+    </div>
+    <div id="atencao" aria-live="polite"></div>
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+    <p id="notaIndicadores" class="vazio"></p>
+    <div class="card" style="margin-top:12px"><h2>Faltas por profissional</h2><div id="porProf"></div></div>
+    <div class="card"><h2>Pergunte ao assistente</h2>
+      <p class="vazio">O assistente consulta somente os indicadores e a base institucional. Ele não altera a agenda: mudanças são feitas nas telas do sistema.</p>
+      <div class="acoes" style="margin-bottom:12px" id="sugestoesGestor">
+        <button class="btn sec pequeno" type="button" data-q="Qual foi a taxa de faltas neste mês?">Taxa de faltas do mês</button>
+        <button class="btn sec pequeno" type="button" data-q="Indicadores deste mês?">Indicadores do mês</button>
+        <button class="btn sec pequeno" type="button" data-q="Como funciona a lista de espera?">Como funciona a lista de espera</button></div>
+      <form onsubmit="event.preventDefault();consultarAssistenteIA()">
+        <label for="toolsPergunta">Sua pergunta</label>
+        <div class="linha" style="margin-top:6px"><input id="toolsPergunta" maxlength="500" placeholder="Ex.: Qual foi a taxa de faltas neste mês?" style="flex:1 1 260px">
+          <button id="toolsEnviar" class="btn" type="submit">Perguntar</button></div>
+      </form>
+      <div id="toolsResposta" class="resposta-ia" role="status" aria-live="polite" style="margin-top:12px"></div>
+    </div>
+    <details class="recolhe"><summary>Faltosos por região (apoio à busca ativa)</summary><div class="corpo" id="faltosos"></div></details>
+  </section>
+
+  <!-- ===== Agenda do dia (recepção) ===== -->
+  <section id="recepcao">
+    <div class="card">
+      <h2>Agendar consulta</h2>
+      <div class="linha">
+        <label>Data <input type="date" id="vData"></label>
+        <label>Atendimento
+          <select id="vTipo"><option value="">Todos</option><option value="medico">Médico</option>
+            <option value="enfermeiro">Enfermeiro</option><option value="dentista">Dentista</option></select>
+        </label>
+        <label>Buscar paciente <input id="vBusca" type="search" placeholder="Nome ou CNS" autocomplete="off"></label>
+        <label>Paciente <select id="vPaciente"></select></label>
+        <label>Canal <select id="vCanal"><option value="recepcao">Recepção</option><option value="remoto">Remoto (app/WhatsApp)</option></select></label>
+        <button class="btn" onclick="buscarVagas()">Ver vagas livres</button>
+      </div>
+      <p id="vContagem" class="vazio"></p>
+      <div id="vagas" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>Consultas do dia</h2>
+      <div class="linha"><label>Data <input type="date" id="cData"></label>
+        <button class="btn sec" onclick="irDia(0)">Hoje</button><button class="btn sec" onclick="irDia(1)">Amanhã</button>
+        <button class="btn sec" onclick="carregarConsultas()">Atualizar</button></div>
+      <div id="resumoDia" class="kpis compacto" style="margin-top:14px" aria-live="polite"></div>
+      <p class="vazio">Linhas em amarelo: consulta sem confirmação nas próximas 12 horas. Entre em contato com o paciente.</p>
+      <div id="consultas"></div>
+    </div>
+  </section>
+
+  <!-- ===== Tarefas ===== -->
   <section id="tarefas">
     <div class="card">
       <h2>Fila da recepção</h2>
       <p class="vazio">Esta fila não é monitorada continuamente. Tarefas urgentes aparecem primeiro e precisam de contato humano; o sistema não aciona socorro.</p>
-      <p id="urgencias" class="emergencia" role="status" hidden></p>
+      <p id="urgencias" class="alerta erro" role="status" hidden></p>
       <div id="listaTarefas"></div>
     </div>
   </section>
@@ -243,32 +152,9 @@
       <div class="linha"><label>De <input type="date" id="bIni"></label><label>Até <input type="date" id="bFim"></label>
         <button class="btn" onclick="carregarBusca()">Atualizar</button></div>
     </div>
-    <div class="card"><h2>Faltosos por região/bairro</h2><div id="buscaFaltosos"></div></div>
-  </section>
-
-  <!-- ===== Recepção ===== -->
-  <section id="recepcao" class="ativo">
-    <div class="card">
-      <h2>Agendar consulta</h2>
-      <div class="linha">
-        <label>Data <input type="date" id="vData"></label>
-        <label>Profissional
-          <select id="vTipo"><option value="">Todos</option><option value="medico">Médico</option>
-            <option value="enfermeiro">Enfermeiro</option><option value="dentista">Dentista</option></select>
-        </label>
-        <label>Paciente <select id="vPaciente"></select></label>
-        <label>Canal <select id="vCanal"><option value="recepcao">Recepção</option><option value="remoto">Remoto (app/WhatsApp)</option></select></label>
-        <button class="btn" onclick="buscarVagas()">Ver vagas livres</button>
-      </div>
-      <div id="vagas" style="margin-top:12px"></div>
-    </div>
-    <div class="card">
-      <h2>Consultas do dia</h2>
-      <div class="linha"><label>Data <input type="date" id="cData"></label>
-        <button class="btn sec" onclick="carregarConsultas()">Atualizar</button></div>
-      <p class="vazio">Linhas em destaque: consulta sem confirmação nas próximas 12 horas. Entre em contato com o paciente.</p>
-      <div id="consultas"></div>
-    </div>
+    <div class="card"><h2>Pacientes com faltas, por região</h2>
+      <p class="vazio">Quem mais faltou aparece primeiro. Por privacidade o telefone aparece parcialmente, e só são exibidas as regiões sob sua responsabilidade.</p>
+      <div id="buscaFaltosos"></div></div>
   </section>
 
   <!-- ===== Lembretes ===== -->
@@ -286,8 +172,9 @@
     <div class="card">
       <h2>Entrar na lista de espera</h2>
       <div class="linha">
+        <label>Buscar paciente <input id="lBusca" type="search" placeholder="Nome ou CNS" autocomplete="off"></label>
         <label>Paciente <select id="lPaciente"></select></label>
-        <label>Profissional <select id="lTipo"><option value="medico">Médico</option><option value="enfermeiro">Enfermeiro</option><option value="dentista">Dentista</option></select></label>
+        <label>Atendimento <select id="lTipo"><option value="medico">Médico</option><option value="enfermeiro">Enfermeiro</option><option value="dentista">Dentista</option></select></label>
         <label>Prioridade <select id="lPrio"><option value="1">1 — alta</option><option value="2">2 — média</option><option value="3" selected>3 — normal</option></select></label>
         <button class="btn" onclick="entrarLista()">Adicionar</button>
       </div>
@@ -299,33 +186,20 @@
     </div>
   </section>
 
-  <!-- ===== Painel ===== -->
-  <section id="painel">
-    <div class="card">
-      <div class="linha">
-        <label>De <input type="date" id="pIni"></label>
-        <label>Até <input type="date" id="pFim"></label>
-        <button class="btn" onclick="carregarPainel()">Atualizar</button>
-      </div>
-    </div>
-    <div class="kpis" id="kpis"></div>
-    <div class="card" style="margin-top:16px"><h2>Absenteísmo por profissional</h2><div id="porProf"></div></div>
-    <div class="card"><h2>Faltosos por região/bairro (busca ativa dos ACS)</h2><div id="faltosos"></div></div>
-  </section>
-
+  <!-- ===== IA (técnico): informações para a equipe de avaliação/TI ===== -->
   <section id="inteligencia" aria-labelledby="tituloIA">
     <div class="card ia-detalhes">
-      <h2 id="tituloIA">Inteligência Artificial</h2>
-      <p class="vazio">Acompanhamento administrativo. A IA orienta e não executa operações na agenda.</p>
+      <h2 id="tituloIA">Inteligência artificial — informações técnicas</h2>
+      <p class="vazio">Esta área é para a equipe técnica e de avaliação. O uso diário do sistema não depende dela. A IA apenas orienta e não executa operações na agenda.</p>
       <button class="btn" onclick="carregarIA()">Atualizar informações</button>
       <p id="iaEstado" role="status">Selecione esta aba para consultar o AI Core.</p>
       <p id="iaModelo"></p>
       <p id="iaEscopo" class="vazio"></p>
     </div>
     <div class="kpis" id="iaKpis" aria-live="polite"></div>
-    <div class="card ia-detalhes" style="margin-top:16px"><h2>Prompts versionados</h2><div id="iaPrompts"></div></div>
-    <div class="card ia-detalhes"><h2>Avaliações</h2><div id="iaAvaliacoes"></div></div>
-    <div class="card ia-detalhes"><h2>Ferramentas de leitura</h2>
+    <details class="recolhe ia-detalhes"><summary>Prompts versionados</summary><div class="corpo" id="iaPrompts"></div></details>
+    <details class="recolhe ia-detalhes"><summary>Avaliações</summary><div class="corpo" id="iaAvaliacoes"></div></details>
+    <details class="recolhe ia-detalhes"><summary>Ferramentas, roteamento, agentes e MCP</summary><div class="corpo">
       <p id="toolsEstado" role="status">Aguardando consulta.</p>
       <p id="toolsGates" class="vazio"></p><div class="kpis" id="toolsKpis"></div>
       <div id="toolsRegistro"></div><p id="toolsMais" class="vazio"></p>
@@ -343,18 +217,10 @@
       <h3>Integração MCP local</h3>
       <p id="mcpEstado" role="status"></p>
       <div id="mcpAvaliacao"></div>
-      <h3>Consulta administrativa</h3>
-      <p class="vazio">Modo restrito de avaliação. O assistente consulta somente os indicadores autorizados e a base institucional. Alterações são feitas pelos formulários convencionais.</p>
-      <form onsubmit="event.preventDefault();consultarAssistenteIA()">
-        <label for="toolsPergunta">Sua pergunta</label>
-        <input id="toolsPergunta" maxlength="500" placeholder="Qual foi a taxa de faltas neste mês?">
-        <button id="toolsEnviar" class="btn" type="submit">Consultar</button>
-      </form>
-      <div id="toolsResposta" role="status" aria-live="polite"></div>
-    </div>
+    </div></details>
   </section>
 
-  <!-- ===== Pacientes (recepção e gerência) ===== -->
+  <!-- ===== Pacientes ===== -->
   <section id="pacientes">
     <div class="card">
       <h2>Buscar paciente</h2>
@@ -388,7 +254,7 @@
         <label>Data <input type="date" id="aData"></label>
         <label>Início <input type="time" id="aIni" value="08:00"></label>
         <label>Fim <input type="time" id="aFim" value="12:00"></label>
-        <label>Duração (min) <input type="number" id="aDur" value="20" min="10" max="120" style="min-width:80px"></label>
+        <label>Duração (min) <input type="number" id="aDur" value="20" min="10" max="120"></label>
         <button class="btn" onclick="abrirAgenda()">Gerar vagas</button>
       </div>
     </div>
@@ -402,46 +268,49 @@
     </div>
   </section>
 
-  <!-- ===== Tela do paciente (link do lembrete) ===== -->
+  <!-- ===== Link do lembrete (paciente, sem login) ===== -->
   <section id="confirmar">
-    <div class="paciente-tela"><div class="card" id="telaPaciente"></div>
-      <p class="rodape">Ambiente local de testes · não homologado para atendimento real · dados fictícios</p></div>
+    <div class="tela-central"><div class="card" id="telaPaciente"></div></div>
   </section>
 </main>
+<p class="rodape"><span class="so-mobile">O EloSaúde não faz triagem e a fila de mensagens não é monitorada continuamente.<br></span>Ambiente local de testes · não homologado · dados fictícios<span id="linkApi" hidden> · <a href="/docs" target="_blank" rel="noopener">Documentação técnica (API)</a></span></p>
 <div id="carregando" role="status" hidden>Carregando…</div>
-<div id="toast" role="status" aria-live="polite"></div>
 
+<script src="/static/elosaude.js"></script>
 <script>
 const API = "/api/v1";
-const $ = id => document.getElementById(id);
-const hoje = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const somaDias = (d, n) => { const x = new Date(d + "T12:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const { $, esc, badge, TIPOS: nomeTipo, hojeISO: hoje, somaDias, confirmar, vazio, carregando } = ES;
 const fmtHora = s => s.slice(11, 16);
 const fmtDataHora = s => `${s.slice(8, 10)}/${s.slice(5, 7)} ${s.slice(11, 16)}`;
-const nomeTipo = { medico: "Médico", enfermeiro: "Enfermeiro", dentista: "Dentista" };
 const pct = v => v === null || v === undefined ? "—" : `${String(v).replace(".", ",")}%`;
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-function toast(texto, erro = false) {
-  const t = $("toast"); t.textContent = texto; t.className = erro ? "erro" : ""; t.style.display = "block";
-  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 4500);
-}
+const toast = (texto, erro = false) => ES.toast(texto, erro ? "erro" : "sucesso");
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 let sessao = null;
 try { sessao = JSON.parse(sessionStorage.getItem("agendaubs") || "null"); } catch { sessao = null; }
-const ABAS = { recepcao: ["recepcao", "tarefas", "espera", "pacientes"], gerente: ["recepcao", "tarefas", "lembretes", "espera", "pacientes", "painel", "cadastros", "inteligencia"],
+const ABAS = { recepcao: ["recepcao", "tarefas", "espera", "pacientes"],
+               gerente: ["painel", "recepcao", "tarefas", "espera", "pacientes", "lembretes", "cadastros", "inteligencia"],
                acs: ["busca"], integracao: ["lembretes"] };
+const PERFIS = { recepcao: "Recepção", gerente: "Gestão", acs: "Agente comunitário", integracao: "Integração" };
 
-async function entrar() {
-  const r = await fetch(API + "/auth/login", { method: "POST", headers: { "Content-Type": "application/json" },
-                                              body: JSON.stringify({ login: $("lUser").value.trim(), senha: $("lSenha").value }) });
-  const d = await r.json();
-  if (!r.ok) return toast(d.detail ? `${d.title}: ${d.detail}` : "Não foi possível entrar", true);
+async function entrar(usuario, senha) {
+  const erro = $("loginErro"); erro.hidden = true;
+  let r, d;
+  try {
+    r = await fetch(API + "/auth/login", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ login: (usuario ?? $("lUser").value).trim(), senha: senha ?? $("lSenha").value }) });
+    d = await r.json().catch(() => ({}));
+  } catch { erro.textContent = "Sem conexão com o servidor. Verifique a rede e tente de novo."; erro.hidden = false; return; }
+  if (!r.ok) {
+    erro.textContent = r.status === 401 || r.status === 422 ? "Usuário ou senha incorretos. Confira os dados e tente de novo." : ES.mensagemErro(d, r.status);
+    erro.hidden = false; $("lSenha").focus(); return;
+  }
   sessao = d;
   try { sessionStorage.setItem("agendaubs", JSON.stringify(d)); } catch {}
   $("lSenha").value = "";
   iniciar();
 }
+const entrarDemo = (u, s) => entrar(u, s);
 function sair() { sessao = null; try { sessionStorage.removeItem("agendaubs"); } catch {} iniciar(); }
 
 let emAndamento = 0;
@@ -450,9 +319,7 @@ function ocupado(delta) {
   $("carregando").hidden = emAndamento === 0;
   document.querySelector("main").setAttribute("aria-busy", String(emAndamento > 0));
 }
-// erro de API já mostrado ao usuário não precisa estourar de novo; os demais continuam visíveis
 addEventListener("unhandledrejection", e => { if (e.reason?.avisado) e.preventDefault(); });
-// AU-28: randomUUID só existe em contexto seguro (https ou localhost)
 const novaChave = () => crypto.randomUUID ? crypto.randomUUID()
   : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
 
@@ -461,84 +328,105 @@ async function api(metodo, caminho, corpo, extras = {}) {
   if (botao) botao.disabled = true;
   ocupado(1);
   try { return await chamar(metodo, caminho, corpo, extras); }
-  catch (e) { if (e instanceof TypeError) { toast("Sem conexão com o servidor. Nada foi confirmado.", true); e.avisado = true; } throw e; }
+  catch (e) { if (e instanceof TypeError) { toast("Sem conexão com o servidor. Nada foi alterado.", true); e.avisado = true; } throw e; }
   finally { ocupado(-1); if (botao) botao.disabled = false; }
 }
-
 async function chamar(metodo, caminho, corpo, extras) {
   const headers = { ...(sessao ? { Authorization: "Bearer " + sessao.token } : {}), ...extras };
   if (corpo) headers["Content-Type"] = "application/json";
   const r = await fetch(API + caminho, { method: metodo, headers, body: corpo ? JSON.stringify(corpo) : undefined });
   const dados = await r.json().catch(() => ({}));
-  if (r.status === 401 && sessao) { sair(); toast("Sessão expirada. Entre de novo.", true); dados.avisado = true; throw dados; }
-  if (!r.ok) { toast(`${dados.title || "Erro"}: ${String(dados.detail || r.status).replaceAll("Value error, ", "")}`, true); dados.avisado = true; throw dados; }
+  if (r.status === 401 && sessao) { sair(); toast("Sua sessão expirou. Entre de novo.", true); dados.avisado = true; throw dados; }
+  if (!r.ok) { toast(ES.mensagemErro(dados, r.status), true); dados.avisado = true; throw dados; }
   return dados;
 }
 
 // ---- navegação
 document.querySelectorAll("#abas button").forEach(b => b.onclick = () => mostrar(b.dataset.aba));
 function mostrar(aba) {
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("ativo", s.id === aba));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("ativo", s.id === aba));
   document.querySelectorAll("#abas button").forEach(b => { b.classList.toggle("ativo", b.dataset.aba === aba);
     b.dataset.aba === aba ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
-  document.body.classList.toggle("modo-paciente", aba === "confirmar" || aba === "login");
+  document.body.classList.toggle("modo-simples", aba === "confirmar" || aba === "login");
   ({ recepcao: carregarConsultas, espera: carregarLista, painel: carregarPainel, tarefas: carregarTarefas,
      busca: carregarBusca, inteligencia: carregarIA }[aba] || (() => {}))();
 }
 
 // ---- dados de apoio
-async function carregarPacientes() {
-  const ps = await api("GET", "/pacientes?limit=200");
-  const opts = ps.map(p => `<option value="${p.id}">${esc(p.nome)} · CNS ${esc(p.cns || p.cpf)}</option>`).join("");
-  $("vPaciente").innerHTML = opts; $("lPaciente").innerHTML = opts;
+let PACIENTES = [];
+function opcoesPacientes(selectId, termo = "") {
+  const t = norm(termo).trim();
+  const lista = PACIENTES.filter(p => !t || norm(`${p.nome} ${p.cns || ""} ${p.cpf || ""}`).includes(t));
+  $(selectId).innerHTML = lista.length ? lista.map(p => `<option value="${p.id}">${esc(p.nome)} · ${esc(p.cns ? "CNS " + p.cns : "CPF " + p.cpf)}</option>`).join("")
+                                       : `<option value="">Nenhum paciente encontrado</option>`;
+  return lista.length;
 }
+async function carregarPacientes() {
+  PACIENTES = await api("GET", "/pacientes?limit=200");
+  opcoesPacientes("vPaciente"); opcoesPacientes("lPaciente");
+}
+$("vBusca").addEventListener("input", e => { const n = opcoesPacientes("vPaciente", e.target.value); $("vContagem").textContent = e.target.value ? `${n} paciente(s) encontrado(s).` : ""; });
+$("lBusca").addEventListener("input", e => opcoesPacientes("lPaciente", e.target.value));
 async function carregarProfissionais() {
   const ps = await api("GET", "/profissionais");
   $("aProf").innerHTML = ps.map(p => `<option value="${p.id}">${esc(p.nome)} (${nomeTipo[p.tipo]})</option>`).join("");
 }
 
-// ---- recepção
+// ---- agenda do dia
+let CONSULTAS = {};
 async function buscarVagas() {
   const tipo = $("vTipo").value;
   const vagas = await api("GET", `/vagas?data=${$("vData").value}${tipo ? "&tipo=" + tipo : ""}`);
-  $("vagas").innerHTML = vagas.length ? `<table><tr><th scope="col">Hora</th><th scope="col">Profissional</th><th scope="col"><span class="so-leitor">Ação</span></th></tr>${vagas.map(v =>
-    `<tr><td>${fmtHora(v.inicio)}</td><td>${esc(v.profissional)} · ${nomeTipo[v.tipo]}</td>
-     <td><button class="btn pequeno" onclick="agendar(${v.id})">Agendar</button></td></tr>`).join("")}</table>`
-    : `<p class="vazio">Nenhuma vaga livre nesta data.</p>`;
+  $("vagas").innerHTML = vagas.length ? `<p class="vazio">${vagas.length} horário(s) livre(s). Toque em um horário para agendar para o paciente selecionado.</p><div class="acoes">${vagas.map(v =>
+    `<button class="btn sec" style="flex-direction:column;gap:0;line-height:1.25" onclick="agendar(${v.id}, '${esc(fmtHora(v.inicio))}', '${esc(v.profissional)}')">${fmtHora(v.inicio)}<small style="font-weight:500">${esc(v.profissional)} · ${esc(nomeTipo[v.tipo])}</small></button>`).join("")}</div>`
+    : vazio("Nenhuma vaga livre nesta data. Tente outro dia ou a lista de espera.", "🔎");
 }
-async function agendar(vagaId) {
-  const c = await api("POST", "/consultas",
-    { vaga_id: vagaId, paciente_id: Number($("vPaciente").value), canal_origem: $("vCanal").value },
+async function agendar(vagaId, hora, prof) {
+  const sel = $("vPaciente");
+  if (!sel.value) return toast("Escolha o paciente antes de agendar.", true);
+  const nome = sel.options[sel.selectedIndex].text.split(" · ")[0];
+  if (!await confirmar({ titulo: "Agendar consulta?", texto: `${nome} · ${$("vData").value.split("-").reverse().join("/")} às ${hora} · ${prof}.`, ok: "Sim, agendar" })) return;
+  const c = await api("POST", "/consultas", { vaga_id: vagaId, paciente_id: Number(sel.value), canal_origem: $("vCanal").value },
     { "Idempotency-Key": novaChave() });
-  toast(`Consulta agendada para ${fmtDataHora(c.inicio)}. Lembretes programados.`);
+  toast(`Consulta de ${nome} agendada para ${fmtDataHora(c.inicio)}.`);
   $("cData").value = c.inicio.slice(0, 10);
   buscarVagas(); carregarConsultas();
 }
+function irDia(n) { $("cData").value = somaDias(hoje(), n); carregarConsultas(); }
 async function carregarConsultas() {
-  const cs = await api("GET", `/consultas?data=${$("cData").value}`);
-  $("consultas").innerHTML = cs.length ? `<table><tr><th scope="col">Hora</th><th scope="col">Paciente</th><th scope="col">Profissional</th><th scope="col">Status</th><th scope="col">Ações</th></tr>${cs.map(c => `
+  const cs = (await api("GET", `/consultas?data=${$("cData").value}`)).sort((a, b) => a.inicio.localeCompare(b.inicio));
+  CONSULTAS = Object.fromEntries(cs.map(c => [c.id, c]));
+  const ativas = cs.filter(c => ["AGENDADA", "CONFIRMADA"].includes(c.status));
+  const pend = cs.filter(c => c.pendente_confirmacao).length, comp = cs.filter(c => c.status === "COMPARECEU").length;
+  const faltas = cs.filter(c => c.status === "FALTOU").length, canc = cs.filter(c => c.status === "CANCELADA").length;
+  $("resumoDia").innerHTML = cs.length ? [[ativas.length, "Marcadas e a atender", ""], [pend, "Sem confirmação (ligar)", pend ? "atencao" : "bom"], [comp, "Já atendidas", ""], [faltas + canc, `Faltas (${faltas}) e canceladas (${canc})`, ""]]
+    .map(([v, t, cl]) => `<div class="kpi ${cl}"><b>${v}</b><span>${t}</span></div>`).join("") : "";
+  $("consultas").innerHTML = cs.length ? `<table><tr><th scope="col">Hora</th><th scope="col">Paciente</th><th scope="col">Profissional</th><th scope="col">Situação</th><th scope="col">Ações</th></tr>${cs.map(c => `
     <tr class="${c.pendente_confirmacao ? "pendente" : ""}">
-      <td>${fmtHora(c.inicio)}</td>
+      <td><strong>${fmtHora(c.inicio)}</strong></td>
       <td>${esc(c.paciente)}${c.origem_lista_espera ? ' <span class="badge">lista de espera</span>' : ""}
-        ${c.pendente_confirmacao ? '<br><span class="aviso">Sem confirmação: ligar</span>' : ""}</td>
+        ${c.pendente_confirmacao ? '<br><span class="aviso">Sem confirmação — ligar</span>' : ""}</td>
       <td>${esc(c.profissional)}</td>
-      <td><span class="badge ${c.status}">${c.status}</span></td>
-      <td>${["AGENDADA", "CONFIRMADA"].includes(c.status) ? `
+      <td>${badge(c.status)}</td>
+      <td>${["AGENDADA", "CONFIRMADA"].includes(c.status) ? `<div class="acoes-linha">
         <button class="btn pequeno" onclick="presenca(${c.id}, true)">Compareceu</button>
         <button class="btn sec pequeno" onclick="presenca(${c.id}, false)">Faltou</button>
-        <button class="btn perigo pequeno" onclick="cancelar(${c.id})">Cancelar</button>
         <button class="btn sec pequeno" onclick="remarcaEquipe(${c.id},0)">Remarcar</button>
-        <a href="#confirmar/${c.token}" style="font-size:12px">link do paciente</a>` : ""}</td>
-    </tr>`).join("")}</table>` : `<p class="vazio">Nenhuma consulta nesta data.</p>`;
+        <button class="btn perigo pequeno" onclick="cancelar(${c.id})">Cancelar</button>
+        <a class="btn sec pequeno" href="#confirmar/${esc(c.token)}">Link do paciente</a></div>` : ""}</td>
+    </tr>`).join("")}</table>` : vazio("Nenhuma consulta nesta data.");
 }
 async function presenca(id, compareceu) {
+  const c = CONSULTAS[id];
+  if (!compareceu && !await confirmar({ titulo: "Registrar falta?", texto: `${c.paciente} · ${fmtHora(c.inicio)} · ${c.profissional}. A falta entra nos indicadores.`, ok: "Sim, registrar falta", perigo: true })) return;
   await api("POST", `/consultas/${id}/presenca`, { compareceu });
-  toast(compareceu ? "Presença registrada." : "Falta registrada."); carregarConsultas();
+  toast(compareceu ? `Presença de ${c.paciente} registrada.` : `Falta de ${c.paciente} registrada.`); carregarConsultas();
 }
 async function cancelar(id) {
-  if (!confirm("Cancelar esta consulta e liberar a vaga?")) return;
+  const c = CONSULTAS[id];
+  if (!await confirmar({ titulo: "Cancelar esta consulta?", texto: `${c.paciente} · ${fmtDataHora(c.inicio)} · ${c.profissional}. A vaga será liberada e, se houver fila, oferecida ao próximo.`, ok: "Sim, cancelar", voltar: "Não, manter", perigo: true })) return;
   const r = await api("POST", `/consultas/${id}/cancelamento`);
-  toast(r.oferta_lista_espera ? `Vaga oferecida a ${r.oferta_lista_espera.paciente} (lista de espera).`
+  toast(r.oferta_lista_espera ? `Consulta cancelada. Vaga oferecida a ${r.oferta_lista_espera.paciente} (lista de espera).`
                               : "Consulta cancelada; vaga liberada.");
   carregarConsultas();
 }
@@ -556,10 +444,9 @@ async function processarLembretes() {
         <button class="btn pequeno" onclick="simularResposta(${e.lembrete_id}, '${e.telefone_completo}', ${e.consulta_id})">Enviar resposta</button></div>
       <div id="ia-${e.lembrete_id}"></div></div>`;
   });
-  $("enviados").innerHTML = (partes.join("") || `<p class="vazio">Nenhum lembrete vencido agora.</p>`) +
+  $("enviados").innerHTML = (partes.join("") || vazio("Nenhum lembrete vencido agora.", "🔔")) +
     (r.ofertas_expiradas ? `<p class="vazio">${r.ofertas_expiradas} oferta(s) da lista de espera expiraram e passaram ao próximo.</p>` : "");
 }
-
 const nomeAcao = { CONFIRMOU: "confirmou a consulta sozinha", CANCELOU: "cancelou e liberou a vaga sozinha",
   TAREFA_REMARCAR: "abriu tarefa de remarcação para a recepção", TAREFA_RESPONDER: "não teve certeza e passou para a recepção",
   PEDIR_CANCELAMENTO: "solicitou confirmação de cancelamento", URGENTE: "marcou como urgente para a recepção", AMBIGUA: "encaminhou à recepção por ambiguidade", SEM_CONSULTA: "não achou consulta e passou para a recepção" };
@@ -569,10 +456,9 @@ async function simularResposta(id, telefone, consulta_id) {
   const r = await api("POST", "/mensagens/recebidas", { telefone, texto, consulta_id });
   const p = r.interpretacao.probabilidades;
   const barras = Object.entries(p).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(" · ");
-  $("ia-" + id).innerHTML = `<div class="msg" style="background:#fff;border-left-color:#B5530F;margin-top:10px">
-    <b>IA:</b> entendeu <b>${esc(r.interpretacao.intencao_provavel)}</b> (${Math.round(r.interpretacao.confianca * 100)}% de confiança)
-    e ${nomeAcao[r.acao]}.<br><span class="vazio">${barras}</span><br>
-    <b>Resposta automática ao paciente:</b> ${esc(r.resposta_automatica)} ${r.acao === "PEDIR_CANCELAMENTO" ? `<a href="${esc(r.resposta_automatica.match(/#confirmar\/[\w-]+/)?.[0] || "#")}">Abrir confirmação</a>` : ""}</div>`;
+  $("ia-" + id).innerHTML = `<div class="alerta atencao"><b>O sistema entendeu:</b> ${esc(r.interpretacao.intencao_provavel)} e ${nomeAcao[r.acao]}.<br>
+    <b>Resposta automática ao paciente:</b> ${esc(r.resposta_automatica)} ${r.acao === "PEDIR_CANCELAMENTO" ? `<a href="${esc(r.resposta_automatica.match(/#confirmar\/[\w-]+/)?.[0] || "#")}">Abrir confirmação</a>` : ""}
+    <details style="margin-top:6px"><summary>Detalhes da interpretação (${Math.round(r.interpretacao.confianca * 100)}% de confiança)</summary><span class="vazio">${barras}</span></details></div>`;
 }
 
 // ---- tarefas da recepção
@@ -584,32 +470,45 @@ async function carregarTarefas() {
   $("urgencias").hidden = !urgentes;
   $("urgencias").textContent = `${urgentes} tarefa(s) urgente(s) aguardando contato humano. Verifique primeiro esses pedidos. Não há acionamento automático de socorro.`;
   $("listaTarefas").innerHTML = ts.length ? `<table><tr><th scope="col">Tarefa</th><th scope="col">Paciente</th><th scope="col">Consulta</th><th scope="col">Motivo</th><th scope="col">Resultado do contato</th></tr>${ts.map(t => `
-    <tr class="${t.tipo === "URGENTE" ? "urgente" : ""}"><td><span class="badge ${t.tipo === "LIGAR" || t.tipo === "URGENTE" ? "FALTOU" : "AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
+    <tr class="${t.tipo === "URGENTE" ? "urgente" : ""}"><td><span class="badge ${t.tipo === "LIGAR" || t.tipo === "URGENTE" ? "st-FALTOU" : "st-AGENDADA"}">${nomeTarefa[t.tipo]}</span></td>
       <td>${esc(t.paciente || "—")}<br><span class="vazio">${esc(t.telefone || "")}</span></td>
       <td>${t.inicio ? fmtDataHora(t.inicio) : "—"}</td>
       <td style="max-width:320px">${esc(t.motivo)}</td>
-      <td>${t.consulta_id ? `<button class="btn pequeno" onclick="concluirTarefa(${t.id},'confirmou')">Confirmou</button>
+      <td><div class="acoes-linha">${t.consulta_id ? `<button class="btn pequeno" onclick="concluirTarefa(${t.id},'confirmou')">Confirmou</button>
         <button class="btn perigo pequeno" onclick="concluirTarefa(${t.id},'cancelou')">Cancelou</button>` : ""}
         <button class="btn sec pequeno" onclick="${t.tipo === "REMARCAR" && t.consulta_id ? `remarcaEquipe(${t.consulta_id},${t.id})` : `concluirTarefa(${t.id},'${t.tipo === "LIGAR" ? "nao_atendeu" : "respondido"}')`}">
-          ${t.tipo === "REMARCAR" ? "Remarcado" : t.tipo === "LIGAR" ? "Não atendeu" : "Respondido"}</button></td></tr>`).join("")}</table>`
-    : `<p class="vazio">Nenhuma tarefa aberta. A IA e os lembretes estão dando conta.</p>`;
+          ${t.tipo === "REMARCAR" ? "Remarcado" : t.tipo === "LIGAR" ? "Não atendeu" : "Respondido"}</button></div></td></tr>`).join("")}</table>`
+    : vazio("Nenhuma tarefa aberta. Os lembretes e o atendimento automático estão dando conta.", "✅");
 }
 async function concluirTarefa(id, resultado) {
+  if (resultado === "cancelou" && !await confirmar({ titulo: "Cancelar a consulta?", texto: "O paciente informou que não vai. A vaga será liberada e, se houver fila, oferecida ao próximo.", ok: "Sim, cancelar", voltar: "Voltar", perigo: true })) return;
   const r = await api("POST", `/tarefas/${id}/conclusao`, { resultado });
   toast(r.oferta_lista_espera ? `Tarefa concluída. Vaga oferecida a ${r.oferta_lista_espera.paciente}.` : "Tarefa concluída.");
   carregarTarefas();
 }
 
-// ---- busca ativa (ACS)
+// ---- faltosos: agrupados por paciente dentro de cada região (busca ativa)
+function renderFaltosos(el, grupos, abrir) {
+  if (!grupos.length) { el.innerHTML = vazio("Nenhuma falta no período.", "👍"); return; }
+  const total = grupos.reduce((n, g) => n + g.faltosos.length, 0);
+  const blocos = grupos.map(g => {
+    const por = {};
+    for (const x of g.faltosos) { const p = por[x.paciente] ||= { paciente: x.paciente, telefone: x.telefone, datas: [], tipos: new Set() }; p.datas.push(x.data); p.tipos.add(nomeTipo[x.profissional]); }
+    const pessoas = Object.values(por).sort((a, b) => b.datas.length - a.datas.length || a.paciente.localeCompare(b.paciente));
+    return `<details class="recolhe" ${abrir ? "open" : ""}><summary>${esc(g.microarea)} · ${pessoas.length} paciente(s) · ${g.faltosos.length} falta(s)</summary><div class="corpo">
+      <table><tr><th scope="col">Paciente</th><th scope="col">Telefone</th><th scope="col">Faltas</th><th scope="col">Datas</th><th scope="col">Atendimento</th></tr>${pessoas.map(p =>
+        `<tr><td><strong>${esc(p.paciente)}</strong></td><td>${esc(p.telefone)}</td><td>${p.datas.length}${p.datas.length >= 3 ? ' <span class="badge st-FALTOU">acompanhar</span>' : ""}</td><td>${esc(p.datas.sort().map(d => d.slice(8, 10) + "/" + d.slice(5, 7)).join(", "))}</td><td>${esc([...p.tipos].join(", "))}</td></tr>`).join("")}</table></div></details>`;
+  });
+  el.innerHTML = `<p class="resumo" style="font-weight:650">${total} falta(s) em ${grupos.length} região(ões). Pacientes com 3 ou mais faltas estão marcados para acompanhamento.</p>${blocos.join("")}`;
+}
 async function carregarBusca() {
-  const f = await api("GET", `/faltosos?inicio=${$("bIni").value}&fim=${$("bFim").value}`);
-  $("buscaFaltosos").innerHTML = f.length ? f.map(g => `<p><b>Região/bairro: ${esc(g.microarea)}</b> · ${g.faltosos.length} falta(s)</p>
-    <table><tr><th scope="col">Paciente</th><th scope="col">Telefone</th><th scope="col">Data</th><th scope="col">Atendimento</th></tr>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
-    : `<p class="vazio">Nenhuma falta no período.</p>`;
+  $("buscaFaltosos").innerHTML = carregando();
+  renderFaltosos($("buscaFaltosos"), await api("GET", `/faltosos?inicio=${$("bIni").value}&fim=${$("bFim").value}`), true);
 }
 
 // ---- lista de espera
 async function entrarLista() {
+  if (!$("lPaciente").value) return toast("Escolha o paciente.", true);
   await api("POST", "/lista-espera", { paciente_id: Number($("lPaciente").value), tipo_profissional: $("lTipo").value,
                                        prioridade: Number($("lPrio").value) });
   toast("Paciente incluído na lista de espera."); carregarLista();
@@ -618,43 +517,53 @@ async function carregarLista() {
   const ls = await api("GET", "/lista-espera");
   const ofertas = await Promise.all(ls.filter(l => l.oferta_id).map(l => api("GET", `/ofertas/${l.oferta_id}`)));
   const porId = Object.fromEntries(ofertas.map(o => [o.id, o]));
-  $("lista").innerHTML = ls.length ? `<table><tr><th scope="col">Profissional</th><th scope="col">Prioridade</th><th scope="col">Paciente</th><th scope="col">Na fila desde</th><th scope="col">Situação</th></tr>${ls.map(l => {
+  $("lista").innerHTML = ls.length ? `<table><tr><th scope="col">Atendimento</th><th scope="col">Prioridade</th><th scope="col">Paciente</th><th scope="col">Na fila desde</th><th scope="col">Situação</th></tr>${ls.map(l => {
     const o = porId[l.oferta_id];
     return `<tr><td>${nomeTipo[l.tipo_profissional]}</td><td>${l.prioridade}</td><td>${esc(l.paciente)}</td>
       <td>${fmtDataHora(l.entrou_em)}</td>
       <td>${o ? `Vaga oferecida: <b>${fmtDataHora(o.inicio)}</b> (expira ${fmtHora(o.expira_em)})<br>
-        <button class="btn pequeno" onclick="responderOferta(${o.id}, 'aceite')">Aceitar</button>
-        <button class="btn sec pequeno" onclick="responderOferta(${o.id}, 'recusa')">Recusar</button>`
-        : '<span class="badge">aguardando</span>'}</td></tr>`;
-  }).join("")}</table>` : `<p class="vazio">Ninguém na lista de espera.</p>`;
+        <div class="acoes-linha" style="margin-top:6px"><button class="btn pequeno" onclick="responderOferta(${o.id}, 'aceite', '${esc(l.paciente)}')">Aceitar</button>
+        <button class="btn sec pequeno" onclick="responderOferta(${o.id}, 'recusa', '${esc(l.paciente)}')">Recusar</button></div>`
+        : '<span class="badge">aguardando vaga</span>'}</td></tr>`;
+  }).join("")}</table>` : vazio("Ninguém na lista de espera.", "🙌");
 }
-async function responderOferta(id, acao) {
+async function responderOferta(id, acao, nome) {
+  if (!await confirmar({ titulo: acao === "aceite" ? "Aceitar a vaga para o paciente?" : "Recusar a vaga em nome do paciente?", texto: `${nome}.`, ok: acao === "aceite" ? "Sim, aceitar" : "Sim, recusar", perigo: acao !== "aceite" })) return;
   const r = await api("POST", `/ofertas/${id}/${acao}`);
   toast(acao === "aceite" ? `Consulta marcada para ${fmtDataHora(r.inicio)}.`
        : r.proxima_oferta ? `Recusada. Vaga oferecida a ${r.proxima_oferta.paciente}.` : "Recusada. Ninguém mais na fila: vaga livre.");
   carregarLista();
 }
 
-// ---- painel
+// ---- indicadores
+function periodo(dias) {
+  const h = hoje();
+  $("pFim").value = h;
+  $("pIni").value = dias ? somaDias(h, -dias) : h.slice(0, 8) + "01";
+  carregarPainel();
+}
 async function carregarPainel() {
   const q = `inicio=${$("pIni").value}&fim=${$("pFim").value}`;
   const [k, f] = await Promise.all([api("GET", `/indicadores?${q}`), api("GET", `/faltosos?${q}`)]);
-  $("kpis").innerHTML = [
-    [pct(k.absenteismo_pct), "Absenteísmo (meta: 18%)"],
-    [pct(k.confirmacao_pct), "Consultas confirmadas"],
-    [pct(k.reaproveitamento_pct), `Vagas reaproveitadas (${k.vagas_reaproveitadas} de ${k.canceladas_com_24h})`],
-    [k.ofertas_feitas, `Vagas oferecidas à lista de espera · ${k.ofertas_aceitas} aceitas · ${k.vagas_reaproveitadas_com_presenca} com presença`],
-    [pct(k.agendamento_remoto_pct), "Agendamento remoto (meta: 40%)"],
-    [k.consultas, `Consultas · ${k.presencas} presenças, ${k.faltas} faltas`],
-    [pct(k.resolvidas_pela_ia_pct), `Respostas resolvidas pela IA (${k.mensagens_recebidas} recebidas)`],
-    [k.tarefas_abertas, "Tarefas abertas na recepção"],
-  ].map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${esc(t)}</span></div>`).join("");
+  const comp = (k.presencas + k.faltas) ? Math.round(1000 * k.presencas / (k.presencas + k.faltas)) / 10 : null;
+  const tiles = [
+    [k.consultas, "Consultas no período", ""],
+    [pct(comp), `Comparecimento · ${k.presencas} presenças e ${k.faltas} faltas`, comp === null ? "" : comp < 82 ? "atencao" : "bom"],
+    [pct(k.absenteismo_pct), "Faltas (absenteísmo) · meta: até 18%", k.absenteismo_pct > 18 ? "atencao" : k.absenteismo_pct === null ? "" : "bom"],
+    [pct(k.confirmacao_pct), "Consultas confirmadas", ""],
+    [`${k.vagas_reaproveitadas} de ${k.canceladas_com_24h}`, `Vagas reaproveitadas após cancelamento com 24h ou mais (${pct(k.reaproveitamento_pct)})`, ""],
+    [k.ofertas_feitas, `Vagas oferecidas à lista de espera · ${k.ofertas_aceitas} aceitas · ${k.vagas_reaproveitadas_com_presenca} com presença`, ""],
+    [pct(k.agendamento_remoto_pct), "Agendamento remoto · meta: 40%", k.agendamento_remoto_pct === null ? "" : k.agendamento_remoto_pct < 40 ? "atencao" : "bom"],
+    [k.tarefas_abertas, "Tarefas abertas na recepção agora", k.tarefas_abertas > 0 ? "atencao" : "bom"],
+  ];
+  const alertas = tiles.filter(t => t[2] === "atencao").length;
+  $("atencao").innerHTML = alertas ? `<p class="alerta atencao" role="status"><strong>${alertas} indicador(es) pedem atenção</strong> (destacados em amarelo abaixo): estão fora da meta ou exigem ação da equipe.</p>` : "";
+  $("kpis").innerHTML = tiles.map(([v, t, cl]) => `<div class="kpi ${cl}"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join("");
+  $("notaIndicadores").textContent = `Comparecimento = presenças ÷ (presenças + faltas) registradas no período. Atendimento automático das mensagens: ${pct(k.resolvidas_pela_ia_pct)} das ${k.mensagens_recebidas} mensagens recebidas foram resolvidas sem a recepção.`;
   $("porProf").innerHTML = k.por_profissional.length ? `<table><tr><th scope="col">Profissional</th><th scope="col">Presenças</th><th scope="col">Faltas</th><th scope="col">Absenteísmo</th></tr>${
     k.por_profissional.map(p => `<tr><td>${esc(p.profissional)}</td><td>${p.presencas}</td><td>${p.faltas}</td><td>${pct(p.absenteismo_pct)}</td></tr>`).join("")}</table>`
-    : `<p class="vazio">Sem dados no período.</p>`;
-  $("faltosos").innerHTML = f.length ? f.map(g => `<p><b>Região/bairro: ${esc(g.microarea)}</b> · ${g.faltosos.length} falta(s)</p>
-    <table><tr><th scope="col">Paciente</th><th scope="col">Telefone</th><th scope="col">Data</th><th scope="col">Atendimento</th></tr>${g.faltosos.map(x => `<tr><td>${esc(x.paciente)}</td><td>${esc(x.telefone)}</td><td>${fmtDataHora(x.data)}</td><td>${nomeTipo[x.profissional]}</td></tr>`).join("")}</table>`).join("")
-    : `<p class="vazio">Nenhuma falta no período.</p>`;
+    : vazio("Sem dados no período.", "📊");
+  renderFaltosos($("faltosos"), f, false);
 }
 
 // ---- Inteligência Artificial: backend exclusivo do gerente
@@ -720,31 +629,35 @@ function mostrarAgentesIA(a) {
   const av = a?.avaliacao;
   $("agentesAvaliacao").textContent = av ? `Avaliação interna sintética, separada do tráfego local: ${av.amostra} casos; conclusão correta: ${av.conclusao_correta == null ? "não medida" : (100*av.conclusao_correta).toFixed(1)+"%"}. Fundamentação estrutural não equivale à revisão semântica independente. Gate C pendente.` : "Avaliação de agentes ainda não disponibilizada neste ambiente. Ausência de medições não significa aprovação.";
 }
+
+
 async function consultarAssistenteIA() {
-  const texto = $("toolsPergunta").value.trim(); if(!texto || $("toolsEnviar").disabled)return;
-  $("toolsEnviar").disabled=true; $("toolsResposta").setAttribute("aria-busy","true"); $("toolsResposta").textContent="Consultando…";
-  try { const r=await api("POST","/assistente",{texto}); $("toolsResposta").textContent=r.resposta; await carregarIA(); }
-  catch { $("toolsResposta").textContent="Não foi possível consultar agora. Use o painel convencional."; }
-  finally { $("toolsEnviar").disabled=false; $("toolsResposta").setAttribute("aria-busy","false"); $("toolsPergunta").focus(); }
+  const texto = $("toolsPergunta").value.trim(); if (!texto || $("toolsEnviar").disabled) return;
+  $("toolsEnviar").disabled = true; $("toolsResposta").setAttribute("aria-busy", "true"); $("toolsResposta").textContent = "Consultando…";
+  try { const r = await api("POST", "/assistente", { texto }); $("toolsResposta").textContent = r.resposta + ((r.fontes || []).length ? `\n\nFonte: ${r.fontes.join("; ")}` : ""); }
+  catch { $("toolsResposta").textContent = "Não foi possível consultar agora. Use os indicadores acima."; }
+  finally { $("toolsEnviar").disabled = false; $("toolsResposta").setAttribute("aria-busy", "false"); $("toolsPergunta").focus({ preventScroll: true }); }
 }
+$("sugestoesGestor").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) { $("toolsPergunta").value = b.dataset.q; consultarAssistenteIA(); } });
 
 // ---- cadastros
-const mascarar = v => v ? "•".repeat(v.length - 4) + v.slice(-4) : "";
+const mascarar = v => v ? "•".repeat(Math.max(0, v.length - 4)) + v.slice(-4) : "";
 async function buscarPacientes() {
   const ps = await api("GET", `/pacientes?limit=50&busca=${encodeURIComponent($("qPaciente").value.trim())}`);
   $("resultadoPacientes").innerHTML = ps.length ? `<table><tr><th scope="col">Nome</th><th scope="col">CNS</th><th scope="col">CPF</th><th scope="col">Telefone</th><th scope="col">Região</th></tr>${
-    ps.map(p => `<tr><td>${esc(p.nome)}</td><td>${esc(mascarar(p.cns))}</td><td>${esc(mascarar(p.cpf))}</td><td>${esc(p.telefone)}</td><td>${esc(p.microarea || "—")}</td></tr>`).join("")}</table>`
-    : `<p class="vazio">Nenhum paciente encontrado.</p>`;
+    ps.map(p => `<tr><td><strong>${esc(p.nome)}</strong></td><td>${esc(mascarar(p.cns))}</td><td>${esc(mascarar(p.cpf))}</td><td>${esc(p.telefone)}</td><td>${esc(p.microarea || "—")}</td></tr>`).join("")}</table>`
+    : vazio("Nenhum paciente encontrado. Confira a grafia ou cadastre um novo paciente abaixo.", "🔎");
 }
 async function novoPaciente(form) {
-  if (!$("nCns").value && !$("nCpf").value) return toast("Informe CNS ou CPF.", true);
+  if (!$("nCns").value && !$("nCpf").value) return toast("Informe o CNS ou o CPF do paciente.", true);
   await api("POST", "/pacientes", { nome: $("nNome").value, cns: $("nCns").value || null, cpf: $("nCpf").value || null,
                                     telefone: $("nTel").value, canal: $("nCanal").value, microarea: $("nMicro").value || null });
   toast("Paciente cadastrado."); form.reset(); carregarPacientes();
 }
 async function novoProfissional() {
+  if (!$("fNome").value.trim()) return toast("Informe o nome do profissional.", true);
   await api("POST", "/profissionais", { nome: $("fNome").value, tipo: $("fTipo").value });
-  toast("Profissional cadastrado."); carregarProfissionais();
+  toast("Profissional cadastrado."); $("fNome").value = ""; carregarProfissionais();
 }
 async function abrirAgenda() {
   const r = await api("POST", "/agendas", { profissional_id: Number($("aProf").value), data: $("aData").value,
@@ -752,58 +665,79 @@ async function abrirAgenda() {
   toast(`${r.vagas_criadas} vagas criadas.`);
 }
 
-// ---- tela do paciente (link do lembrete)
+// ---- tela do paciente (link do lembrete, sem login)
 async function telaPaciente(token) {
   const el = $("telaPaciente");
   try {
     const r = await fetch(`${API}/confirmacoes/${token}`);
     if (r.status !== 404 && !r.ok) {
-      el.innerHTML = `<h2>Não foi possível abrir agora</h2><p>Tente novamente em instantes.</p><button class="btn" onclick="telaPaciente('${esc(token)}')">Tentar de novo</button>`;
+      el.innerHTML = `<h2>Não foi possível abrir agora</h2><p>Tente novamente em instantes.</p><p><button class="btn" onclick="telaPaciente('${esc(token)}')">Tentar de novo</button></p>`;
       return;
     }
     const c = await r.json();
     if (!c.inicio) throw c;
     const ativa = ["AGENDADA", "CONFIRMADA"].includes(c.status);
-    el.innerHTML = `<h2>Olá, ${esc(c.paciente)}!</h2>
-      <p>Sua consulta na <b>${esc(c.unidade)}</b> é em</p><p style="font-size:24px;font-weight:700">${fmtDataHora(c.inicio)}</p>
-      <p><span class="badge ${c.status}">${c.status}</span></p>
-      <p class="vazio">Se confirmou por engano ou precisa remarcar, procure a recepção ou abra Minhas consultas no portal. Para cancelar, use a opção abaixo e confirme sua escolha.</p>
-      ${ativa ? `<div class="botoes">
-        ${c.status === "AGENDADA" ? `<button class="btn" onclick="responder('${token}','confirmar')">Vou comparecer</button>` : ""}
-        <button class="btn perigo" onclick="responder('${token}','cancelar')">Não poderei ir</button></div>
-        <p class="vazio" style="margin-top:14px">Se não puder ir, cancele: a vaga vai para outra pessoa que está esperando.</p>` : ""}`;
+    el.innerHTML = `<h2>Olá, ${esc(ES.primeiroNome(c.paciente))}!</h2>
+      <p>Sua consulta na <b>${esc(c.unidade)}</b> é:</p>
+      <p class="data-grande">${esc(ES.diaLongo(c.inicio))}</p><p class="data-grande">às ${esc(fmtHora(c.inicio))}</p>
+      <p>${badge(c.status, true)}</p>
+      ${ativa ? `<div class="acoes" style="flex-direction:column;margin-top:14px">
+        ${c.status === "AGENDADA" ? `<button class="btn grande" onclick="responder('${esc(token)}','confirmar')">Vou comparecer</button>` : `<p class="alerta">✓ Presença confirmada.</p>`}
+        <button class="btn perigo grande" onclick="responder('${esc(token)}','cancelar')">Não poderei ir</button></div>
+        <p class="vazio" style="margin-top:14px">Se não puder ir, avise: a vaga vai para outra pessoa que está esperando. Para remarcar, entre no portal ou procure a recepção.</p>
+        <p><a class="btn sec" href="/">Entrar no portal</a></p>`
+        : `<p class="vazio">Não há mais ações disponíveis para esta consulta. Em caso de dúvida, procure a recepção.</p>`}`;
   } catch (e) {
     el.innerHTML = e instanceof TypeError
-      ? `<h2>Sem conexão</h2><p>Não foi possível abrir agora. Tente novamente em instantes.</p><button class="btn" onclick="telaPaciente('${esc(token)}')">Tentar de novo</button>`
-      : `<h2>Link inválido</h2><p>Procure a recepção da UBS.</p>`;
+      ? `<h2>Sem conexão</h2><p>Não foi possível abrir agora. Tente novamente em instantes.</p><p><button class="btn" onclick="telaPaciente('${esc(token)}')">Tentar de novo</button></p>`
+      : `<h2>Link inválido</h2><p>Este link não é válido ou já expirou. Procure a recepção da UBS.</p>`;
   }
 }
 async function responder(token, acao) {
-  if (acao === "cancelar" && !confirm("Confirmar o cancelamento?")) return;
+  if (acao === "cancelar" && !await confirmar({ titulo: "Cancelar sua consulta?", texto: "A vaga ficará livre para outra pessoa.", ok: "Sim, cancelar", voltar: "Não, manter", perigo: true })) return;
   let r, d;
   try {
     r = await fetch(`${API}/confirmacoes/${token}`, { method: "POST", headers: { "Content-Type": "application/json" },
                                                       body: JSON.stringify({ acao }) });
     d = await r.json();
-  } catch { return toast("Não foi possível falar com o servidor. Sua resposta não foi confirmada.", true); }
-  if (!r.ok) return toast(d.detail || "Erro", true);
-  toast(acao === "confirmar" ? "Obrigado! Presença confirmada." : "Consulta cancelada. Obrigado por avisar!");
+  } catch { return toast("Não foi possível falar com o servidor. Sua resposta não foi enviada.", true); }
+  if (!r.ok) return toast(ES.mensagemErro(d, r.status), true);
+  toast(acao === "confirmar" ? "Obrigado! Sua presença está confirmada." : "Consulta cancelada. Obrigado por avisar!");
   telaPaciente(token);
 }
 
-let remarcaEquipeAtual=null;
-async function remarcaEquipe(cid,tid){const c=await api("GET",`/consultas/${cid}`);remarcaEquipeAtual={cid,tid,tipo:c.tipo_profissional};$("rData").value=c.inicio.slice(0,10);$("rVagas").textContent="";$("dlgRemarca").showModal();buscarRemarcaEquipe();}
-async function buscarRemarcaEquipe(){const vs=await api("GET",`/vagas?data=${$("rData").value}&tipo=${remarcaEquipeAtual.tipo}`);$("rVagas").innerHTML=vs.length?vs.map(v=>`<button class="btn sec" onclick="salvarRemarcaEquipe(${v.id})">${fmtHora(v.inicio)} · ${esc(v.profissional)}</button>`).join(" "):"<p>Sem vagas livres.</p>";}
-async function salvarRemarcaEquipe(vaga_id){if(!confirm("Confirmar novo horário?"))return;const {cid,tid}=remarcaEquipeAtual;await api("POST",tid?`/tarefas/${tid}/conclusao`:`/consultas/${cid}/remarcacao`,tid?{resultado:"remarcou",vaga_id}:{vaga_id});$("dlgRemarca").close();toast("Consulta remarcada.");if(tid)carregarTarefas();else carregarConsultas();}
+// ---- remarcação pela equipe
+let remarcaEquipeAtual = null;
+async function remarcaEquipe(cid, tid) {
+  const c = await api("GET", `/consultas/${cid}`);
+  remarcaEquipeAtual = { cid, tid, tipo: c.tipo_profissional, c };
+  $("rInfo").textContent = `${c.paciente} · consulta atual: ${fmtDataHora(c.inicio)} · ${c.profissional}`;
+  $("rData").value = c.inicio.slice(0, 10); $("rVagas").textContent = "";
+  $("dlgRemarca").showModal(); buscarRemarcaEquipe();
+}
+async function buscarRemarcaEquipe() {
+  const vs = await api("GET", `/vagas?data=${$("rData").value}&tipo=${remarcaEquipeAtual.tipo}`);
+  $("rVagas").innerHTML = vs.length ? vs.map(v => `<button class="btn sec" style="flex-direction:column;gap:0;line-height:1.25" onclick="salvarRemarcaEquipe(${v.id}, '${esc(fmtHora(v.inicio))}', '${esc(v.profissional)}')">${fmtHora(v.inicio)}<small style="font-weight:500">${esc(v.profissional)}</small></button>`).join("") : "<p class='vazio'>Sem vagas livres nesta data.</p>";
+}
+async function salvarRemarcaEquipe(vaga_id, hora, prof) {
+  const { cid, tid, c } = remarcaEquipeAtual;
+  if (!await confirmar({ titulo: "Confirmar novo horário?", texto: `${c.paciente}: de ${fmtDataHora(c.inicio)} para ${$("rData").value.split("-").reverse().join("/")} às ${hora}, com ${prof}.`, ok: "Sim, remarcar" })) return;
+  await api("POST", tid ? `/tarefas/${tid}/conclusao` : `/consultas/${cid}/remarcacao`, tid ? { resultado: "remarcou", vaga_id } : { vaga_id });
+  $("dlgRemarca").close(); toast(`Consulta de ${c.paciente} remarcada para ${hora}.`);
+  if (tid) carregarTarefas(); else carregarConsultas();
+}
+
 // ---- início
 async function iniciar() {
   const m = location.hash.match(/^#confirmar\/(.+)$/);
   if (m) { mostrar("confirmar"); return telaPaciente(m[1]); }
-  if (!sessao) { $("quem").textContent = ""; $("btnSair").style.display = "none"; return mostrar("login"); }
-  if (["paciente","profissional"].includes(sessao.perfil)) { location.href="/static/portal.html"; return; }
-  $("quem").textContent = `${sessao.nome}`; $("btnSair").style.display = "inline-block";
+  if (!sessao) { $("quem").textContent = ""; $("btnSair").style.display = "none"; $("linkApi").hidden = true; return mostrar("login"); }
+  if (["paciente", "profissional"].includes(sessao.perfil)) { location.href = "/static/portal.html"; return; }
+  $("quem").textContent = `${sessao.nome} · ${PERFIS[sessao.perfil] || sessao.perfil}`; $("btnSair").style.display = "inline-flex";
+  $("linkApi").hidden = sessao.perfil !== "gerente";
   const minhas = ABAS[sessao.perfil] || [];
   document.querySelectorAll("#abas button").forEach(b => b.style.display = minhas.includes(b.dataset.aba) ? "" : "none");
+  $("abas").hidden = minhas.length < 2;   // perfil com uma só tela não precisa de menu
   for (const id of ["vData", "cData", "aData"]) $(id).value ||= hoje();
   $("pIni").value ||= somaDias(hoje(), -30); $("pFim").value ||= somaDias(hoje(), 7);
   $("bIni").value ||= somaDias(hoje(), -30); $("bFim").value ||= hoje();
@@ -816,7 +750,7 @@ async function iniciar() {
 new MutationObserver(() => document.querySelectorAll("table").forEach(tb => {
   const nomes = [...tb.querySelectorAll("th")].map(th => th.textContent.trim());
   tb.querySelectorAll("tr").forEach(tr => tr.querySelectorAll("td").forEach((td, i) => {
-    if (nomes[i] && nomes[i] !== "Ação") td.dataset.rotulo = nomes[i];
+    if (nomes[i] && !["Ação", "Ações"].includes(nomes[i])) td.dataset.rotulo = nomes[i]; else td.classList.add("sem-rotulo");
   }));
 })).observe(document.querySelector("main"), { childList: true, subtree: true });
 window.addEventListener("hashchange", iniciar);
